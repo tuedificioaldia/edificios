@@ -9,14 +9,31 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#006786">
-<link rel="apple-touch-icon" href="../icono-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="../icono-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="../icono-512.png">
-<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Georgia,serif}iframe{position:fixed;top:0;left:0;width:1px;min-width:100%;max-width:100%;height:100%;border:0;display:block}</style>
+<link rel="apple-touch-icon" href="/icono-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icono-512.png">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Georgia,serif}iframe{position:fixed;top:0;left:0;width:1px;min-width:100%;max-width:100%;height:100%;border:0;display:block}#cargando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#555;font-size:17px}#cargando img{width:72px;height:72px;border-radius:16px}</style>
 </head>
 <body>
 <iframe id="app" title="Edificio al Día · Edificio Rey Martin III" allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
-<script>(function(){var l="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?e=D6FJwis92UtcPA4utRabwQW8",q=location.search.slice(1);document.getElementById("app").src=q?l+(l.indexOf("?")<0?"?":"&")+q:l})();</script>
+<div id="cargando"><img src="/icono-192.png" alt=""><div>Cargando Edificio al Día…</div></div>
+<script>
+// Carga la app adentro de esta página (así el celular usa el ícono propio). La app avisa con postMessage('eda-ok') cuando cargó.
+// Si no avisa (por ejemplo, con varias cuentas de Google abiertas Google muestra "No se puede abrir el archivo"),
+// abre la app directo con /a/~/, que sí funciona en ese caso pero no se puede mostrar adentro de otra página.
+(function(){
+  var A="https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?e=D6FJwis92UtcPA4utRabwQW8", B="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?e=D6FJwis92UtcPA4utRabwQW8", q=location.search.slice(1), ok=false;
+  function u(x){return q?x+(x.indexOf("?")<0?"?":"&")+q:x}
+  addEventListener("message",function(e){
+    if(e.data!=="eda-ok"||ok)return;
+    try{var h=new URL(e.origin).hostname}catch(_){return}
+    if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h))return;
+    ok=true;var c=document.getElementById("cargando");if(c)c.remove();
+  });
+  document.getElementById("app").src=u(A);
+  setTimeout(function(){if(!ok)location.replace(u(B))},9000);
+})();
+</script>
 <noscript><p style="padding:40px"><a href="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?e=D6FJwis92UtcPA4utRabwQW8">Entrar a Edificio al Día · Edificio Rey Martin III</a></p></noscript>
 </body>
 </html>
