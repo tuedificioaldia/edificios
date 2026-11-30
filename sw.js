@@ -1,7 +1,7 @@
 // Service worker de Edificio al Día: hace que cada link corto se pueda instalar como app
 // y que el ícono abra aunque no haya conexión (muestra un aviso en vez de la página de error del navegador).
 // Solo guarda las páginas lanzadoras y los íconos de este sitio; la aplicación en sí (Apps Script) siempre se pide en línea.
-const CACHE = 'eda-v1';
+const CACHE = 'eda-v2';
 const BASE = ['icono-180.png', 'icono-192.png', 'icono-512.png'];
 
 self.addEventListener('install', e => {
@@ -33,4 +33,25 @@ self.addEventListener('fetch', e => {
       return hit || red;
     }));
   }
+});
+
+// ---------- avisos (notificaciones web por Firebase Cloud Messaging) ----------
+// El servidor manda solo datos (titulo, cuerpo, link, tag) y acá se muestra el aviso. Al tocarlo se abre la página del edificio.
+self.addEventListener('push', e => {
+  let d = {};
+  try { const j = e.data ? e.data.json() : {}; d = j.data || (j.notification ? { titulo: j.notification.title, cuerpo: j.notification.body } : j); } catch (x) { d = { cuerpo: e.data ? e.data.text() : '' }; }
+  const titulo = d.titulo || 'Edificio al Día';
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: d.cuerpo || '', icon: new URL('icono-192.png', self.registration.scope).href, badge: new URL('icono-192.png', self.registration.scope).href,
+    tag: d.tag || undefined, renotify: !!d.tag, data: { link: d.link || self.registration.scope }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.link) || '/', self.location.origin).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
+    const base = url.split('?')[0].replace(/\/$/, '');
+    for (const c of l) { if (c.url.split('?')[0].replace(/\/$/, '') === base && 'focus' in c) return c.focus(); }
+    return clients.openWindow(url);
+  }));
 });
