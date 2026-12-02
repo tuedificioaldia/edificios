@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icono-512.png">
-<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Georgia,serif}iframe{position:fixed;top:0;left:0;width:1px;min-width:100%;max-width:100%;height:100%;border:0;display:block}#cargando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#555;font-size:17px}#cargando img{width:72px;height:72px;border-radius:16px}</style>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3f2f2;font-family:Georgia,serif}@media (prefers-color-scheme:dark){html,body{background:#171615}}iframe{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:1px;min-width:100%;max-width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;display:block}#cargando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#555;font-size:17px}#cargando img{width:72px;height:72px;border-radius:16px}</style>
 </head>
 <body>
 <iframe id="app" title="Edificio al Día · Administración" allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
@@ -25,10 +25,15 @@
 (function(){
   var A="https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1", B="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1", q=location.search.slice(1), ok=false;
   function u(x){return q?x+(x.indexOf("?")<0?"?":"&")+q:x}
+  // La franja de arriba (hora/batería) toma el color del tema de la app (mensaje eda-tema) y lo recuerda para la próxima vez.
+  function pinta(c){if(!/^#[0-9a-fA-F]{3,8}$/.test(c||""))return;document.documentElement.style.background=document.body.style.background=c;var m=document.querySelector("meta[name=theme-color]");if(m)m.content=c}
+  try{pinta(localStorage.getItem("eda-bg"))}catch(_){}
   addEventListener("message",function(e){
-    if(e.data!=="eda-ok"||ok)return;
     try{var h=new URL(e.origin).hostname}catch(_){return}
     if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h))return;
+    var d=e.data;
+    if(d&&d.t==="eda-tema"){pinta(d.bg);try{localStorage.setItem("eda-bg",d.bg)}catch(_){}return}
+    if(d!=="eda-ok"||ok)return;
     ok=true;var c=document.getElementById("cargando");if(c)c.remove();
   });
   document.getElementById("app").src=u(A);
