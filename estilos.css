@@ -33,8 +33,13 @@ nav.p a:not(.btn):hover{color:var(--petroleo)}
 .hero .bts{display:flex;flex-wrap:wrap;gap:14px;padding-top:8px}
 .hero .nota{font-size:14px;color:var(--gris2)}
 .hero .img{flex:1 1 360px;min-width:0;display:flex;justify-content:center}
-.hero .img div{width:100%;max-width:440px;aspect-ratio:1/1;background:var(--petroleo);border-radius:32px;display:flex;align-items:center;justify-content:center}
-.hero .img img{width:78%;height:78%;object-fit:contain}
+.hero .img{flex:1 1 460px}
+.hero .img .mock{width:100%;max-width:600px;height:auto}
+.redes{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.redes .kred{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8FA9B2}
+.redes>div{display:flex;gap:12px}
+.redes>div a{width:44px;height:44px;border-radius:50%;background:#3E6470;color:#fff;display:flex;align-items:center;justify-content:center}
+.redes>div a:hover{background:var(--petroleo);color:#fff}
 /* bloques */
 .tit{display:flex;flex-direction:column;gap:12px;max-width:720px}
 .tit h2,h2.g{font-size:clamp(30px,4vw,40px)}
@@ -61,6 +66,16 @@ nav.p a:not(.btn):hover{color:var(--petroleo)}
 .paso span{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--petroleo)}
 .paso h3{font-size:21px;font-weight:600}
 .paso p{color:var(--gris)}
+/* planes */
+.plan{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.plan.dest{border:2px solid var(--petroleo);box-shadow:0 10px 30px rgba(0,103,134,.12)}
+.plan .pn{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo)}
+.plan h3{font-size:22px;font-weight:600}
+.plan ul{margin:4px 0 8px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan li{color:var(--gris);padding-left:28px;position:relative}
+.plan li:before{content:"";position:absolute;left:4px;top:7px;width:12px;height:7px;border-left:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(-45deg)}
+.plan .btn{align-self:flex-start}
+#planes{border-top:1px solid var(--borde)}
 /* contacto */
 #contacto{border-top:1px solid var(--borde)}
 #contacto .c{display:flex;flex-wrap:wrap;gap:56px}
