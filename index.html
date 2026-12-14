@@ -192,10 +192,36 @@
 </footer>
 
 <script>
+// Programa de referidos: ?ref=CODIGO se guarda 90 días en este navegador; la primera visita por cada código se avisa
+// a la aplicación, y la consulta del formulario va con el código de quien recomendó.
+var EDA_APP = 'https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
+var EDA_REF = (function () {
+  try {
+    var q = new URLSearchParams(location.search).get('ref');
+    if (q && /^[A-Za-z0-9]{7}$/.test(q)) {
+      q = q.toUpperCase();
+      localStorage.setItem('eda-ref', JSON.stringify({ c: q, t: Date.now() }));
+      if (!localStorage.getItem('eda-ref-v-' + q)) {
+        localStorage.setItem('eda-ref-v-' + q, '1');
+        fetch(EDA_APP + '?rv=' + q, { mode: 'no-cors' }).catch(function () {});
+      }
+      history.replaceState(null, '', location.pathname + location.hash);
+      return q;
+    }
+    var s = JSON.parse(localStorage.getItem('eda-ref') || 'null');
+    return s && Date.now() - s.t < 90 * 864e5 ? s.c : '';
+  } catch (x) { return ''; }
+})();
 document.getElementById('f').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target, v = function (n) { return (f.elements[n].value || '').trim(); };
-  var cuerpo = 'Nombre: ' + v('nombre') + '\nCorreo: ' + v('mail') + '\nTeléfono: ' + v('tel') + '\nSoy: ' + v('rol') + '\n\n' + v('msj');
+  var cuerpo = 'Nombre: ' + v('nombre') + '\nCorreo: ' + v('mail') + '\nTeléfono: ' + v('tel') + '\nSoy: ' + v('rol') + '\n\n' + v('msj') + (EDA_REF ? '\n\nRecomendado por el código ' + EDA_REF : '');
+  if (EDA_REF) {
+    try {
+      fetch(EDA_APP, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, keepalive: true,
+        body: JSON.stringify({ t: 'ref-consulta', ref: EDA_REF, nombre: v('nombre'), email: v('mail'), tel: v('tel'), rol: v('rol'), msj: v('msj').slice(0, 500) }) }).catch(function () {});
+    } catch (x) {}
+  }
   location.href = 'mailto:contacto@tuedificioaldia.com?subject=' + encodeURIComponent('Consulta desde la web: ' + v('nombre')) + '&body=' + encodeURIComponent(cuerpo);
 });
 </script>
