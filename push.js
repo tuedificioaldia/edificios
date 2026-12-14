@@ -1,4 +1,4 @@
-// Edificio al Día — avisos en el celular (notificaciones web).
+// Tu Edificio al Día — avisos en el celular (notificaciones web).
 // La app (adentro del iframe) le pasa a esta página la configuración pública de Firebase cuando la persona entra.
 // Esta página muestra abajo "Activar avisos": el permiso del navegador se tiene que pedir con un toque en la página
 // (no dentro del iframe), y en iPhone solo funciona si la app se abrió desde el ícono de la pantalla de inicio.

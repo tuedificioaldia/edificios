@@ -1,6 +1,6 @@
 {
-  "name": "Edificio Rey Martin III · Edificio al Día",
-  "short_name": "Edificio al Día",
+  "name": "Edificio Rey Martin III · Tu Edificio al Día",
+  "short_name": "Tu Edificio al Día",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Administración · Edificio al Día</title>
-<meta name="apple-mobile-web-app-title" content="Edificio al Día">
+<title>Administración · Tu Edificio al Día</title>
+<meta name="apple-mobile-web-app-title" content="Tu Edificio al Día">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#006786">
@@ -16,8 +16,8 @@
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3f2f2;font-family:Georgia,serif}@media (prefers-color-scheme:dark){html,body{background:#171615}}iframe{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:1px;min-width:100%;max-width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;display:block}#cargando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#555;font-size:17px}#cargando img{width:72px;height:72px;border-radius:16px}</style>
 </head>
 <body>
-<iframe id="app" title="Edificio al Día · Administración" allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
-<div id="cargando"><img src="/icono-192.png" alt=""><div>Cargando Edificio al Día…</div></div>
+<iframe id="app" title="Tu Edificio al Día · Administración" allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
+<div id="cargando"><img src="/icono-192.png" alt=""><div>Cargando Tu Edificio al Día…</div></div>
 <script>
 // Carga la app adentro de esta página (así el celular usa el ícono propio). La app avisa con postMessage('eda-ok') cuando cargó.
 // Si no avisa (por ejemplo, con varias cuentas de Google abiertas Google muestra "No se puede abrir el archivo"),
@@ -32,7 +32,7 @@
     try{var h=new URL(e.origin).hostname}catch(_){return}
     if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h))return;
     var d=e.data;
-    // Protección contra clickjacking de la app (v41): confirma que esta página es de Edificio al Día.
+    // Protección contra clickjacking de la app (v41): confirma que esta página es de Tu Edificio al Día.
     if(d&&d.t==="eda-quien"){try{e.source.postMessage({t:"eda-host"},e.origin)}catch(_){}return}
     if(d&&d.t==="eda-tema"){pinta(d.bg);try{localStorage.setItem("eda-bg",d.bg)}catch(_){}return}
     if(d!=="eda-ok"||ok)return;
@@ -46,6 +46,6 @@
 if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});
 </script>
 <script src="/push.js"></script>
-<noscript><p style="padding:40px"><a href="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1">Entrar a Edificio al Día · Administración</a></p></noscript>
+<noscript><p style="padding:40px"><a href="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1">Entrar a Tu Edificio al Día · Administración</a></p></noscript>
 </body>
 </html>

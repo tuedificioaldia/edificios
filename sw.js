@@ -1,4 +1,4 @@
-// Service worker de Edificio al Día: hace que cada link corto se pueda instalar como app
+// Service worker de Tu Edificio al Día: hace que cada link corto se pueda instalar como app
 // y que el ícono abra aunque no haya conexión (muestra un aviso en vez de la página de error del navegador).
 // Solo guarda las páginas lanzadoras y los íconos de este sitio; la aplicación en sí (Apps Script) siempre se pide en línea.
 const CACHE = 'eda-v2';
@@ -13,9 +13,9 @@ self.addEventListener('activate', e => {
 });
 
 const SIN_RED = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-  + '<title>Sin conexión · Edificio al Día</title><style>body{margin:0;font-family:Georgia,serif;background:#f3f2f2;color:#201e1d;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}'
+  + '<title>Sin conexión · Tu Edificio al Día</title><style>body{margin:0;font-family:Georgia,serif;background:#f3f2f2;color:#201e1d;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}'
   + 'button{font:inherit;padding:10px 18px;border:0;border-radius:4px;background:#006786;color:#fff;margin-top:12px}</style></head>'
-  + '<body><div><h1>Sin conexión</h1><p>Edificio al Día necesita internet para mostrar los datos de tu edificio.</p><button onclick="location.reload()">Reintentar</button></div></body></html>';
+  + '<body><div><h1>Sin conexión</h1><p>Tu Edificio al Día necesita internet para mostrar los datos de tu edificio.</p><button onclick="location.reload()">Reintentar</button></div></body></html>';
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -40,7 +40,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { const j = e.data ? e.data.json() : {}; d = j.data || (j.notification ? { titulo: j.notification.title, cuerpo: j.notification.body } : j); } catch (x) { d = { cuerpo: e.data ? e.data.text() : '' }; }
-  const titulo = d.titulo || 'Edificio al Día';
+  const titulo = d.titulo || 'Tu Edificio al Día';
   e.waitUntil(self.registration.showNotification(titulo, {
     body: d.cuerpo || '', icon: new URL('icono-192.png', self.registration.scope).href, badge: new URL('icono-192.png', self.registration.scope).href,
     tag: d.tag || undefined, renotify: !!d.tag, data: { link: d.link || self.registration.scope }
