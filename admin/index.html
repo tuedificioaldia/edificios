@@ -23,7 +23,7 @@
 // Si no avisa (por ejemplo, con varias cuentas de Google abiertas Google muestra "No se puede abrir el archivo"),
 // abre la app directo con /a/~/, que sí funciona en ese caso pero no se puede mostrar adentro de otra página.
 (function(){
-  var A="https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1", B="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1", q=location.search.slice(1), ok=false;
+  var A="https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1", B="https://script.google.com/a/~/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec?admin=1", q=location.search.slice(1).split("&").filter(function(p){return !/^authuser=/i.test(p)}).join("&"), ok=false;
   function u(x){return q?x+(x.indexOf("?")<0?"?":"&")+q:x}
   // La franja de arriba (hora/batería) toma el color del tema de la app (mensaje eda-tema) y lo recuerda para la próxima vez.
   function pinta(c){if(!/^#[0-9a-fA-F]{3,8}$/.test(c||""))return;document.documentElement.style.background=document.body.style.background=c;var m=document.querySelector("meta[name=theme-color]");if(m)m.content=c}
