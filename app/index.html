@@ -612,7 +612,9 @@ const PROG_TXT={datos:'Cargando el edificio',reingresar:'Entrando',ingresar:'Ent
   compararOfertas:'Comparando ofertas con IA',resumirOferta:'Resumiendo la oferta con IA',resumenMesIA:'Escribiendo el resumen con IA',resumenAnioIA:'Escribiendo el resumen del año con IA',
   enviarMailsAsamblea:'Enviando los mails',crearEdificio:'Creando el edificio',redactarActa:'Redactando el acta'};
 const PROG_YA={datos:1,reingresar:1,ingresar:1,googleFin:1,oidcFin:1,googleElegir:1,cambiarEdificio:1,cambiarApto:1};
-const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1};
+const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1,infoEdificio:1,contactoClave:1,idiomaInfo:1,diccionario:1,miOpinion:1,clima:1};
+// Sin etiqueta propia, el aviso sale solo si la llamada viene de algo que la persona acaba de hacer (clic o tecla en el último segundo), no de cargas de fondo.
+let progUlt=0;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{progUlt=Date.now()},true));
 function progIni(txt){let w=document.getElementById('prog_wrap');if(!w){w=document.createElement('div');w.id='prog_wrap';w.className='prog-wrap';w.setAttribute('aria-live','polite');document.body.appendChild(w)}
   const e=document.createElement('div');e.className='prog';e.innerHTML='<div class="prog-c"><span class="prog-i run"></span><span class="prog-t"></span><button type="button" class="prog-x">Cerrar</button></div><div class="prog-b"><i></i></div>';
   e.querySelector('.prog-t').textContent=trTxt(txt)+'...';e.querySelector('.prog-x').onclick=()=>e.remove();w.appendChild(e);
@@ -620,7 +622,7 @@ function progIni(txt){let w=document.getElementById('prog_wrap');if(!w){w=docume
 function progFin(e,ok,txt){if(!e)return;clearInterval(e._t);const b=e.querySelector('.prog-b>i'),i=e.querySelector('.prog-i');b.style.width='100%';
   i.className='prog-i '+(ok?'ok':'err');i.textContent=ok?'✓':'!';if(!ok)e.classList.add('err');e.querySelector('.prog-t').textContent=trTxt(txt);
   setTimeout(()=>{e.style.transition='opacity .3s';e.style.opacity='0';setTimeout(()=>e.remove(),320)},ok?2600:7000)}
-function progEnvolver(fn,pr){if(PROG_NO[fn])return pr;const txt=PROG_TXT[fn]||'Procesando';let e=null;
+function progEnvolver(fn,pr){if(PROG_NO[fn]||(!PROG_TXT[fn]&&Date.now()-progUlt>1000))return pr;const txt=PROG_TXT[fn]||'Procesando';let e=null;
   const t=setTimeout(()=>{e=progIni(txt)},PROG_YA[fn]?0:700);
   return pr.then(r=>{clearTimeout(t);const err=r&&r.error;if(e)progFin(e,!err,err?'No se pudo completar':'Listo');return r},
     x=>{clearTimeout(t);if(e)progFin(e,false,'No se pudo completar');throw x})}
