@@ -30,7 +30,7 @@
   try{pinta(localStorage.getItem("eda-bg"))}catch(_){}
   addEventListener("message",function(e){
     try{var h=new URL(e.origin).hostname}catch(_){return}
-    if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h))return;
+    if(e.origin!==location.origin&&!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h))return;
     var d=e.data;
     // Protección contra clickjacking de la app (v41): confirma que esta página es de Tu Edificio al Día.
     if(d&&d.t==="eda-quien"){try{e.source.postMessage({t:"eda-host"},e.origin)}catch(_){}return}
@@ -38,10 +38,13 @@
     if(d!=="eda-ok"||ok)return;
     ok=true;var c=document.getElementById("cargando");if(c)c.remove();
   });
-  document.getElementById("app").src=u(A);
+  // v56: primero la app estática de este mismo sitio (/app/, abre al instante y le pide los datos al servidor).
+  // Si no avisa en 8 s, la de Apps Script como antes; y si tampoco, el link /a/~/ (varias cuentas de Google).
+  var S="/app/"+(B.indexOf("?")>=0?B.slice(B.indexOf("?")):""),F=document.getElementById("app");
+  F.src=u(S);
   setTimeout(function(){
-    // Si no avisó (varias cuentas de Google), prueba el link /a/~/ adentro de la misma página; si tampoco, abre ese link directo.
-    if(ok)return;document.getElementById("app").src=u(B);setTimeout(function(){if(!ok)location.replace(u(B))},12000)},8000);
+    if(ok)return;F.src=u(A);
+    setTimeout(function(){if(ok)return;F.src=u(B);setTimeout(function(){if(!ok)location.replace(u(B))},12000)},8000)},8000);
 })();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});
 </script>

@@ -1,7 +1,7 @@
 // Service worker de Tu Edificio al Día: hace que cada link corto se pueda instalar como app
 // y que el ícono abra aunque no haya conexión (muestra un aviso en vez de la página de error del navegador).
-// Solo guarda las páginas lanzadoras y los íconos de este sitio; la aplicación en sí (Apps Script) siempre se pide en línea.
-const CACHE = 'eda-v2';
+// Guarda las páginas lanzadoras, los íconos y la app estática (/app/). Los datos siempre se piden en línea al servidor.
+const CACHE = 'eda-v3';
 const BASE = ['icono-180.png', 'icono-192.png', 'icono-512.png'];
 
 self.addEventListener('install', e => {
@@ -20,6 +20,17 @@ const SIN_RED = '<!doctype html><html lang="es"><head><meta charset="utf-8"><met
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // La app (/app/, ~1 MB): la copia guardada al instante y se actualiza en segundo plano para la próxima vez que se abra.
+  // Una sola copia sin los parámetros (?e=..., ?admin=1): la página es la misma para todos los edificios.
+  if (req.mode === 'navigate' && new URL(req.url).pathname === '/app/') {
+    const key = new URL('/app/', self.location.origin).href;
+    e.respondWith(caches.open(CACHE).then(c => c.match(key).then(hit => {
+      const red = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
+      if (hit) { e.waitUntil(red.catch(() => {})); return hit; }
+      return red.catch(() => new Response(SIN_RED, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    })));
+    return;
+  }
   // Páginas: primero la red (así siempre se ve la versión actual); si no hay red, la copia guardada o el aviso.
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; })
