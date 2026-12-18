@@ -123,6 +123,12 @@ button.edsel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-alig
 .drop{border:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:4px;padding:34px 20px;text-align:center;cursor:pointer;background:var(--bg)}
 .drop:hover,.drop.over{background:var(--a100)}
 .aviso{font-size:13px;padding:10px 12px;border-radius:2px;background:var(--a100);color:var(--a800)}
+.vis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.vis-tipo{border:0;border-radius:12px;color:#fff;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.vis-tipo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vis-item{border:1px solid var(--div);border-left:4px solid var(--div);border-radius:4px;padding:10px 12px;max-width:760px}
+.vis-res{border-radius:10px;padding:18px;text-align:center;max-width:620px}.vis-res.ok{background:#e3f6ea;color:#0f5a2c;border:2px solid var(--verde)}.vis-res.no{background:#fdeaea;color:#8a1c1c;border:2px solid var(--rojo)}
+html[data-theme="dark"] .vis-res.ok{background:#123826;color:#bdf0cf}html[data-theme="dark"] .vis-res.no{background:#3d1512;color:#ffc9c9}
 .aviso.warn{background:var(--m100);color:var(--m800)}
 .falta{outline:2px solid var(--m800);outline-offset:1px}
 .masthead{border-top:3px solid var(--text);border-bottom:1px solid var(--text);padding:6px 0;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
@@ -653,16 +659,16 @@ const pqVacio=()=>({d:null,cargando:false,error:'',form:null,espero:null,wa:null
 
 const comVacio=()=>({lista:null,cargando:false,error:'',form:null,asambleas:[],puedeEditar:false,hoy:''});
 const asamVacio=()=>({lista:null,cargando:false,error:'',sel:null,paso:'preparar',calendar:false,mailCuota:null,claude:false,draft:null,guardando:'',redactando:false,generando:false,enviando:false,res:null});
-const datosVacios=()=>({fac:facVacio(),facAviso:null,pq:pqVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
+const datosVacios=()=>({fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
 const S=Object.assign(datosVacios(),{apEsq:(()=>{try{return ls.get('cuentas-edificio-esq')||'2d'}catch(e){return'2d'}})(),apRot:-30,vista:'panel',volverA:'panel',mes:hoyIso().slice(0,7),filtro:'todas',tipoGasto:'todas',modal:null,sync:'',loginError:'',loginUser:'',ingresando:false,cargando:false,dias:5,subirId:null,periodo:{modo:'actual'},prov:null,
   edTok:'',edInfo:null,modoAdmin:false,nuevoEd:null});
 // Roles: superadmin y admin administran; comisión ve todo sin modificar; propietario ve facturas y totales.
 const esAdminRol=()=>!!(S.yo&&(S.yo.rol==='admin'||S.yo.rol==='superadmin'));
 // Permisos del equipo del administrador: por módulo 'n' sin acceso, 'r' lectura, 'w' lectura y escritura (por defecto 'w').
 const PERM_MODS=[['facturas','Facturas y pagos'],['saldos','Saldos, cotización y cierres'],['proveedores','Proveedores'],['apartamentos','Apartamentos y propietarios'],
-  ['personal','Personal'],['asambleas','Asambleas'],['presupuestos','Presupuestos y trabajos'],['pendientes','Pendientes'],['auditoria','Auditoría'],['gastoscomunes','Gastos comunes'],['comunidad','Comunicados y reclamos'],['reservas','Reservas: cargar a pedido de una unidad'],['reservasok','Reservas: aprobar (segunda firma)'],['paquetes','Paquetes (portería)']];
+  ['personal','Personal'],['asambleas','Asambleas'],['presupuestos','Presupuestos y trabajos'],['pendientes','Pendientes'],['auditoria','Auditoría'],['gastoscomunes','Gastos comunes'],['comunidad','Comunicados y reclamos'],['reservas','Reservas: cargar a pedido de una unidad'],['reservasok','Reservas: aprobar (segunda firma)'],['paquetes','Paquetes (portería)'],['visitas','Visitas (portería)']];
 const TAB_MOD={cobrar:'gastoscomunes',panel:'facturas',informe:'facturas',totales:'facturas',saldos:'saldos',cotizacion:'saldos',cierres:'saldos',proveedores:'proveedores',proveedor:'proveedores',
-  apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',reservas:'reservas',paquetes:'paquetes'};
+  apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',reservas:'reservas',paquetes:'paquetes',visitas:'visitas',porteria:'visitas'};
 const permMod=m=>m&&S.yo&&S.yo.jefe&&S.yo.permisos?(S.yo.permisos[m]||'w'):'w';
 // En una sección de solo lectura el equipo ve la pantalla como la comisión (sin botones para cambiar nada). Apartamentos tiene
 // su propia vista de lectura para administradores, así que ahí lo frena el servidor.
@@ -749,6 +755,8 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   if(esLector())t.push(['saldos','Saldos BROU'],['cotizacion','Cotización dólar']);
   t.push(['proveedores','Proveedores']);
   t.push(['comunicados','Comunicados'+(S.cmSinLeer?' ('+S.cmSinLeer+')':'')],['reclamos','Reclamos'],['paquetes','Paquetes'+((S.paqPend||[]).length?' ('+S.paqPend.length+')':'')]);
+  if(S.yo&&!S.yo.global&&S.ed&&S.ed.visitas)t.push(['visitas','Visitas']);
+  if(esAdminRol()&&S.yo.global)t.push(['porteria','Portería']);
   if(S.ed&&S.ed.reservas)t.push(['reservas','Reservas']);
   if(esLector()||(S.ed&&S.ed.gc))t.push(['gastos',esLector()?'Gastos comunes':'Mis gastos comunes']);
   if(esAdmin()||(S.ed&&S.ed.planos))t.push(['planos','Planos']);
@@ -797,7 +805,7 @@ function aplicar(r){const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;
   Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
     misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
   cargarOpinion();cargarMiIdioma();if(cambioEd||!PUSH.estado)setTimeout(pushIniciar,300);
-  if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio()}
+  if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.por=porVacio()}
   ss.set(SK,r.token);if(r.yo&&r.yo.tema)ls.set(TK,r.yo.tema);aplicarTema();
   if(!tabsPermitidas().some(t=>t[0]===S.vista)&&S.vista!=='proveedor')S.vista='panel';
   if(esSuper()&&S.vista==='cotizacion'&&!S.movCot)cargarMovCot();
@@ -1028,7 +1036,7 @@ function navV(c){
   ${S.vista==='panel'||S.vista==='informe'||S.vista==='reparto'?`<select class="input" style="width:auto;min-width:170px" data-chg="mes" aria-label="Mes">${c.meses.map(k=>`<option value="${k}" ${k===S.mes?'selected':''}>${mesLabel(k)}</option>`).join('')}</select>`:''}
   </div></nav>`}
 // Menú: Panel a la vista y el resto en grupos desplegables (un grupo con una sola sección se muestra como botón directo).
-const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
+const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes','visitas','porteria']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
   ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','facturacion','referidos','importar','auditoria','idioma','opiniones','ayuda']]];
 function menuV(tabs){const lab={};tabs.forEach(([k,l])=>lab[k]=l);const usados={};
   const btn=k=>{usados[k]=1;return`<button class="${S.vista===k?'on':''}" data-act="tab" data-id="${k}">${esc(lab[k])}</button>`};
@@ -2146,6 +2154,7 @@ function modalV(){
   if(m.tipo==='recuperar')return recuperarV(m);
   if(m.tipo==='pagar')return pagarV(m);
   if(m.tipo==='pqEntregar'||m.tipo==='pqDevolver')return pqModalV(m);
+  if(m.tipo==='visScan')return visScanV(m);
   if(m.tipo==='prMail')return mailPrV(m);
   if(m.tipo==='contacto')return contactoV(m);
   if(m.tipo==='cobro')return cobroV(m);
@@ -2689,7 +2698,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   if(S.cargando)h='<main class="wrap login"><p class="muted">Cargando...</p></main>';
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista='panel';
-    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
+    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   const foco=focoActual();
   $app.innerHTML=h;
@@ -4608,6 +4617,206 @@ function pqCardV(){const l=S.paqPend||[];if(!l.length||!S.yo||S.yo.global)return
   return`<section class="pq-card noprint"><div style="font-weight:700">&#128230; ${l.length===1?'Tenés un paquete para retirar en portería':'Tenés '+l.length+' paquetes para retirar en portería'}</div>
     ${l.map(p=>`<div class="pq-i"><span>${pqQue(p)}<span class="small muted"> · llegó ${esc(pqHace(p.recibido))}</span></span><button class="btn btn-primary small" data-act="pqRetire" data-id="${esc(p.id)}">Ya lo retiré</button></div>`).join('')}</section>`}
 
+// ---------- visitas con QR y portería (Visitas.gs) ----------
+// La unidad crea invitaciones y las comparte por WhatsApp; el visitante muestra el QR de su pase; la portería lo escanea.
+// Escáner: cámara en vivo (BarcodeDetector o jsQR) y, si el navegador no deja usar la cámara (por ejemplo dentro de un
+// marco sin permiso), foto del QR con la cámara del celular o el código pegado a mano.
+const QRGEN_JS='https:\/\/cdn.jsdelivr.net\/npm\/qrcode-generator@1.4.4\/qrcode.js',JSQR_JS='https:\/\/cdn.jsdelivr.net\/npm\/jsqr@1.4.0\/dist\/jsQR.js';
+const _libP={};
+function cargarLib(url,glob){if(window[glob])return Promise.resolve(window[glob]);if(_libP[url])return _libP[url];
+  _libP[url]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=url;sc.onload=()=>res(window[glob]);sc.onerror=()=>{delete _libP[url];rej(new Error('No se pudo cargar el lector de QR. Revisá la conexión.'))};document.head.appendChild(sc)});return _libP[url]}
+function visVacio(){return{d:null,cargando:false,error:'',form:null,nueva:null,enviando:false,qr:{}}}
+function porVacio(){return{d:null,cargando:false,error:'',res:null,manual:null,enviando:false,aviso:'',cfg:null,pegar:false}}
+const VIS_COLOR={visita:'#2f6fe4',proveedor:'#8a4fe0',delivery:'#e0671a',recurrente:'#1a8a6e'};
+const VIS_ICO={visita:'&#128100;',proveedor:'&#128295;',delivery:'&#128692;',recurrente:'&#128197;'};
+const VIS_AYUDA={visita:'Una persona, un día. Entra con su QR.',proveedor:'Técnico o empresa, hasta 7 días seguidos.',delivery:'Vale 2 horas desde ahora, un solo ingreso.',recurrente:'Empleada, niñera o paseador: días fijos, hasta 90 días.'};
+const VIS_EST={activa:['Vigente','tag-verde'],pendiente:['Todavía no empieza','tag-outline'],vencida:['Vencida','tag-outline'],usada:['Usada','tag-outline'],revocada:['Cancelada','tag-outline']};
+const VIS_DIAS=[[1,'Lun'],[2,'Mar'],[3,'Mié'],[4,'Jue'],[5,'Vie'],[6,'Sáb'],[7,'Dom']];
+const visEstTag=v=>{const e=VIS_EST[v.estado]||[v.estado,'tag-outline'];return`<span class="tag ${e[1]}">${esc(e[0])}</span>`};
+function visWaTexto(v){const ed=S.ed||{},que=v.tipo==='delivery'?'Tu pase para entregar en ':v.tipo==='proveedor'?'Tu pase para trabajar en ':'Te espero en ';
+  return'Hola'+(v.nombre?' '+v.nombre:'')+'. '+que+(ed.nombre||'')+(ed.direccion?' ('+ed.direccion+')':'')+', '+v.vigencia+'. Mostrá este pase en la entrada: '+v.link}
+const visWaLink=v=>'https:\/\/wa.me\/?text='+encodeURIComponent(visWaTexto(v));
+// QR en SVG (se arma en el navegador; el link es lo único que va adentro).
+function visQrSvg(link){const X=S.vis;if(X.qr[link])return X.qr[link];
+  if(!window.qrcode){cargarLib(QRGEN_JS,'qrcode').then(()=>render()).catch(e=>{X.error=msgErr(e);render()});return'<p class="muted small"><span class="spin"></span>&nbsp; Armando el QR...</p>'}
+  const q=qrcode(0,'M');q.addData(link);q.make();return X.qr[link]=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+
+// ----- unidad -----
+const cargarVis=()=>cargarLista('vis','visitas');
+function visNuevaV(){const X=S.vis,v=X.nueva;if(!v)return'';
+  return`<section class="stack-sm" style="max-width:460px;padding:18px;border:1px solid var(--div);border-radius:6px;background:var(--surface);text-align:center">
+    <h3 style="margin:0">${X.recien?'&#10003; Invitación lista':'Pase de '+esc(v.nombre||v.empresa||'la visita')}</h3>
+    <div style="background:#fff;border-radius:8px;padding:10px;display:inline-block;margin:6px auto"><div style="width:min(64vw,240px)">${visQrSvg(v.link)}</div></div>
+    <div style="font-weight:700">${esc(v.nombre||v.empresa||'')}</div><div class="small muted">${esc(v.tipoTxt)} · ${esc(v.vigencia)}</div>
+    <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn-primary" href="${esc(visWaLink(v))}" target="_blank" rel="noopener">Mandar por WhatsApp &#8599;</a>
+      ${navigator.share?`<button class="btn btn-secondary" data-act="visCompartir" data-id="${esc(v.id)}">Compartir</button>`:''}
+      <button class="btn btn-secondary" data-act="visCopiar" data-id="${esc(v.id)}">${X.copiado===v.id?'Copiado &#10003;':'Copiar link'}</button>
+      <button class="btn btn-ghost" data-act="visNuevaOk">Listo</button></div>
+    <p class="small muted" style="margin:6px 0 0">La visita abre el link y muestra el QR en la entrada. Si cambiás de idea, cancelala abajo.</p></section>`}
+function visFormV(){const X=S.vis,F=X.form,t=F.tipo,hoy=hoyIso();
+  const fld=(id,lab,html,full)=>`<div class="field${full?' full':''}"><label for="${id}">${lab}</label>${html}</div>`;
+  const inp=(id,v,extra)=>`<input id="${id}" class="input" value="${esc(v||'')}" ${extra||''}>`;
+  let campos='';
+  if(t==='visita')campos=fld('vi_n','Nombre de la visita',inp('vi_n',F.nombre,'maxlength="80" autocomplete="off"'),true)+fld('vi_f','Día',inp('vi_f',F.fecha||hoy,'type="date" min="'+hoy+'"'))+fld('vi_u','Ingresos permitidos',`<select id="vi_u" class="input">${[1,2,3,4,5].map(n=>`<option ${+(F.usos||1)===n?'selected':''}>${n}</option>`).join('')}</select>`)+fld('vi_hd','Desde (opcional)',inp('vi_hd',F.hDesde,'type="time"'))+fld('vi_hh','Hasta (opcional)',inp('vi_hh',F.hHasta,'type="time"'));
+  else if(t==='delivery')campos=fld('vi_e','Empresa',`<select id="vi_e" class="input"><option value="">—</option>${['PedidosYa','Rappi','Mercado Libre','DAC','UES','Correo Uruguayo','Supermercado','Farmacia','Otra'].map(x=>`<option ${F.empresa===x?'selected':''}>${x}</option>`).join('')}</select>`)+fld('vi_n','Nombre (opcional)',inp('vi_n',F.nombre,'maxlength="80"'));
+  else campos=(t==='proveedor'?fld('vi_e','Empresa',inp('vi_e',F.empresa,'maxlength="60" placeholder="ej. Service de aire acondicionado"')):'')+fld('vi_n',t==='proveedor'?'Nombre del técnico (opcional si ponés la empresa)':'Nombre',inp('vi_n',F.nombre,'maxlength="80"'),t!=='proveedor')
+    +(t==='proveedor'?fld('vi_m','Motivo (opcional)',inp('vi_m',F.motivo,'maxlength="120" placeholder="ej. arreglo del calefón"'),true):'')
+    +fld('vi_d','Desde',inp('vi_d',F.desde||hoy,'type="date" min="'+hoy+'"'))+fld('vi_a','Hasta',inp('vi_a',F.hasta||hoy,'type="date" min="'+hoy+'"'))
+    +(t==='recurrente'?`<div class="field full"><label>Días</label><div class="row" style="gap:6px;flex-wrap:wrap">${VIS_DIAS.map(([n,l])=>`<label class="row small" style="gap:4px;cursor:pointer;border:1px solid var(--div);border-radius:4px;padding:6px 8px"><input type="checkbox" name="vi_dia" value="${n}" data-keep="1" ${(F.dias||[1,2,3,4,5]).includes(n)?'checked':''}> ${l}</label>`).join('')}</div></div>`:'')
+    +fld('vi_hd','Desde la hora (opcional)',inp('vi_hd',F.hDesde,'type="time"'))+fld('vi_hh','Hasta la hora (opcional)',inp('vi_hh',F.hHasta,'type="time"'));
+  return`<section class="stack" style="gap:12px;max-width:640px;padding:16px;border:1px solid var(--div);border-left:4px solid ${VIS_COLOR[t]};border-radius:4px;background:var(--surface)">
+    <h3 style="margin:0">${VIS_ICO[t]} ${esc(S.vis.d.tipos[t])}</h3><p class="small muted" style="margin:0">${esc(VIS_AYUDA[t])}</p>
+    <div class="grid2">${campos}</div><p class="err">${esc(F.error||'')}</p>
+    <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="visCrear" ${X.enviando?'disabled':''}>${X.enviando?'Creando...':'Crear invitación'}</button><button class="btn btn-ghost" data-act="visCancelarForm">Cancelar</button></div></section>`}
+function visitasV(){const X=S.vis,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(cargarVis,0);
+  const head=`<header class="stack-sm"><div class="kicker">${kicker()}</div><h1>Visitas</h1>
+    <p class="muted lead">Invitá a alguien y mandale su pase por WhatsApp: entra mostrando el QR en la portería y te llega el aviso cuando entra.</p></header>`;
+  if(!d)return`<main class="wrap stack">${head}${cargandoV(X)}</main>`;
+  if(!d.activo)return`<main class="wrap stack">${head}<p class="muted">Las visitas con QR todavía no están activadas en este edificio.</p></main>`;
+  const btn=t=>`<button class="vis-tipo" data-act="visNueva" data-id="${t}" style="background:${VIS_COLOR[t]}"><span style="font-size:26px">${VIS_ICO[t]}</span><span>${esc(d.tipos[t])}</span></button>`;
+  return`<main class="wrap stack">${head}${X.error?`<p class="err">${esc(X.error)}</p>`:''}
+  ${X.nueva?visNuevaV():X.form?visFormV():`<div class="vis-grid">${['visita','proveedor','delivery','recurrente'].map(btn).join('')}</div>`}
+  <section class="stack-sm"><h2>Próximas${d.proximas.length?' ('+d.proximas.length+')':''}</h2>
+  ${d.proximas.length?d.proximas.map(v=>`<article class="vis-item" style="border-left-color:${VIS_COLOR[v.tipo]||'var(--div)'}">
+    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(v.nombre||v.empresa)}</b><span class="small muted">${esc(v.tipoTxt)}${v.empresa&&v.nombre?' · '+esc(v.empresa):''}</span>${visEstTag(v)}${v.adentro?'<span class="tag tag-accent-2">Adentro</span>':''}</div>
+    <div class="small">${esc(v.vigencia)}${v.usosMax?' · '+v.usos+' de '+pl(v.usosMax,'ingreso','ingresos'):''}</div>
+    ${v.ingresos.length?`<div class="sub">Último ingreso: ${esc(fechaHora(v.ingresos[v.ingresos.length-1].en))}</div>`:''}
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><a class="btn btn-secondary small" href="${esc(visWaLink(v))}" target="_blank" rel="noopener">WhatsApp &#8599;</a><button class="btn btn-ghost small" data-act="visVerQr" data-id="${esc(v.id)}">Ver QR</button><button class="btn btn-ghost small" data-act="visRevocar" data-id="${esc(v.id)}" style="color:var(--m700)">Cancelar</button></div></article>`).join(''):'<p class="muted small">No tenés invitaciones vigentes.</p>'}</section>
+  ${d.anteriores.length?`<section class="stack-sm"><h2>Anteriores</h2><div class="scroll"><table class="table" style="min-width:560px"><thead><tr><th>Quién</th><th>Tipo</th><th>Cuándo</th><th>Ingresos</th><th>Estado</th></tr></thead><tbody>
+    ${d.anteriores.map(v=>`<tr><td>${esc(v.nombre||v.empresa)}${v.nota?`<div class="sub">${esc(v.nota)}</div>`:''}</td><td>${esc(v.tipoTxt)}</td><td class="small">${esc(v.tipo==='manual'?fechaHora(v.creado):v.vigencia)}</td>
+      <td class="small">${v.ingresos.map(x=>esc(fechaHora(x.en))).join('<br>')||'—'}</td><td>${v.tipo==='manual'?'<span class="tag tag-outline">Sin invitación</span>':visEstTag(v)}</td></tr>`).join('')}</tbody></table></div></section>`:''}
+  </main>`}
+
+// ----- portería -----
+const cargarPor=()=>cargarLista('por','visitasPorteria');
+function porCfgV(){const X=S.por,c=X.d.config||{};if(!esAdmContratadoOSuper())return'';
+  if(!X.cfg)return`<div class="row small" style="gap:8px;align-items:center"><span class="muted">Visitas con QR: <b>${c.activo?'activado':'desactivado'}</b>${c.activo?' · aviso al entrar: '+(c.avisoIngreso?'sí':'no')+' · ingresos por visita: '+c.usosVisita:''}</span><button class="btn btn-ghost small" data-act="porCfg">Configurar</button></div>`;
+  return`<section class="stack-sm" style="max-width:560px;padding:14px;border:1px solid var(--div);border-radius:6px"><h3 style="margin:0">Configuración de Visitas</h3>
+    <label class="row small" style="gap:8px;cursor:pointer"><input id="pc_a" type="checkbox" data-keep="1" ${c.activo?'checked':''}> <span><b>Activar visitas con QR</b> en ${esc(nomEd())}: las unidades ven la pestaña Visitas.</span></label>
+    <label class="row small" style="gap:8px;cursor:pointer"><input id="pc_i" type="checkbox" data-keep="1" ${c.avisoIngreso?'checked':''}> <span>Avisar a la unidad en el celular cuando entra su visita.</span></label>
+    <div class="field" style="max-width:260px"><label for="pc_u">Ingresos por invitación de visita (por defecto)</label><select id="pc_u" class="input">${[1,2,3,4,5].map(n=>`<option ${+c.usosVisita===n?'selected':''}>${n}</option>`).join('')}</select></div>
+    <p class="small muted" style="margin:0">El portero o la empresa de vigilancia entran con su usuario del equipo, con el permiso «Visitas (portería)».</p>
+    <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="porCfgGuardar" ${X.enviando?'disabled':''}>Guardar</button><button class="btn btn-ghost" data-act="porCfgCerrar">Cancelar</button></div></section>`}
+function porResV(){const r=S.por.res;if(!r)return'';const v=r.visita||{};
+  return`<section class="vis-res ${r.ok?'ok':'no'}" role="status"><div style="font-size:30px;font-weight:800">${r.ok?'&#10003; PUEDE ENTRAR':'&#10007; NO VALE'}</div>
+    ${v.id?`<div style="font-size:20px;font-weight:700;margin-top:4px">${esc(v.nombre||v.empresa)}</div><div>${esc(v.tipoTxt||'')} · ${esc(UN().S)} <b>${esc(v.unidad||'')}</b>${r.unidadNombre?' ('+esc(r.unidadNombre)+')':''}</div><div class="small">${esc(v.vigencia||'')}${v.usosMax?' · '+v.usos+' de '+pl(v.usosMax,'ingreso','ingresos'):''}</div>`:''}
+    ${r.ok?'':`<div style="margin-top:6px;font-weight:600">${esc(r.motivo)}</div>`}
+    <div class="row" style="gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">${r.ok?`<button class="btn btn-primary" style="font-size:17px;padding:10px 22px" data-act="porIngreso" data-id="${esc(v.id)}" ${S.por.enviando?'disabled':''}>Registrar ingreso</button>`:''}<button class="btn btn-secondary" data-act="porEscanear">Escanear otro</button><button class="btn btn-ghost" data-act="porResOk">Cerrar</button></div></section>`}
+function porManualV(){const X=S.por,F=X.manual,d=X.d;
+  return`<section class="stack" style="gap:12px;max-width:640px;padding:16px;border:1px solid var(--div);border-radius:4px;background:var(--surface)"><h3 style="margin:0">Ingreso sin invitación</h3>
+    <p class="small muted" style="margin:0">Llamá a la unidad. Si te autoriza, registrá el ingreso: queda anotado quién autorizó y la unidad recibe el aviso.</p>
+    <div class="grid2"><div class="field"><label for="pm_u">${esc(UN().S)}</label><select id="pm_u" class="input"><option value="">Elegir…</option>${(d.unidades||[]).map(u=>`<option value="${esc(u.usuario)}" ${F.unidad===u.usuario?'selected':''}>${esc(u.usuario)}${u.nombre?' · '+esc(u.nombre):''}</option>`).join('')}</select></div>
+      <div class="field"><label for="pm_n">Nombre de quien entra</label><input id="pm_n" class="input" value="${esc(F.nombre||'')}" maxlength="80"></div>
+      <div class="field"><label for="pm_e">Empresa (opcional)</label><input id="pm_e" class="input" value="${esc(F.empresa||'')}" maxlength="60"></div>
+      <div class="field"><label for="pm_a">¿Quién autorizó por teléfono?</label><input id="pm_a" class="input" value="${esc(F.autorizo||'')}" maxlength="80" placeholder="ej. Ana, la titular"></div></div>
+    <p class="err">${esc(F.error||'')}</p>
+    <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="porManualOk" ${X.enviando?'disabled':''}>Registrar ingreso</button><button class="btn btn-ghost" data-act="porManualCerrar">Cancelar</button></div></section>`}
+function porteriaV(){const X=S.por,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(cargarPor,0);
+  const head=`<header class="stack-sm"><div class="kicker">${kicker()}</div><h1>Portería</h1>
+    <p class="muted lead">Escaneá el QR del pase de la visita: si vale, registrás el ingreso y la unidad recibe el aviso.</p></header>`;
+  if(!d)return`<main class="wrap stack">${head}${cargandoV(X)}</main>`;
+  const hora=s=>esc(String(s||'').slice(11,16));
+  return`<main class="wrap stack">${head}${porCfgV()}${X.error?`<p class="err">${esc(X.error)}</p>`:''}
+  ${X.aviso?`<div class="aviso row" style="gap:10px;align-items:center;justify-content:space-between"><span>&#10003; ${esc(X.aviso)}</span><button class="btn btn-ghost small" data-act="porAvisoOk">Listo</button></div>`:''}
+  ${!d.activo?'<p class="muted">Visitas está desactivado en este edificio.'+(esAdmContratadoOSuper()?' Activalo en «Configurar».':' Pedile a la administración que lo active.')+'</p>':`
+  ${porResV()}
+  ${X.res?'':`<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn btn-primary" style="font-size:18px;padding:14px 26px" data-act="porEscanear">&#128247; Escanear QR</button>
+    <label class="btn btn-secondary" style="cursor:pointer">Sacar foto del QR<input id="por_foto" type="file" accept="image/*" capture="environment" style="display:none"></label>
+    <button class="btn btn-ghost" data-act="porPegar">Pegar código</button>${X.manual?'':`<button class="btn btn-ghost" data-act="porManual">Ingreso sin invitación</button>`}</div>
+    ${X.pegar?`<div class="row" style="gap:8px;max-width:640px"><input id="por_cod" class="input" style="flex:1" placeholder="Pegá el link del pase" autocomplete="off"><button class="btn btn-primary" data-act="porPegarOk">Validar</button></div>`:''}`}
+  ${X.manual?porManualV():''}
+  <section class="stack-sm"><h2>Adentro ahora${d.adentro.length?' ('+d.adentro.length+')':''}</h2>
+  ${d.adentro.length?`<div class="scroll"><table class="table" style="min-width:520px"><thead><tr><th>Quién</th><th>${esc(UN().S)}</th><th>Entró</th><th></th></tr></thead><tbody>
+    ${d.adentro.map(v=>{const x=v.ingresos.filter(z=>!z.salida).pop()||{};return`<tr><td><b>${esc(v.nombre||v.empresa)}</b><div class="sub">${esc(v.tipoTxt)}</div></td><td>${esc(v.unidad)}</td><td class="nw">${hora(x.en)}</td><td class="r"><button class="btn btn-secondary small" data-act="porSalida" data-id="${esc(v.id)}">Salió</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted small">No hay visitas adentro.</p>'}</section>
+  <section class="stack-sm"><h2>Esperados hoy${d.esperados.length?' ('+d.esperados.length+')':''}</h2>
+  ${d.esperados.length?`<div class="scroll"><table class="table" style="min-width:560px"><thead><tr><th>Quién</th><th>${esc(UN().S)}</th><th>Horario</th><th></th></tr></thead><tbody>
+    ${d.esperados.map(v=>`<tr><td><b>${esc(v.nombre||v.empresa)}</b><div class="sub">${esc(v.tipoTxt)}${v.motivo?' · '+esc(v.motivo):''}</div></td><td>${esc(v.unidad)}</td><td class="nw small">${v.hDesde||v.hHasta?esc((v.hDesde||'00:00')+'–'+(v.hHasta||'23:59')):'Todo el día'}</td>
+      <td class="r"><button class="btn btn-ghost small" data-act="porIngresoLista" data-id="${esc(v.id)}" title="Si no puede mostrar el QR: controlá el nombre antes">Ingreso sin QR</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted small">No hay visitas esperadas para hoy.</p>'}</section>
+  <section class="stack-sm"><h2>Últimos ingresos</h2>
+  ${d.ultimos.length?`<div class="scroll"><table class="table" style="min-width:560px"><thead><tr><th>Entró</th><th>Quién</th><th>${esc(UN().S)}</th><th>Salió</th><th>Registró</th></tr></thead><tbody>
+    ${d.ultimos.map(x=>`<tr><td class="nw small">${esc(fechaHora(x.en))}</td><td>${esc(x.nombre)}<div class="sub">${esc(x.tipoTxt)}</div></td><td>${esc(x.unidad)}</td><td class="nw small">${x.salida?hora(x.salida):'—'}</td><td class="small">${esc(x.por)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted small">Todavía no hay ingresos.</p>'}</section>`}
+  </main>`}
+const esAdmContratadoOSuper=()=>esSuper()||(esAdminRol()&&!(S.yo&&S.yo.jefe));
+
+// ----- escáner -----
+const VSCAN={stream:null,raf:0,det:null,canvas:null,busy:false};
+function visScanV(m){return`<div class="backdrop"><div class="dialog stack" style="width:min(560px,100%)"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">Escanear el QR del pase</div><button class="btn-x" data-act="porScanCerrar" aria-label="Cerrar">&#10005;</button></div>
+  <div style="position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:1/1"><video id="vis_video" playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+    <div style="position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none"></div></div>
+  <p class="small ${m.error?'err':'muted'}" style="margin:0">${esc(m.error||'Apuntá la cámara al QR. Se lee solo.')}</p>
+  ${m.error?`<label class="btn btn-primary" style="cursor:pointer;text-align:center">Sacar foto del QR<input id="por_foto" type="file" accept="image/*" capture="environment" style="display:none"></label>`:''}
+  <div class="dialog-actions"><button class="btn btn-secondary" data-act="porScanCerrar">Cerrar</button></div></div></div>`}
+function visScanStop(){cancelAnimationFrame(VSCAN.raf);VSCAN.raf=0;if(VSCAN.stream){VSCAN.stream.getTracks().forEach(t=>t.stop());VSCAN.stream=null}}
+async function visDecodificar(fuente,w,h){
+  if(VSCAN.det){try{const c=await VSCAN.det.detect(fuente);if(c&&c[0])return c[0].rawValue}catch(e){}}
+  const cv=VSCAN.canvas||(VSCAN.canvas=document.createElement('canvas'));const k=Math.min(1,900/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(fuente,0,0,cv.width,cv.height);
+  const jsQR=await cargarLib(JSQR_JS,'jsQR');const img=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(img.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});return r?r.data:''}
+async function visScanIniciar(){const m=S.modal;
+  try{if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))VSCAN.det=new BarcodeDetector({formats:['qr_code']})}catch(e){}}
+    if(!VSCAN.det)await cargarLib(JSQR_JS,'jsQR');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sin cámara');
+    VSCAN.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}
+  catch(e){if(S.modal===m){m.error='No se pudo abrir la cámara acá. Sacale una foto al QR con el botón de abajo, o pegá el código.';render()}return}
+  const paso=async()=>{if(!S.modal||S.modal.tipo!=='visScan'){visScanStop();return}
+    const v=document.getElementById('vis_video');
+    if(v&&v.srcObject!==VSCAN.stream){v.srcObject=VSCAN.stream;try{await v.play()}catch(e){}}
+    if(v&&v.readyState>=2&&!VSCAN.busy){VSCAN.busy=true;let t='';try{t=await visDecodificar(v,v.videoWidth,v.videoHeight)}catch(e){}VSCAN.busy=false;
+      if(t){visScanStop();S.modal=null;porValidar(t);return}}
+    VSCAN.raf=requestAnimationFrame(paso)};
+  VSCAN.raf=requestAnimationFrame(paso)}
+function visFoto(file){if(!file)return;const url=URL.createObjectURL(file),img=new Image();
+  img.onload=async()=>{let t='';try{t=await visDecodificar(img,img.naturalWidth,img.naturalHeight)}catch(e){}URL.revokeObjectURL(url);
+    if(S.modal&&S.modal.tipo==='visScan'){visScanStop();S.modal=null}
+    if(t)porValidar(t);else{S.por.error='No encontré un QR en la foto. Probá de nuevo, más cerca y con buena luz.';render()}};
+  img.onerror=()=>{URL.revokeObjectURL(url);S.por.error='No pude abrir la foto.';render()};img.src=url}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='por_foto'){visFoto(e.target.files&&e.target.files[0]);e.target.value=''}});
+function porValidar(cod){const X=S.por;X.error='';X.aviso='';X.enviando=true;X.pegar=false;render();
+  api('visitaValidar',S.token,String(cod||'')).then(r=>{X.enviando=false;X.res=r;render();try{navigator.vibrate&&navigator.vibrate(r.ok?80:[60,60,60])}catch(e){}scrollTo(0,0)})
+    .catch(e=>{X.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.error=msgErr(e);render()})}
+const porFin=(X,r)=>{X.enviando=false;X.d=r;X.res=null;X.manual=null;X.aviso='Ingreso registrado. Aviso a la unidad: '+(r.aviso||'')+'.';render();scrollTo(0,0)};
+
+const ACT_VIS={
+  visNueva:t=>{const X=S.vis;X.form={tipo:t,nombre:'',dias:[1,2,3,4,5]};X.nueva=null;X.error='';render();setTimeout(()=>{const e=document.getElementById(t==='delivery'?'vi_e':t==='proveedor'?'vi_e':'vi_n');e&&e.focus()},0)},
+  visCancelarForm:()=>{S.vis.form=null;render()},
+  visCrear:()=>{const X=S.vis,F=X.form;if(!F||X.enviando)return;const g=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+    Object.assign(F,{nombre:g('vi_n'),empresa:g('vi_e'),motivo:g('vi_m'),fecha:g('vi_f'),desde:g('vi_d'),hasta:g('vi_a'),hDesde:g('vi_hd'),hHasta:g('vi_hh'),usos:g('vi_u')||1,error:''});
+    if(F.tipo==='recurrente')F.dias=[...document.querySelectorAll('input[name="vi_dia"]:checked')].map(i=>+i.value);
+    X.enviando=true;render();
+    api('visitaNueva',S.token,F).then(r=>{X.enviando=false;X.d=r;X.form=null;X.nueva=r.nueva;X.recien=true;render();scrollTo(0,0)})
+      .catch(e=>{X.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);F.error=msgErr(e);render()})},
+  visNuevaOk:()=>{S.vis.nueva=null;S.vis.copiado='';render()},
+  visVerQr:id=>{const X=S.vis,v=(X.d.proximas||[]).find(x=>x.id===id);if(!v)return;X.nueva=v;X.recien=false;X.form=null;render();scrollTo(0,0)},
+  visCopiar:id=>{const X=S.vis,v=X.nueva;if(!v)return;const ok=()=>{X.copiado=id;render()};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v.link).then(ok).catch(()=>{prompt('Copiá el link:',v.link)});else prompt('Copiá el link:',v.link)},
+  visCompartir:()=>{const v=S.vis.nueva;if(v&&navigator.share)navigator.share({title:'Pase de ingreso',text:visWaTexto(v)}).catch(()=>{})},
+  visRevocar:id=>{const X=S.vis,v=(X.d.proximas||[]).find(x=>x.id===id);if(!v)return;
+    if(!confirm('¿Cancelar la invitación de '+(v.nombre||v.empresa)+'? El pase deja de servir.'))return;
+    api('visitaRevocar',S.token,id).then(r=>{X.d=r;if(X.nueva&&X.nueva.id===id)X.nueva=null;render()}).catch(e=>{X.error=msgErr(e);render()})},
+  porEscanear:()=>{const X=S.por;X.res=null;X.error='';X.aviso='';S.modal={tipo:'visScan'};render();visScanIniciar()},
+  porScanCerrar:()=>{visScanStop();S.modal=null;render()},
+  porResOk:()=>{S.por.res=null;render()},
+  porAvisoOk:()=>{S.por.aviso='';render()},
+  porPegar:()=>{S.por.pegar=!S.por.pegar;render();setTimeout(()=>{const e=document.getElementById('por_cod');e&&e.focus()},0)},
+  porPegarOk:()=>{const e=document.getElementById('por_cod'),t=e?e.value.trim():'';if(t)porValidar(t)},
+  porIngreso:id=>{const X=S.por;if(X.enviando)return;X.enviando=true;render();
+    api('visitaIngreso',S.token,id).then(r=>porFin(X,r)).catch(e=>{X.enviando=false;X.res={ok:false,motivo:msgErr(e),visita:(X.res||{}).visita};render()})},
+  porIngresoLista:id=>{const X=S.por,v=(X.d.esperados||[]).find(x=>x.id===id);if(!v)return;
+    if(!confirm('Ingreso sin QR de '+(v.nombre||v.empresa)+' ('+UN().s+' '+v.unidad+'). ¿Controlaste que sea esa persona?'))return;ACT_VIS.porIngreso(id)},
+  porSalida:id=>{const X=S.por;api('visitaSalida',S.token,id).then(r=>{X.d=r;render()}).catch(e=>{X.error=msgErr(e);render()})},
+  porManual:()=>{S.por.manual={};S.por.res=null;render()},
+  porManualCerrar:()=>{S.por.manual=null;render()},
+  porManualOk:()=>{const X=S.por,F=X.manual;if(!F||X.enviando)return;Object.assign(F,{unidad:val('pm_u'),nombre:val('pm_n').trim(),empresa:val('pm_e').trim(),autorizo:val('pm_a').trim(),error:''});
+    if(!F.unidad){F.error='Elegí la unidad.';render();return}
+    X.enviando=true;render();api('visitaManual',S.token,F).then(r=>porFin(X,r)).catch(e=>{X.enviando=false;F.error=msgErr(e);render()})},
+  porCfg:()=>{S.por.cfg=true;render()},
+  porCfgCerrar:()=>{S.por.cfg=null;render()},
+  porCfgGuardar:()=>{const X=S.por;if(X.enviando)return;const d={activo:document.getElementById('pc_a').checked,avisoIngreso:document.getElementById('pc_i').checked,usosVisita:+val('pc_u')};
+    X.enviando=true;render();api('visitasGuardarConfig',S.token,d).then(c=>{X.enviando=false;X.cfg=null;if(S.ed)S.ed.visitas=c.activo;X.d=null;S.vis=visVacio();X.aviso='Configuración guardada.';render()})
+      .catch(e=>{X.enviando=false;X.error=msgErr(e);render()})}
+};
+
 // ---------- avisos en el celular (notificaciones web) ----------
 // La app corre adentro de la página de tuedificioaldia.com: le pasa la configuración pública de Firebase; la página pide el
 // permiso (tiene que ser con un toque en la página, por eso el botón está abajo, en la página) y devuelve el identificador.
@@ -6433,6 +6642,7 @@ Object.assign(ACT,{
 });
 
 Object.assign(ACT,ACT_RS);
+Object.assign(ACT,ACT_VIS);
 // Tablero de Pendientes: mantener apretada una tarjeta y soltarla en otra columna (mouse, dedo o lápiz).
 // Con el mouse arranca al moverla unos píxeles; con el dedo, después de mantenerla apretada un instante (así se puede seguir
 // desplazando la pantalla). Un toque corto sigue abriendo la tarjeta.
