@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=69; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=70; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -660,7 +660,7 @@ const pqVacio=()=>({d:null,cargando:false,error:'',form:null,espero:null,wa:null
 
 const comVacio=()=>({lista:null,cargando:false,error:'',form:null,asambleas:[],puedeEditar:false,hoy:''});
 const asamVacio=()=>({lista:null,cargando:false,error:'',sel:null,paso:'preparar',calendar:false,mailCuota:null,claude:false,draft:null,guardando:'',redactando:false,generando:false,enviando:false,res:null});
-const datosVacios=()=>({fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
+const datosVacios=()=>({fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),llv:llvVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
 const S=Object.assign(datosVacios(),{apEsq:(()=>{try{return ls.get('cuentas-edificio-esq')||'2d'}catch(e){return'2d'}})(),apRot:-30,vista:'panel',volverA:'panel',mes:hoyIso().slice(0,7),filtro:'todas',tipoGasto:'todas',modal:null,sync:'',loginError:'',loginUser:'',ingresando:false,cargando:false,dias:5,subirId:null,periodo:{modo:'actual'},prov:null,
   edTok:'',edInfo:null,modoAdmin:false,nuevoEd:null});
 // Roles: superadmin y admin administran; comisión ve todo sin modificar; propietario ve facturas y totales.
@@ -808,7 +808,7 @@ function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:
   Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
     misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
   cargarOpinion();cargarMiIdioma();if(cambioEd||!PUSH.estado)setTimeout(pushIniciar,300);
-  if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.por=porVacio()}
+  if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.llv=llvVacio();S.por=porVacio()}
   ss.set(SK,r.token);if(r.yo&&r.yo.tema)ls.set(TK,r.yo.tema);aplicarTema();
   if(!tabsPermitidas().some(t=>t[0]===S.vista)&&S.vista!=='proveedor')S.vista=vistaInicio();
   if(esSuper()&&S.vista==='cotizacion'&&!S.movCot)cargarMovCot();
@@ -2243,6 +2243,8 @@ function modalV(){
   if(m.tipo==='pagar')return pagarV(m);
   if(m.tipo==='pqEntregar'||m.tipo==='pqDevolver')return pqModalV(m);
   if(m.tipo==='visScan')return visScanV(m);
+  if(m.tipo==='llave')return llaveModalV(m);
+  if(m.tipo==='llaveAct')return llaveActV(m);
   if(m.tipo==='prMail')return mailPrV(m);
   if(m.tipo==='contacto')return contactoV(m);
   if(m.tipo==='cobro')return cobroV(m);
@@ -4774,7 +4776,7 @@ const _libP={};
 function cargarLib(url,glob){if(window[glob])return Promise.resolve(window[glob]);if(_libP[url])return _libP[url];
   _libP[url]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=url;sc.onload=()=>res(window[glob]);sc.onerror=()=>{delete _libP[url];rej(new Error('No se pudo cargar el lector de QR. Revisá la conexión.'))};document.head.appendChild(sc)});return _libP[url]}
 function visVacio(){return{d:null,cargando:false,error:'',form:null,nueva:null,enviando:false,qr:{}}}
-function porVacio(){return{d:null,cargando:false,error:'',res:null,manual:null,enviando:false,aviso:'',cfg:null,pegar:false}}
+function porVacio(){return{d:null,cargando:false,error:'',res:null,manual:null,codigo:null,enviando:false,aviso:'',cfg:null,pegar:false}}
 const VIS_COLOR={visita:'#2f6fe4',proveedor:'#8a4fe0',delivery:'#e0671a',recurrente:'#1a8a6e'};
 const VIS_ICO={visita:'&#128100;',proveedor:'&#128295;',delivery:'&#128692;',recurrente:'&#128197;'};
 const VIS_AYUDA={visita:'Una persona, un día. Entra con su QR.',proveedor:'Técnico o empresa, hasta 7 días seguidos.',delivery:'Vale 2 horas desde ahora, un solo ingreso.',recurrente:'Empleada, niñera o paseador: días fijos, hasta 90 días.'};
@@ -4824,6 +4826,7 @@ function visitasV(){const X=S.vis,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(
   if(!d.activo)return`<main class="wrap stack">${head}<p class="muted">Las visitas con QR todavía no están activadas en este edificio.</p></main>`;
   const btn=t=>`<button class="vis-tipo" data-act="visNueva" data-id="${t}" style="background:${VIS_COLOR[t]}"><span style="font-size:26px">${VIS_ICO[t]}</span><span>${esc(d.tipos[t])}</span></button>`;
   return`<main class="wrap stack">${head}${X.error?`<p class="err">${esc(X.error)}</p>`:''}
+  ${d.llaves&&!X.nueva&&!X.form?llaveCardV():''}
   ${X.nueva?visNuevaV():X.form?visFormV():`<div class="vis-grid">${['visita','proveedor','delivery','recurrente'].map(btn).join('')}</div>`}
   <section class="stack-sm"><h2>Próximas${d.proximas.length?' ('+d.proximas.length+')':''}</h2>
   ${d.proximas.length?d.proximas.map(v=>`<article class="vis-item" style="border-left-color:${VIS_COLOR[v.tipo]||'var(--div)'}">
@@ -4839,14 +4842,19 @@ function visitasV(){const X=S.vis,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(
 // ----- portería -----
 const cargarPor=()=>cargarLista('por','visitasPorteria');
 function porCfgV(){const X=S.por,c=X.d.config||{};if(!esAdmContratadoOSuper())return'';
-  if(!X.cfg)return`<div class="row small" style="gap:8px;align-items:center"><span class="muted">Visitas con QR: <b>${c.activo?'activado':'desactivado'}</b>${c.activo?' · aviso al entrar: '+(c.avisoIngreso?'sí':'no')+' · ingresos por visita: '+c.usosVisita:''}</span><button class="btn btn-ghost small" data-act="porCfg">Configurar</button></div>`;
+  if(!X.cfg)return`<div class="row small" style="gap:8px;align-items:center"><span class="muted">Visitas con QR: <b>${c.activo?'activado':'desactivado'}</b>${c.activo?' · aviso al entrar: '+(c.avisoIngreso?'sí':'no')+' · ingresos por visita: '+c.usosVisita+' · llaves de residentes: '+(c.llaves?'sí':'no'):''}</span><button class="btn btn-ghost small" data-act="porCfg">Configurar</button></div>`;
   return`<section class="stack-sm" style="max-width:560px;padding:14px;border:1px solid var(--div);border-radius:6px"><h3 style="margin:0">Configuración de Visitas</h3>
     <label class="row small" style="gap:8px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input id="pc_a" type="checkbox" data-keep="1" ${c.activo?'checked':''}> <span><b>Activar visitas con QR</b> en ${esc(nomEd())}: las unidades ven la pestaña Visitas.</span></label>
     <label class="row small" style="gap:8px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input id="pc_i" type="checkbox" data-keep="1" ${c.avisoIngreso?'checked':''}> <span>Avisar a la unidad en el celular cuando entra su visita.</span></label>
+    <label class="row small" style="gap:8px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input id="pc_l" type="checkbox" data-keep="1" ${c.llaves?'checked':''}> <span><b>Llaves de residentes</b>: cada residente activa en su celular un QR que cambia cada 30 segundos (y un código de 6 números para decir por el portero). La portería lo valida y queda registrado el ingreso.</span></label>
     <div class="field" style="max-width:260px"><label for="pc_u">Ingresos por invitación de visita (por defecto)</label><select id="pc_u" class="input">${[1,2,3,4,5].map(n=>`<option ${+c.usosVisita===n?'selected':''}>${n}</option>`).join('')}</select></div>
     <p class="small muted" style="margin:0">El portero o la empresa de vigilancia entran con su usuario del equipo, con el permiso «Visitas (portería)».</p>
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="porCfgGuardar" ${X.enviando?'disabled':''}>Guardar</button><button class="btn btn-ghost" data-act="porCfgCerrar">Cancelar</button></div></section>`}
 function porResV(){const r=S.por.res;if(!r)return'';const v=r.visita||{};
+  if(r.residente)return`<section class="vis-res ${r.ok?'ok':'no'}" role="status"><div style="font-size:30px;font-weight:800">${r.ok?'&#10003; RESIDENTE':'&#10007; NO VALE'}</div>
+    ${v.unidad?`<div style="font-size:20px;font-weight:700;margin-top:4px">${esc(v.nombre||'')}</div><div>${esc(UN().S)} <b>${esc(v.unidad)}</b>${r.unidadNombre&&r.unidadNombre!==v.nombre?' ('+esc(r.unidadNombre)+')':''}</div>`:''}
+    ${r.ok?`<div class="small" style="margin-top:4px">Ingreso registrado a las ${esc(r.hora||'')} con su llave. Ya le podés abrir.</div>`:`<div style="margin-top:6px;font-weight:600">${esc(r.motivo)}</div>`}
+    <div class="row" style="gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button class="btn btn-secondary" data-act="porEscanear">Escanear otro</button>${S.por.d&&S.por.d.llaves?'<button class="btn btn-secondary" data-act="porCodigo">Otro código</button>':''}<button class="btn btn-ghost" data-act="porResOk">Cerrar</button></div></section>`;
   return`<section class="vis-res ${r.ok?'ok':'no'}" role="status"><div style="font-size:30px;font-weight:800">${r.ok?'&#10003; PUEDE ENTRAR':'&#10007; NO VALE'}</div>
     ${v.id?`<div style="font-size:20px;font-weight:700;margin-top:4px">${esc(v.nombre||v.empresa)}</div><div>${esc(v.tipoTxt||'')} · ${esc(UN().S)} <b>${esc(v.unidad||'')}</b>${r.unidadNombre?' ('+esc(r.unidadNombre)+')':''}</div><div class="small">${esc(v.vigencia||'')}${v.usosMax?' · '+v.usos+' de '+pl(v.usosMax,'ingreso','ingresos'):''}</div>`:''}
     ${r.ok?'':`<div style="margin-top:6px;font-weight:600">${esc(r.motivo)}</div>`}
@@ -4862,7 +4870,7 @@ function porManualV(){const X=S.por,F=X.manual,d=X.d;
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="porManualOk" ${X.enviando?'disabled':''}>Registrar ingreso</button><button class="btn btn-ghost" data-act="porManualCerrar">Cancelar</button></div></section>`}
 function porteriaV(){const X=S.por,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(cargarPor,0);
   const head=`<header class="stack-sm"><div class="kicker">${kicker()}</div><h1>Portería</h1>
-    <p class="muted lead">Escaneá el QR del pase de la visita: si vale, registrás el ingreso y la unidad recibe el aviso.</p></header>`;
+    <p class="muted lead">Escaneá el QR del pase de la visita: si vale, registrás el ingreso y la unidad recibe el aviso.${d&&d.llaves?' Los residentes muestran el QR de su llave o te dicen su código.':''}</p></header>`;
   if(!d)return`<main class="wrap stack">${head}${cargandoV(X)}</main>`;
   const hora=s=>esc(String(s||'').slice(11,16));
   return`<main class="wrap stack">${head}${porCfgV()}${X.error?`<p class="err">${esc(X.error)}</p>`:''}
@@ -4871,9 +4879,10 @@ function porteriaV(){const X=S.por,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout
   ${porResV()}
   ${X.res?'':`<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn btn-primary" style="font-size:18px;padding:14px 26px" data-act="porEscanear">&#128247; Escanear QR</button>
     <label class="btn btn-secondary" style="cursor:pointer">Sacar foto del QR<input id="por_foto" type="file" accept="image/&#42;" capture="environment" style="display:none"></label>
+    ${d.llaves&&!X.codigo?`<button class="btn btn-secondary" data-act="porCodigo">&#128273; Código de residente</button>`:''}
     <button class="btn btn-ghost" data-act="porPegar">Pegar código</button>${X.manual?'':`<button class="btn btn-ghost" data-act="porManual">Ingreso sin invitación</button>`}</div>
     ${X.pegar?`<div class="row" style="gap:8px;max-width:640px"><input id="por_cod" class="input" style="flex:1" placeholder="Pegá el link del pase" autocomplete="off"><button class="btn btn-primary" data-act="porPegarOk">Validar</button></div>`:''}`}
-  ${X.manual?porManualV():''}
+  ${X.manual?porManualV():''}${X.codigo&&!X.res?porCodigoV():''}
   <section class="stack-sm"><h2>Adentro ahora${d.adentro.length?' ('+d.adentro.length+')':''}</h2>
   ${d.adentro.length?`<div class="scroll"><table class="table" style="min-width:520px"><thead><tr><th>Quién</th><th>${esc(UN().S)}</th><th>Entró</th><th></th></tr></thead><tbody>
     ${d.adentro.map(v=>{const x=v.ingresos.filter(z=>!z.salida).pop()||{};return`<tr><td><b>${esc(v.nombre||v.empresa)}</b><div class="sub">${esc(v.tipoTxt)}</div></td><td>${esc(v.unidad)}</td><td class="nw">${hora(x.en)}</td><td class="r"><button class="btn btn-secondary small" data-act="porSalida" data-id="${esc(v.id)}">Salió</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted small">No hay visitas adentro.</p>'}</section>
@@ -4881,6 +4890,7 @@ function porteriaV(){const X=S.por,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout
   ${d.esperados.length?`<div class="scroll"><table class="table" style="min-width:560px"><thead><tr><th>Quién</th><th>${esc(UN().S)}</th><th>Horario</th><th></th></tr></thead><tbody>
     ${d.esperados.map(v=>`<tr><td><b>${esc(v.nombre||v.empresa)}</b><div class="sub">${esc(v.tipoTxt)}${v.motivo?' · '+esc(v.motivo):''}</div></td><td>${esc(v.unidad)}</td><td class="nw small">${v.hDesde||v.hHasta?esc((v.hDesde||'00:00')+'–'+(v.hHasta||'23:59')):'Todo el día'}</td>
       <td class="r"><button class="btn btn-ghost small" data-act="porIngresoLista" data-id="${esc(v.id)}" title="Si no puede mostrar el QR: controlá el nombre antes">Ingreso sin QR</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted small">No hay visitas esperadas para hoy.</p>'}</section>
+  ${porLlavesV()}
   <section class="stack-sm"><h2>Últimos ingresos</h2>
   ${d.ultimos.length?`<div class="scroll"><table class="table" style="min-width:560px"><thead><tr><th>Entró</th><th>Quién</th><th>${esc(UN().S)}</th><th>Salió</th><th>Registró</th></tr></thead><tbody>
     ${d.ultimos.map(x=>`<tr><td class="nw small">${esc(fechaHora(x.en))}</td><td>${esc(x.nombre)}<div class="sub">${esc(x.tipoTxt)}</div></td><td>${esc(x.unidad)}</td><td class="nw small">${x.salida?hora(x.salida):'—'}</td><td class="small">${esc(x.por)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted small">Todavía no hay ingresos.</p>'}</section>`}
@@ -4921,9 +4931,118 @@ function visFoto(file){if(!file)return;const url=URL.createObjectURL(file),img=n
   img.onerror=()=>{URL.revokeObjectURL(url);S.por.error='No pude abrir la foto.';render()};img.src=url}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='por_foto'){visFoto(e.target.files&&e.target.files[0]);e.target.value=''}});
 function porValidar(cod){const X=S.por;X.error='';X.aviso='';X.enviando=true;X.pegar=false;render();
-  api('visitaValidar',S.token,String(cod||'')).then(r=>{X.enviando=false;X.res=r;render();try{navigator.vibrate&&navigator.vibrate(r.ok?80:[60,60,60])}catch(e){}scrollTo(0,0)})
+  api('visitaValidar',S.token,String(cod||'')).then(r=>{X.enviando=false;X.res=r;render();porTrasLlave(r);scrollTo(0,0)})
     .catch(e=>{X.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.error=msgErr(e);render()})}
 const porFin=(X,r)=>{X.enviando=false;X.d=r;X.res=null;X.manual=null;X.aviso='Ingreso registrado. Aviso a la unidad: '+(r.aviso||'')+'.';render();scrollTo(0,0)};
+
+// ---------- llaves de residentes (Llaves.gs, Visitas fase 3) ----------
+// La llave vive en este navegador: CryptoKey NO extraíble en IndexedDB (se puede usar para firmar, no leer ni copiar).
+// QR "R1.<llave>.<paso>.<firma>" y código de 6 números, cambian cada 30 s y se calculan acá: andan sin internet.
+const LLV_B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',LLV_PASO=30000;
+function llvVacio(){return{d:null,cargando:false,error:'',local:null,localOk:false,enviando:false}}
+function llvDb(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('Este navegador no permite guardar la llave.'));
+  const r=indexedDB.open('eda-llaves',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(new Error('Este navegador no permite guardar la llave (¿modo privado?).'))})}
+function llvIdb(modo,fn){return llvDb().then(db=>new Promise((res,rej)=>{const t=db.transaction('k',modo),st=t.objectStore('k'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error||new Error('No se pudo guardar la llave.'))}))}
+const llvClaveLocal=()=>S.ed&&S.yo?S.ed.id+'|'+S.yo.usuario+'|'+(S.yo.miembro||''):'';
+const llvLeer=()=>llvIdb('readonly',st=>st.get(llvClaveLocal())),llvGuardarLocal=v=>llvIdb('readwrite',st=>st.put(v,llvClaveLocal())),llvBorrarLocal=()=>llvIdb('readwrite',st=>st.delete(llvClaveLocal()));
+function llvDispositivo(){const u=navigator.userAgent||'';return/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Celular Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'PC Windows':'Celular'}
+function cargarLlv(){const L=S.llv;L.cargando=true;L.error='';render();
+  Promise.all([api('llaveMias',S.token),llvLeer().catch(()=>null)]).then(([d,loc])=>{L.cargando=false;L.d=d;
+    if(loc&&!(d.llaves||[]).some(x=>x.id===loc.id)){llvBorrarLocal().catch(()=>{});loc=null} // revocada o la clave cambió
+    if(loc){loc.desfase=d.ahora-Date.now();llvGuardarLocal(loc).catch(()=>{})}
+    L.local=loc||null;L.localOk=true;render()})
+  .catch(e=>{L.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);L.error=msgErr(e);render()})}
+async function llvHmac(key,txt){return new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(txt)))}
+function llvB32(b,n){let bits='',s='';b.forEach(x=>bits+=('0000000'+x.toString(2)).slice(-8));for(let i=0;s.length<n&&i+5<=bits.length;i+=5)s+=LLV_B32[parseInt(bits.slice(i,i+5),2)];return s}
+async function llvGenerar(loc,paso){const f=await llvHmac(loc.key,'R1|'+loc.id+'|'+paso),c=await llvHmac(loc.key,'C1|'+loc.id+'|'+paso);
+  const n=((c[0]&127)*16777216+(c[1]<<16)+(c[2]<<8)+c[3])%1000000;
+  return{qr:'R1.'+loc.id+'.'+paso.toString(36)+'.'+llvB32(f,10),codigo:('000000'+n).slice(-6)}}
+function llaveCardV(){let L=S.llv;if(L.d&&S.yo&&(L.d.unidad!==S.yo.usuario||L.d.persona!==(S.yo.miembro||'')))L=S.llv=llvVacio(); // cambió de apartamento o de persona
+  const d=L.d;if(!d&&!L.cargando&&!L.error)setTimeout(cargarLlv,0);
+  const caja=x=>`<section class="stack-sm" style="max-width:560px;padding:16px;border:1px solid var(--div);border-left:4px solid #0f5a2c;border-radius:6px;background:var(--surface)"><h2 style="margin:0">&#128273; Mi llave</h2>${x}</section>`;
+  if(!d)return L.error?caja(`<p class="err">${esc(L.error)}</p><button class="btn btn-ghost small" data-act="llvRecargar">Reintentar</button>`):caja('<p class="muted small"><span class="spin"></span>&nbsp; Cargando...</p>');
+  if(!d.activo)return'';
+  return caja(`<p class="small muted" style="margin:0">Un QR que cambia cada 30 segundos para entrar al edificio. Mostralo en la portería o decí el código de 6 números por el portero. Anda sin internet.</p>
+    ${L.local?`<button class="btn btn-primary" style="font-size:18px;padding:14px 26px" data-act="llvMostrar">&#128273; Mostrar mi llave</button>`
+      :`<button class="btn btn-primary" data-act="llvActivar">Activar la llave en este ${esc(/PC|Mac/.test(llvDispositivo())?'dispositivo':'celular')}</button>`}
+    ${L.error?`<p class="err">${esc(L.error)}</p>`:''}
+    ${(d.llaves||[]).length?`<div class="scroll"><table class="table" style="min-width:420px"><thead><tr><th>Dispositivo</th>${d.titular?'<th>Persona</th>':''}<th>Último uso</th><th></th></tr></thead><tbody>
+      ${d.llaves.map(x=>`<tr><td>${esc(x.dispositivo)}${L.local&&L.local.id===x.id?' <span class="tag tag-verde">este</span>':''}<div class="sub">Activada ${esc(fechaHora(x.creada))}</div></td>${d.titular?`<td class="small">${esc(x.personaNombre)}</td>`:''}<td class="small">${x.ultimoUso?esc(fechaHora(x.ultimoUso)):'—'}</td>
+        <td class="r"><button class="btn btn-ghost small" style="color:var(--m700)" data-act="llvRevocar" data-id="${esc(x.id)}">Revocar</button></td></tr>`).join('')}</tbody></table></div>`:''}
+    <p class="small muted" style="margin:0">Si perdés el celular, revocá su llave desde acá o pedíselo a la administración. Si cambiás tu clave, la llave se vuelve a activar.</p>`)}
+function llaveActV(m){return`<div class="backdrop"><div class="dialog stack" style="width:min(440px,100%)"><div class="dialog-title">Activar mi llave</div>
+  <p class="small muted" style="margin:0">Por seguridad, escribí tu clave. La llave queda guardada solo en este ${esc(/PC|Mac/.test(llvDispositivo())?'dispositivo':'celular')} y nadie la puede copiar.</p>
+  <div class="field"><label for="llv_pw">Tu clave</label><input id="llv_pw" class="input" type="password" autocomplete="current-password"></div>
+  <div class="field"><label for="llv_dn">Nombre de este dispositivo</label><input id="llv_dn" class="input" maxlength="40" value="${esc(m.disp||llvDispositivo())}"></div>
+  <p class="err">${esc(m.error||'')}</p>
+  <div class="dialog-actions"><button class="btn btn-secondary" data-act="llvCerrar">Cancelar</button><button class="btn btn-primary" data-act="llvActivarOk" ${m.enviando?'disabled':''}>${m.enviando?'Activando...':'Activar'}</button></div></div></div>`}
+function llaveModalV(m){const loc=S.llv.local||{};
+  return`<div class="backdrop" style="background:#0b1f14"><div class="dialog stack" style="width:min(420px,100%);text-align:center;gap:10px">
+  <div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">&#128273; ${esc(loc.edificioNombre||nomEd())}</div><button class="btn-x" data-act="llvCerrar" aria-label="Cerrar">&#10005;</button></div>
+  <div style="font-weight:700;font-size:18px">${esc(loc.nombre||'')}</div><div class="small muted">${esc(UN().S)} ${esc(loc.unidad||'')}</div>
+  <div style="background:#fff;border-radius:10px;padding:12px;margin:0 auto;width:min(78vw,300px)"><div id="llv_qr" style="aspect-ratio:1/1"><span class="spin"></span></div></div>
+  <div id="llv_cod" style="font-size:34px;font-weight:800;letter-spacing:.18em;font-variant-numeric:tabular-nums">······</div>
+  <div style="height:6px;background:var(--div);border-radius:3px;overflow:hidden"><div id="llv_bar" style="height:100%;width:100%;background:var(--verde);transition:width .4s linear"></div></div>
+  <div class="small muted">Cambia en <b id="llv_seg">30</b> s · Subí el brillo de la pantalla</div>
+  <p class="err" id="llv_err">${esc(m.error||'')}</p></div></div>`}
+let LLV_T=0,LLV_WL=null;
+function llvMostrarIniciar(){clearInterval(LLV_T);let ultimo=-1;
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{LLV_WL=w}).catch(()=>{})}catch(e){}
+  const tick=async()=>{if(!S.modal||S.modal.tipo!=='llave'){clearInterval(LLV_T);try{LLV_WL&&LLV_WL.release()}catch(e){}LLV_WL=null;return}
+    const loc=S.llv.local;if(!loc)return;const t=Date.now()+(loc.desfase||0),paso=Math.floor(t/LLV_PASO),resta=LLV_PASO-(t%LLV_PASO);
+    const seg=document.getElementById('llv_seg'),bar=document.getElementById('llv_bar');if(seg)seg.textContent=Math.ceil(resta/1000);if(bar)bar.style.width=(resta/LLV_PASO*100)+'%';
+    const qd=document.getElementById('llv_qr');if(paso===ultimo&&qd&&qd.dataset.p===String(paso))return;ultimo=paso;
+    try{const g=await llvGenerar(loc,paso),lib=window.qrcode||await cargarLib(QRGEN_JS,'qrcode');const q=lib(0,'M');q.addData(g.qr);q.make();
+      const qd2=document.getElementById('llv_qr'),cd=document.getElementById('llv_cod');if(qd2){qd2.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});qd2.dataset.p=String(paso)}
+      if(cd)cd.textContent=g.codigo.slice(0,3)+' '+g.codigo.slice(3)}
+    catch(e){const er=document.getElementById('llv_err');if(er)er.textContent='No se pudo armar la llave: '+msgErr(e)}};
+  tick();LLV_T=setInterval(tick,500)}
+// ----- portería: código de residente -----
+function porCodigoV(){const X=S.por,F=X.codigo,d=X.d;
+  return`<section class="stack" style="gap:12px;max-width:560px;padding:16px;border:1px solid var(--div);border-left:4px solid #0f5a2c;border-radius:4px;background:var(--surface)"><h3 style="margin:0">&#128273; Código de residente</h3>
+    <p class="small muted" style="margin:0">El residente abre «Mi llave» en su celular y te dice el código de 6 números (cambia cada 30 segundos).</p>
+    <div class="grid2"><div class="field"><label for="pk_u">${esc(UN().S)}</label><select id="pk_u" class="input"><option value="">Elegir…</option>${(d.unidades||[]).map(u=>`<option value="${esc(u.usuario)}" ${F.unidad===u.usuario?'selected':''}>${esc(u.usuario)}${u.nombre?' · '+esc(u.nombre):''}</option>`).join('')}</select></div>
+      <div class="field"><label for="pk_c">Código</label><input id="pk_c" class="input" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" style="font-size:20px;letter-spacing:.12em"></div></div>
+    <p class="err">${esc(F.error||'')}</p>
+    <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="porCodigoOk" ${X.enviando?'disabled':''}>${X.enviando?'Validando...':'Validar'}</button><button class="btn btn-ghost" data-act="porCodigoCerrar">Cancelar</button></div></section>`}
+function porLlavesV(){const X=S.por,l=X.d.llaves;if(!l)return'';
+  return`<section class="stack-sm"><h2>Llaves de residentes${l.length?' ('+l.length+')':''}</h2>
+  ${l.length?`<details><summary class="small" style="cursor:pointer">Ver las llaves activas</summary><div class="scroll"><table class="table" style="min-width:560px"><thead><tr><th>${esc(UN().S)}</th><th>Persona</th><th>Dispositivo</th><th>Último uso</th><th></th></tr></thead><tbody>
+    ${l.map(x=>`<tr><td>${esc(x.unidad)}</td><td>${esc(x.nombre)}</td><td class="small">${esc(x.dispositivo)}<div class="sub">desde ${esc(fechaHora(x.creada))}</div></td><td class="small">${x.ultimoUso?esc(fechaHora(x.ultimoUso)):'—'}</td>
+      <td class="r"><button class="btn btn-ghost small" style="color:var(--m700)" data-act="porLlaveRevocar" data-id="${esc(x.id)}">Revocar</button></td></tr>`).join('')}</tbody></table></div></details>`
+    :'<p class="muted small">Todavía ningún residente activó su llave. Cada uno la activa en su celular: Visitas → Mi llave.</p>'}</section>`}
+const ACT_LLV={
+  llvRecargar:()=>cargarLlv(),
+  llvActivar:()=>{if(!window.crypto||!crypto.subtle){S.llv.error='Este navegador no permite la llave. Probá con Chrome o Safari actualizados.';render();return}
+    S.modal={tipo:'llaveAct'};render();setTimeout(()=>{const e=document.getElementById('llv_pw');e&&e.focus()},50)},
+  llvActivarOk:()=>{const m=S.modal;if(!m||m.enviando)return;const pw=val('llv_pw'),dn=val('llv_dn').trim();m.disp=dn;
+    if(!pw){m.error='Escribí tu clave.';render();return}
+    m.enviando=true;m.error='';render();
+    api('llaveActivar',S.token,pw,dn).then(async r=>{const n=r.nueva;
+      try{const raw=Uint8Array.from(atob(n.secreto),c=>c.charCodeAt(0));
+        const key=await crypto.subtle.importKey('raw',raw,{name:'HMAC',hash:'SHA-256'},false,['sign']);raw.fill(0);
+        const loc={id:n.id,key:key,unidad:n.unidad,persona:n.persona,nombre:n.nombre,edificio:n.edificio,edificioNombre:n.edificioNombre,desfase:r.ahora-Date.now()};
+        await llvGuardarLocal(loc);S.llv.d=r;S.llv.local=loc;S.modal={tipo:'llave'};render();llvMostrarIniciar()}
+      catch(e){api('llaveRevocar',S.token,n.id).catch(()=>{});m.enviando=false;m.error='No se pudo guardar la llave en este navegador: '+msgErr(e);render()}})
+    .catch(e=>{m.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);m.error=msgErr(e);render()})},
+  llvMostrar:()=>{if(!S.llv.local)return;S.modal={tipo:'llave'};render();llvMostrarIniciar()},
+  llvCerrar:()=>{S.modal=null;render()},
+  llvRevocar:id=>{const L=S.llv,x=(L.d.llaves||[]).find(z=>z.id===id);if(!x)return;
+    if(!confirm('¿Revocar la llave de '+x.dispositivo+'? Deja de servir para entrar.'))return;
+    api('llaveRevocar',S.token,id).then(r=>{L.d=r;if(L.local&&L.local.id===id){llvBorrarLocal().catch(()=>{});L.local=null}render()}).catch(e=>{L.error=msgErr(e);render()})},
+  porCodigo:()=>{S.por.codigo={};S.por.res=null;S.por.manual=null;render();setTimeout(()=>{const e=document.getElementById('pk_u');e&&e.focus()},0)},
+  porCodigoCerrar:()=>{S.por.codigo=null;render()},
+  porCodigoOk:()=>{const X=S.por,F=X.codigo;if(!F||X.enviando)return;F.unidad=val('pk_u');const c=val('pk_c').replace(/\D/g,'');F.error='';
+    if(!F.unidad){F.error='Elegí la unidad.';render();return}if(c.length!==6){F.error='El código tiene 6 números.';render();return}
+    X.enviando=true;render();api('llaveCodigo',S.token,F.unidad,c).then(r=>{X.enviando=false;X.res=r;if(r.ok)X.codigo=null;else F.error=r.motivo;render();porTrasLlave(r);scrollTo(0,0)})
+      .catch(e=>{X.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);F.error=msgErr(e);render()})},
+  porLlaveRevocar:id=>{const X=S.por,x=(X.d.llaves||[]).find(z=>z.id===id);if(!x)return;
+    if(!confirm('¿Revocar la llave de '+x.nombre+' ('+UN().s+' '+x.unidad+', '+x.dispositivo+')? Deja de servir para entrar.'))return;
+    api('llaveRevocarAdm',S.token,id).then(r=>{X.d=r;render()}).catch(e=>{X.error=msgErr(e);render()})}
+};
+// Después de un ingreso de residente, refresca la lista de últimos ingresos sin tapar el resultado.
+function porTrasLlave(r){try{navigator.vibrate&&navigator.vibrate(r.ok?80:[60,60,60])}catch(e){}
+  if(r&&r.residente&&r.ok)api('visitasPorteria',S.token).then(d=>{S.por.d=d;render()}).catch(()=>{})}
 
 const ACT_VIS={
   visNueva:t=>{const X=S.vis;X.form={tipo:t,nombre:'',dias:[1,2,3,4,5]};X.nueva=null;X.error='';render();setTimeout(()=>{const e=document.getElementById(t==='delivery'?'vi_e':t==='proveedor'?'vi_e':'vi_n');e&&e.focus()},0)},
@@ -4960,8 +5079,8 @@ const ACT_VIS={
     X.enviando=true;render();api('visitaManual',S.token,F).then(r=>porFin(X,r)).catch(e=>{X.enviando=false;F.error=msgErr(e);render()})},
   porCfg:()=>{S.por.cfg=true;render()},
   porCfgCerrar:()=>{S.por.cfg=null;render()},
-  porCfgGuardar:()=>{const X=S.por;if(X.enviando)return;const d={activo:document.getElementById('pc_a').checked,avisoIngreso:document.getElementById('pc_i').checked,usosVisita:+val('pc_u')};
-    X.enviando=true;render();api('visitasGuardarConfig',S.token,d).then(c=>{X.enviando=false;X.cfg=null;if(S.ed)S.ed.visitas=c.activo;X.d=null;S.vis=visVacio();X.aviso='Configuración guardada.';render()})
+  porCfgGuardar:()=>{const X=S.por;if(X.enviando)return;const d={activo:document.getElementById('pc_a').checked,avisoIngreso:document.getElementById('pc_i').checked,usosVisita:+val('pc_u'),llaves:document.getElementById('pc_l').checked};
+    X.enviando=true;render();api('visitasGuardarConfig',S.token,d).then(c=>{X.enviando=false;X.cfg=null;if(S.ed)S.ed.visitas=c.activo;X.d=null;S.vis=visVacio();S.llv=llvVacio();X.aviso='Configuración guardada.';render()})
       .catch(e=>{X.enviando=false;X.error=msgErr(e);render()})}
 };
 
@@ -6824,7 +6943,7 @@ Object.assign(ACT,{
 });
 
 Object.assign(ACT,ACT_RS);
-Object.assign(ACT,ACT_VIS);
+Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);
 // Tablero de Pendientes: mantener apretada una tarjeta y soltarla en otra columna (mouse, dedo o lápiz).
 // Con el mouse arranca al moverla unos píxeles; con el dedo, después de mantenerla apretada un instante (así se puede seguir
 // desplazando la pantalla). Un toque corto sigue abriendo la tarjeta.
