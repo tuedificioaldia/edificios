@@ -57,8 +57,12 @@
     document.body.appendChild(banner);
   }
 
+  // Solo la app que esta misma página tiene adentro (el iframe #app), servida por Apps Script o por /app/ de este sitio.
+  // Antes se aceptaba cualquier *.googleusercontent.com: otra app de Apps Script podía abrir esta página y cambiar la
+  // suscripción de avisos (pentest 19/12/2026). Además /app/ (mismo sitio) quedaba afuera y no podía activar los avisos.
+  function deMiApp(e) { var f = document.getElementById('app'); return !!f && e.source === f.contentWindow && (deGoogle(e.origin) || e.origin === location.origin); }
   addEventListener('message', function (e) {
-    if (!deGoogle(e.origin)) return;
+    if (!deMiApp(e)) return;
     var d = e.data;
     if (!d || typeof d !== 'object') return;
     if (d.t === 'eda-push-cfg') {

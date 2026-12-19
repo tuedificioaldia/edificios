@@ -1899,7 +1899,7 @@ const urlComoLlegarEmbed=(o,d)=>'https:\/\/maps.google.com\/maps?saddr='+encodeU
 // Dígito verificador de la cédula uruguaya (aviso, no bloquea: puede haber documentos extranjeros).
 function ciValida(ci){ci=String(ci||'').replace(/\D/g,'');if(ci.length<7||ci.length>8)return false;ci=ci.padStart(8,'0');const w=[2,9,8,7,6,3,4];let s=0;for(let i=0;i<7;i++)s+=(+ci[i])*w[i];return(10-s%10)%10===+ci[7]}
 function cargarPersonal(mes){const P=S.per;P.cargando=true;P.error='';if(mes)P.mes=mes;render();
-  api('personal',S.token,P.mes).then(r=>{P.d=r;P.mes=r.mes;P.cargando=false;render()})
+  api('personal',S.token,P.mes).then(r=>{P.d=r;P.mes=r.mes;P.cargando=false;P.lic=null;render()})
   .catch(e=>{P.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);P.error='No se pudo cargar el personal: '+msgErr(e);render()})}
 const empDe=m=>S.per.d&&S.per.d.personal.find(e=>e.id===m.emp);
 // Agrupa las marcas por persona y día y arma los tramos entrada → salida.
@@ -1919,9 +1919,10 @@ function personalV(){const P=S.per,adm=esAdmin(),ed=S.ed||{};
     <p class="small">${ed.direccion?`Edificio: <strong>${esc(ed.direccion)}</strong> <button class="btn btn-ghost small" data-act="edMapa">Ver en el mapa</button>`:`<span class="muted">El edificio todavía no tiene la dirección cargada${esSuper()?' (se carga en Copropiedades → Editar)':''}.</span>`}</p></header>`;
   if(!P.d)return`<main class="wrap" id="per_main">${cab}${P.error?`<p class="err">${esc(P.error)}</p><div><button class="btn btn-secondary" data-act="perRecargar">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>'}</main>`;
   const d=P.d,act=d.personal.filter(e=>e.activo),bajas=d.personal.filter(e=>!e.activo);
-  const seg=[['personal','Personal ('+act.length+')'],['marcas','Marcas'],['horas','Horas del mes']];
+  const seg=[['personal','Personal ('+act.length+')'],['marcas','Marcas'],['horas','Horas del mes'],['licencias','Licencias']].concat(adm?[['certificados','Certificaciones']]:[]);
   let cuerpo='';
-  if(P.sub==='personal'){
+  if(P.sub==='licencias'||P.sub==='certificados')cuerpo=licCuerpoV(P.sub);
+  else if(P.sub==='personal'){
     const fila=e=>`<tr><td><div style="font-weight:600">${esc(nomEmp(e))}</div><div class="sub">${esc(e.cargo||'')}${e.horario?' · '+esc(horarioTxt(e.horario)):''}</div></td>
       ${adm?`<td class="num nw">${esc(ciFmt(e.cedula))}${e.cedula&&!ciValida(e.cedula)?' <span class="tag tag-accent-2" title="El dígito verificador no coincide">revisar</span>':''}</td>`:''}
       <td class="nw">${e.celular?esc(e.celular)+' '+waBtn(e.celular):'<span class="muted">—</span>'}</td>
@@ -1959,6 +1960,72 @@ function personalV(){const P=S.per,adm=esAdmin(),ed=S.ed||{};
   <div class="seg noprint" style="align-self:flex-start">${seg.map(([k,l])=>`<button class="${P.sub===k?'on':''}" data-act="perSub" data-id="${k}">${l}</button>`).join('')}</div>
   ${cuerpo}</main>`}
 
+// ---------- Licencias y certificaciones médicas (Licencias.gs) ----------
+function licCargar(){const P=S.per;P.licCargando=true;P.licErr='';render();
+  api('persLicencias',S.token).then(r=>{P.lic=r;P.licCargando=false;render()}).catch(e=>{P.licCargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);P.licErr=msgErr(e);render()})}
+const nomPorId=id=>{const L=S.per.lic;const p=L&&L.personas.find(x=>x.id===id);return p?p.nombre:'—'};
+function licCuerpoV(sub){const P=S.per,L=P.lic,adm=esAdmin();
+  if(!L){if(!P.licCargando&&!P.licErr)setTimeout(licCargar,0);return P.licErr?`<p class="err">${esc(P.licErr)}</p><div><button class="btn btn-secondary" data-act="licRecargar">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>'}
+  const pers=L.personas.filter(p=>p.activo||(sub==='certificados'&&p.cert&&p.cert.total));
+  if(sub==='licencias'){
+    const card=p=>{const l=p.lic,prox=l.anios.filter(a=>!a.enCurso);
+      return`<section class="pr-card" style="max-width:980px"><div class="row" style="align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="margin-right:auto">${esc(p.nombre)}</h3><span class="muted small">${esc(p.cargo||'')}${p.alta?' · desde '+fechaUy(p.alta)+' ('+esc(antiguedad(p.alta,p.baja))+')':''}</span>
+        <span class="tag ${l.restan>0?'tag-accent':'tag-neutral'}" style="font-size:14px">Le quedan&nbsp;<b>${l.restan}</b>&nbsp;${l.restan===1?'día':'días'}</span>${adm?`<button class="btn btn-secondary btn-sm noprint" data-act="licNueva" data-id="${esc(p.id)}">Registrar licencia</button>`:''}</div>
+        ${p.alta?`<div class="scroll"><table class="table"><thead><tr><th>Generada en</th><th class="r">Le corresponden</th><th class="r">Tomados</th><th class="r">Le quedan</th></tr></thead><tbody>
+        ${l.anios.map(a=>`<tr><td>${a.anio}${a.enCurso?' <span class="tag tag-outline">en curso</span>':''}${a.proporcional&&!a.enCurso?' <span class="sub">(proporcional)</span>':''}${a.extra?` <span class="sub">(+${a.extra} por antigüedad)</span>`:''}</td><td class="r num">${a.corresponden}</td><td class="r num">${a.tomados||'—'}</td><td class="r num"><b>${a.enCurso?'—':a.restan}</b></td></tr>`).join('')}
+        </tbody></table></div><div class="sub">La licencia que se genera en un año se toma, en general, al año siguiente. El año en curso muestra lo generado hasta hoy.${prox.length?'':''}</div>`:'<p class="small muted">Falta la fecha de alta en la ficha para calcular los días que le corresponden.</p>'}</section>`};
+    const hist=L.licencias.filter(x=>pers.some(p=>p.id===x.empleado));
+    return`<p class="small muted">Días hábiles: no cuentan los domingos ni los feriados no laborables (1/1, 1/5, 18/7, 25/8 y 25/12). Cada licencia se descuenta del año más viejo que tenga días sin tomar.</p>
+      ${pers.length?pers.map(card).join(''):'<p class="muted">No hay personal activo.</p>'}
+      ${hist.length?`<section class="stack-sm" style="max-width:980px"><h3>Licencias registradas</h3><div class="scroll"><table class="table" style="min-width:720px"><thead><tr><th>Persona</th><th>Desde</th><th>Hasta</th><th class="r">Días</th><th>De</th><th>Nota</th>${adm?'<th></th>':''}</tr></thead><tbody>
+      ${hist.map(x=>`<tr><td>${esc(nomPorId(x.empleado))}</td><td class="nw">${fechaUy(x.desde)}</td><td class="nw">${fechaUy(x.hasta)}</td><td class="r num">${x.dias}</td><td class="nw">${x.tipo==='anual'?'Licencia '+x.anio:'Especial'}</td><td class="sub">${esc(x.nota||'')}</td>${adm?`<td class="r nw"><button class="btn btn-ghost small" data-act="licEditar" data-id="${esc(x.id)}">Editar</button><button class="btn btn-ghost small" data-act="licQuitar" data-id="${esc(x.id)}">Quitar</button></td>`:''}</tr>`).join('')}
+      </tbody></table></div></section>`:''}`}
+  // Certificaciones (solo administración)
+  const cardC=p=>{const c=p.cert||{},mias=L.certificaciones.filter(x=>x.empleado===p.id);
+    return`<section class="pr-card" style="max-width:980px"><div class="row" style="align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="margin-right:auto">${esc(p.nombre)}</h3>
+      ${c.vigente?`<span class="tag tag-accent-2">Certificada${c.continuoDesde?' desde '+fechaUy(c.continuoDesde):''} hasta ${fechaUy(c.vigente.hasta)}</span>`:'<span class="tag tag-neutral">Sin certificación vigente</span>'}
+      <span class="small">${c.dias4||0} días en los últimos 4 años</span><button class="btn btn-secondary btn-sm noprint" data-act="ceNuevo" data-id="${esc(p.id)}">Subir certificado</button></div>
+      ${c.junta?`<div class="aviso warn">Suma ${c.dias4} días certificados en los últimos 4 años (2 años o más): se puede pedir <b>junta médica</b> a BPS.</div>`:''}
+      ${mias.length?`<div class="scroll"><table class="table" style="min-width:760px"><thead><tr><th>Desde</th><th>Hasta</th><th class="r">Días</th><th>Médico</th><th>Institución</th><th>Tipo</th><th></th></tr></thead><tbody>
+      ${mias.map(x=>`<tr><td class="nw">${fechaUy(x.desde)}</td><td class="nw">${fechaUy(x.hasta)}</td><td class="r num">${x.dias}</td><td>${esc(x.medico||'—')}</td><td>${esc(x.sociedad||'—')}</td><td class="sub">${esc(x.tipo)}${x.nota?' · '+esc(x.nota):''}</td>
+        <td class="r nw">${x.archivoId?`<button class="btn btn-ghost small" data-act="ceVer" data-id="${esc(x.id)}">Ver</button>`:''}<button class="btn btn-ghost small" data-act="ceEditar" data-id="${esc(x.id)}">Editar</button><button class="btn btn-ghost small" data-act="ceQuitar" data-id="${esc(x.id)}">Quitar</button></td></tr>`).join('')}
+      </tbody></table></div>`:'<p class="small muted">Sin certificados cargados.</p>'}</section>`};
+  return`<p class="small muted">Subí el certificado (PDF o foto): se leen solos el período, el médico y la institución, y lo revisás antes de guardar. No se guarda el diagnóstico. Solo lo ve la administración.</p>
+    ${pers.length?pers.map(cardC).join(''):'<p class="muted">No hay personal activo.</p>'}`}
+function licFormV(m){const L=S.per.lic,ps=L.personas.filter(p=>p.activo||p.id===m.empleado),p=L.personas.find(x=>x.id===m.empleado);
+  const hab=m.desde&&m.hasta&&m.hasta>=m.desde?diasHabiles(m.desde,m.hasta):0,anios=p?p.lic.anios:[];
+  return`<div class="backdrop"><div class="dialog" style="width:min(560px,100%)"><div class="dialog-title">${m.id?'Editar licencia':'Registrar licencia'}</div>
+    <div class="grid2"><div class="field full"><label for="lf_emp">Persona</label><select id="lf_emp" class="input" data-chg="licSync">${ps.map(x=>`<option value="${esc(x.id)}" ${x.id===m.empleado?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></div>
+      <div class="field"><label for="lf_d">Desde</label><input id="lf_d" type="date" class="input" value="${esc(m.desde||'')}" data-chg="licSync"></div>
+      <div class="field"><label for="lf_h">Hasta (último día de licencia)</label><input id="lf_h" type="date" class="input" value="${esc(m.hasta||'')}" data-chg="licSync"></div>
+      <div class="field"><label for="lf_t">Tipo</label><select id="lf_t" class="input" data-chg="licSync"><option value="anual" ${m.tl!=='especial'?'selected':''}>Licencia anual</option><option value="especial" ${m.tl==='especial'?'selected':''}>Especial (estudio, duelo, casamiento…)</option></select></div>
+      ${m.tl!=='especial'?`<div class="field"><label for="lf_a">Se descuenta de</label><select id="lf_a" class="input" data-chg="licSync"><option value="">Automático (el año más viejo con saldo)</option>${anios.map(a=>`<option value="${a.anio}" ${String(m.anio)===String(a.anio)?'selected':''}>Licencia ${a.anio} · le quedan ${a.enCurso?'(en curso)':a.restan}</option>`).join('')}</select></div>`:'<div></div>'}
+      <div class="field"><label for="lf_n">Días hábiles</label><input id="lf_n" type="number" min="0" max="120" class="input" value="${esc(m.dias!=null&&m.dias!==''?m.dias:hab||'')}" placeholder="${hab}"><div class="sub">${hab?'Calculado: '+hab+' (sin domingos ni feriados no laborables). Podés cambiarlo.':'Elegí las fechas.'}</div></div>
+      <div class="field full"><label for="lf_nt">Nota</label><input id="lf_nt" class="input" maxlength="300" value="${esc(m.nota||'')}" placeholder="ej. queda Virginia de suplente"></div></div>
+    <p class="err">${esc(m.error||'')}</p>
+    <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">Cancelar</button><button class="btn btn-primary" data-act="licGuardar" ${m.guardando?'disabled':''}>${m.guardando?'Guardando...':'Guardar'}</button></div></div></div>`}
+function diasHabiles(a,b){let n=0;const fer=['01-01','05-01','07-18','08-25','12-25'];for(let d=new Date(a+'T12:00:00Z'),f=new Date(b+'T12:00:00Z');d<=f;d=new Date(d.getTime()+864e5)){const iso=d.toISOString().slice(0,10);if(d.getUTCDay()!==0&&fer.indexOf(iso.slice(5))<0)n++}return n}
+function licLeer(m){m.empleado=val('lf_emp')||m.empleado;m.desde=val('lf_d');m.hasta=val('lf_h');m.tl=val('lf_t')||'anual';const a=document.getElementById('lf_a');m.anio=a?a.value:'';m.nota=val('lf_nt');const n=val('lf_n');m.dias=n===''?'':n;return m}
+function ceFormV(m){const L=S.per.lic,ps=L.personas.filter(p=>p.activo||p.id===m.empleado);
+  return`<div class="backdrop"><div class="dialog" style="width:min(600px,100%)"><div class="dialog-title">${m.id?'Editar certificación':'Subir certificado médico'}</div>
+    <div class="field"><label for="cf_emp">Persona</label><select id="cf_emp" class="input" ${m.id?'disabled':''}>${ps.map(x=>`<option value="${esc(x.id)}" ${x.id===m.empleado?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></div>
+    ${!m.id&&!m.fileId?`<div class="field"><label for="ce_f">Certificado (PDF o foto)</label><input id="ce_f" type="file" class="input" accept="application/pdf,image/&#42;" ${m.subiendo?'disabled':''}><div class="sub">${m.subiendo?'<span class="spin"></span>&nbsp; Leyendo el certificado...':(L.ia?'Se leen solos el período, el médico y la institución.':'Completá los datos a mano.')} También podés cargarlo sin archivo.</div></div>`:''}
+    ${m.fileId?`<div class="aviso">${m.motor==='claude'?'&#10003; Leído del certificado. Revisá que esté bien.':'Archivo subido.'} <span class="sub">${esc(m.archivo||'')}</span></div>`:''}
+    ${m.aviso?`<div class="aviso warn">${esc(m.aviso)}</div>`:''}${m.otraPersona?`<div class="aviso warn">El certificado parece ser de <b>${esc(m.paciente)}</b>. Revisá que estés cargándolo en la persona correcta.</div>`:''}
+    <div class="grid2"><div class="field"><label for="cf_d">Desde</label><input id="cf_d" type="date" class="input" value="${esc(m.desde||'')}"></div><div class="field"><label for="cf_h">Hasta</label><input id="cf_h" type="date" class="input" value="${esc(m.hasta||'')}"></div>
+      <div class="field"><label for="cf_m">Médico</label><input id="cf_m" class="input" maxlength="100" value="${esc(m.medico||'')}"></div><div class="field"><label for="cf_s">Institución (mutualista, BPS…)</label><input id="cf_s" class="input" maxlength="100" value="${esc(m.sociedad||'')}"></div>
+      <div class="field"><label for="cf_t">Tipo</label><select id="cf_t" class="input">${(L.tipos||[]).map(t=>`<option ${t===m.ct?'selected':''}>${esc(t)}</option>`).join('')}</select></div><div class="field"><label for="cf_n">Nota</label><input id="cf_n" class="input" maxlength="500" value="${esc(m.nota||'')}"></div></div>
+    <p class="err">${esc(m.error||'')}</p>
+    <div class="dialog-actions"><button class="btn btn-secondary" data-act="ceCancelar">Cancelar</button><button class="btn btn-primary" data-act="ceGuardar" ${m.guardando||m.subiendo?'disabled':''}>${m.guardando?'Guardando...':'Guardar'}</button></div></div></div>`}
+function ceLeer(m){const e=document.getElementById('cf_emp');if(e&&!e.disabled)m.empleado=e.value;m.desde=val('cf_d');m.hasta=val('cf_h');m.medico=val('cf_m');m.sociedad=val('cf_s');m.ct=val('cf_t');m.nota=val('cf_n');return m}
+async function ceArchivo(file){const m=S.modal;if(!m||m.tipo!=='ceForm'||!file)return;ceLeer(m);if(file.size>15*1024*1024){m.error='El archivo pesa más de 15 MB.';render();return}
+  m.subiendo=true;m.error='';render();
+  try{const b64=await leerArchivo(file),r=await api('certAnalizar',S.token,m.empleado,file.name,file.type||'application/octet-stream',b64),g=r.sugerido||{};
+    Object.assign(m,{fileId:r.fileId,archivo:r.archivo,motor:r.motor,aviso:r.aviso,paciente:g.paciente,otraPersona:g.otraPersona,subiendo:false});
+    ['desde','hasta','medico','sociedad'].forEach(k=>{if(g[k])m[k]=g[k]});if(g.tipo)m.ct=g.tipo}
+  catch(e){m.subiendo=false;m.error=msgErr(e)}render()}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='ce_f'){ceArchivo(e.target.files&&e.target.files[0])}});
+
 // Horario semanal del personal: { lu:['08:00','17:00'], ..., do:null } (null = no trabaja).
 const DIAS_HOR=[['lu','Lunes','L','Lun'],['ma','Martes','M','Mar'],['mi','Miércoles','M','Mié'],['ju','Jueves','J','Jue'],['vi','Viernes','V','Vie'],['sa','Sábado','S','Sáb'],['do','Domingo','D','Dom']];
 function horarioObj(h){if(h&&typeof h==='object')return h;const t=String(h||'').trim();if(t.charAt(0)==='{'){try{return JSON.parse(t)}catch(e){}}return null}
@@ -1991,6 +2058,7 @@ function empleadoV(m){const e=m.e,adm=esAdmin()&&m.editable,ed=(S.ed&&S.ed.direc
       ${campo('em_omn','Ómnibus que toma para llegar',e.omnibus,{full:true,attr:'placeholder="ej. 121 o D10 (se puede consultar con Cómo llega)"'})}
       <div class="field"><label for="em_alta">Fecha de alta${e.alta?` <span class="antig">· ${esc(antiguedad(e.alta,e.baja))}</span>`:''}</label><input id="em_alta" class="input" type="date" value="${esc(e.alta||'')}"></div>
       <div class="field"><label>&nbsp;</label><label class="row small" style="cursor:pointer;min-height:36px"><input id="em_act" type="checkbox" ${e.activo!==false?'checked':''}> Activo (destildá para darlo de baja)</label></div>
+      <div class="field"><label for="em_lic">Días de licencia por año</label><input id="em_lic" class="input" type="number" min="1" max="60" value="${esc(e.licBase||'')}" placeholder="20"><div class="sub">Vacío = 20 (Ley 12.590). Se suma 1 día cada 4 años de antigüedad desde el 5.º año.</div></div>
       <div class="field full"><label for="em_not">Notas</label><textarea id="em_not" class="input" rows="2" maxlength="1000" style="resize:vertical">${esc(e.notas||'')}</textarea></div>
     </div>
     <p class="small muted">En el reloj de huella, el “ID de usuario” es la cédula: así las marcas se asignan solas a esta persona.</p>`
@@ -2004,7 +2072,7 @@ function empleadoV(m){const e=m.e,adm=esAdmin()&&m.editable,ed=(S.ed&&S.ed.direc
     <p class="err">${esc(m.error||'')}</p>${m.aviso?`<div class="aviso warn">${esc(m.aviso)}</div>`:''}
     <div class="dialog-actions">${adm&&e.id?'<button class="btn btn-ghost" data-act="empEliminar" style="margin-right:auto">Eliminar</button>':''}<button class="btn btn-secondary" data-act="cerrar">${adm?'Cancelar':'Cerrar'}</button>${adm?`<button class="btn btn-primary" data-act="empGuardar" ${m.guardando?'disabled':''}>${m.guardando?'Guardando...':'Guardar'}</button>`:''}</div></div></div>`}
 function leerEmp(m){return Object.assign({},m.e,{nombre:val('em_nom').trim(),apellido:val('em_ape').trim(),cedula:val('em_ci').replace(/\D/g,''),celular:val('em_cel').trim(),cargo:val('em_cargo').trim(),horario:horarioDe(m),
-  direccion:val('em_dir').trim(),omnibus:val('em_omn').trim(),alta:val('em_alta'),activo:document.getElementById('em_act').checked,notas:val('em_not')})}
+  direccion:val('em_dir').trim(),omnibus:val('em_omn').trim(),alta:val('em_alta'),activo:document.getElementById('em_act').checked,notas:val('em_not'),licBase:val('em_lic')})}
 
 function marcaV(m){const l=(S.per.d?S.per.d.personal:[]).filter(e=>e.activo&&e.cedula);
   return`<div class="backdrop"><div class="dialog" style="width:min(520px,100%)">
@@ -2020,7 +2088,7 @@ function marcaV(m){const l=(S.per.d?S.per.d.personal:[]).filter(e=>e.activo&&e.c
     <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">Cancelar</button><button class="btn btn-primary" data-act="marcaGuardar" ${!l.length||m.guardando?'disabled':''}>Guardar</button></div></div></div>`}
 
 // ---------- importación del reporte de Cloudtimes (Excel o CSV) ----------
-const XLSXJS='https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/xlsx\/0.18.5\/xlsx.full.min.js';let xlsxP=null;
+const XLSXJS='https:\/\/tuedificioaldia.com\/lib\/xlsx-0.18.5\/xlsx.full.min.js';/* copias fijas en el sitio, no CDN (pentest 19/12) */let xlsxP=null;
 function cargarXlsx(){if(window.XLSX)return Promise.resolve(window.XLSX);if(xlsxP)return xlsxP;
   xlsxP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=XLSXJS;sc.onload=()=>res(window.XLSX);sc.onerror=()=>{xlsxP=null;rej(new Error('No se pudo cargar el lector de Excel. Probá exportar en CSV.'))};document.head.appendChild(sc)});return xlsxP}
 const p2=n=>String(n).padStart(2,'0');
@@ -2161,6 +2229,8 @@ function modalV(){
   if(m.tipo==='contacto')return contactoV(m);
   if(m.tipo==='cobro')return cobroV(m);
   if(m.tipo==='empleado')return empleadoV(m);
+  if(m.tipo==='licForm')return licFormV(m);
+  if(m.tipo==='ceForm')return ceFormV(m);
   if(m.tipo==='pendiente')return pendienteV(m);
   if(m.tipo==='marca')return marcaV(m);
   if(m.tipo==='importar')return importarV(m);
@@ -3148,7 +3218,7 @@ function pintarNuevoEd(){const N=S.nuevoEd;if(!N)return;const u=unidadesNuevoEd(
   if(id&&document.activeElement!==id)id.value=N.id;if(lc&&document.activeElement!==lc)lc.value=N.linkCorto}
 
 // ---------- visor de archivos (adentro de la aplicación, sin abrir Drive) ----------
-const PDFJS='https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/pdf.js\/3.11.174\/';
+const PDFJS='https:\/\/tuedificioaldia.com\/lib\/pdfjs-3.11.174\/';
 let pdfjsP=null;
 function cargarPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
   pdfjsP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
@@ -4624,7 +4694,7 @@ function pqCardV(){const l=S.paqPend||[];if(!l.length||!S.yo||S.yo.global)return
 // La unidad crea invitaciones y las comparte por WhatsApp; el visitante muestra el QR de su pase; la portería lo escanea.
 // Escáner: cámara en vivo (BarcodeDetector o jsQR) y, si el navegador no deja usar la cámara (por ejemplo dentro de un
 // marco sin permiso), foto del QR con la cámara del celular o el código pegado a mano.
-const QRGEN_JS='https:\/\/cdn.jsdelivr.net\/npm\/qrcode-generator@1.4.4\/qrcode.js',JSQR_JS='https:\/\/cdn.jsdelivr.net\/npm\/jsqr@1.4.0\/dist\/jsQR.js';
+const QRGEN_JS='https:\/\/tuedificioaldia.com\/lib\/qrcode-generator-1.4.4\/qrcode.js',JSQR_JS='https:\/\/tuedificioaldia.com\/lib\/jsqr-1.4.0\/jsQR.js';
 const _libP={};
 function cargarLib(url,glob){if(window[glob])return Promise.resolve(window[glob]);if(_libP[url])return _libP[url];
   _libP[url]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=url;sc.onload=()=>res(window[glob]);sc.onerror=()=>{delete _libP[url];rej(new Error('No se pudo cargar el lector de QR. Revisá la conexión.'))};document.head.appendChild(sc)});return _libP[url]}
@@ -6076,6 +6146,24 @@ const ACT={
       fn:'eliminarPendiente',args:[ed,p.id],volver:null,ok:()=>{S.pend.lista=(S.pend.lista||[]).filter(x=>!(x.edificio===ed&&x.id===p.id));pdResumenLocal();S.pend.msg='Eliminado el pendiente Nº '+p.numero+'.'}})},
   perRecargar:()=>cargarPersonal(),
   perSub:k=>{S.per.sub=k;S.per.msg='';render()},
+  licRecargar:()=>{S.per.lic=null;S.per.licErr='';render()},
+  licNueva:id=>{S.modal={tipo:'licForm',empleado:id,tl:'anual',desde:'',hasta:'',anio:'',dias:'',nota:''};render()},
+  licEditar:id=>{const x=S.per.lic.licencias.find(z=>z.id===id);if(!x)return;S.modal={tipo:'licForm',id:x.id,empleado:x.empleado,tl:x.tipo,desde:x.desde,hasta:x.hasta,anio:x.tipo==='anual'?x.anio:'',dias:x.dias,nota:x.nota};render()},
+  licSync:()=>{const m=S.modal;if(!m||m.tipo!=='licForm')return;licLeer(m);m.dias='';render()},
+  licGuardar:()=>{const m=S.modal;if(!m||m.tipo!=='licForm')return;licLeer(m);
+    if(!m.desde||!m.hasta){m.error='Completá desde y hasta.';render();return}m.guardando=true;m.error='';render();
+    api('licGuardar',S.token,{id:m.id||'',empleado:m.empleado,desde:m.desde,hasta:m.hasta,dias:m.dias,anio:m.tl==='anual'?m.anio:'',tipo:m.tl,nota:m.nota}).then(r=>{S.per.lic=r;S.modal=null;S.sync='Licencia guardada';render()}).catch(e=>{m.guardando=false;m.error=msgErr(e);render()})},
+  licQuitar:id=>{const x=S.per.lic.licencias.find(z=>z.id===id);if(!x||!confirm('¿Quitar la licencia de '+nomPorId(x.empleado)+' del '+fechaUy(x.desde)+' al '+fechaUy(x.hasta)+'?'))return;
+    api('licEliminar',S.token,id).then(r=>{S.per.lic=r;S.sync='Licencia quitada';render()}).catch(e=>alert(msgErr(e)))},
+  ceNuevo:id=>{S.modal={tipo:'ceForm',empleado:id,ct:'enfermedad',desde:'',hasta:'',medico:'',sociedad:'',nota:''};render()},
+  ceEditar:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(!x)return;S.modal={tipo:'ceForm',id:x.id,empleado:x.empleado,ct:x.tipo,desde:x.desde,hasta:x.hasta,medico:x.medico,sociedad:x.sociedad,nota:x.nota};render()},
+  ceVer:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(x&&x.archivoId)verArchivoApp(x.archivoId,x.archivo)},
+  ceCancelar:()=>{const m=S.modal;S.modal=null;if(m&&!m.id&&m.fileId)api('certDescartar',S.token,m.fileId).catch(()=>{});render()},
+  ceGuardar:()=>{const m=S.modal;if(!m||m.tipo!=='ceForm')return;ceLeer(m);
+    if(!m.desde||!m.hasta){m.error='Completá desde y hasta.';render();return}m.guardando=true;m.error='';render();
+    api('certGuardar',S.token,{id:m.id||'',empleado:m.empleado,fileId:m.fileId||'',archivo:m.archivo||'',desde:m.desde,hasta:m.hasta,medico:m.medico,sociedad:m.sociedad,tipo:m.ct,nota:m.nota}).then(r=>{S.per.lic=r;S.modal=null;S.sync='Certificación guardada';render()}).catch(e=>{m.guardando=false;m.error=msgErr(e);render()})},
+  ceQuitar:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(!x||!confirm('¿Quitar el certificado de '+nomPorId(x.empleado)+' del '+fechaUy(x.desde)+' al '+fechaUy(x.hasta)+'? El archivo va a la papelera de Drive.'))return;
+    api('certEliminar',S.token,id).then(r=>{S.per.lic=r;S.sync='Certificación quitada';render()}).catch(e=>alert(msgErr(e)))},
   empNuevo:()=>{S.modal={tipo:'empleado',e:{activo:true,alta:hoyIso()},editable:true};render()},
   empVer:id=>{const e=S.per.d&&S.per.d.personal.find(x=>x.id===id);if(e){S.modal={tipo:'empleado',e:Object.assign({},e),editable:esAdmin()};render()}},
   empVista:k=>{const m=S.modal;if(!m)return;if(m.editable)m.e=leerEmp(m);m.vista=k;render()},
@@ -6711,6 +6799,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='fileup_ct'){leerReporte(t.files[0]);return}
   if(t.dataset&&t.dataset.imp&&S.modal&&S.modal.tipo==='importar'){const m=S.modal,k=t.dataset.imp;if(k==='hoja'){m.hoja=+t.value;prepImp(m)}else{if(t.value==='')delete m.map[k];else m.map[k]=+t.value;m.res=interpretar(m)}render();return}
   if(t.dataset&&t.dataset.chg==='perMes'){cargarPersonal(t.value);return}
+  if(t.dataset&&t.dataset.chg==='licSync'){ACT.licSync();return}
   if(t.id==='fileup_of'){const P=S.pres,f=t.files[0];if(!f)return;
     if(P.editOf&&(P.editOf.id||!(P.claude||P.ocr)&&!P.editOf.fileId)){P.archivo=f;const n=document.getElementById('of_arch_n');if(n)n.textContent=f.name;return}
     analizarArchivoOf(f);return}
