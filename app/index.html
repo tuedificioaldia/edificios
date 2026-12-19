@@ -484,7 +484,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 /* Asistente (v48) */
 #asis{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--serif)}
 .asis-fab{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px;background:var(--accent);color:var(--bg);font:600 14px var(--serif);box-shadow:var(--shadow);cursor:pointer}
-.asis-fab:hover{background:var(--a600)}.asis-fab span[aria-hidden]{font-size:18px;line-height:1}
+.asis-fab:hover{background:var(--a600)}.asis-ava{width:30px;height:30px;border-radius:50%;background:#e6f2f6;flex:none}.asis-cab .asis-ava{width:40px;height:40px}.asis-fab span[aria-hidden]{font-size:18px;line-height:1}
 .asis-panel{width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--bg);color:var(--text);border:1px solid var(--div);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
 .asis-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--div);background:var(--surface)}
 .asis-lista{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=76; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=74; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -802,6 +802,7 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   if(esAdminRol()&&S.yo.global)t.push(['general','Todos mis edificios']);
   if(esAdminRol()&&S.yo.global)t.push(['cobrar','Pendiente de cobrar']);
   if(esSuper())t.push(['vivo','En vivo']);
+  if(esSuper())t.push(['miempresa','Mi empresa']);
   if(S.yo&&!S.yo.jefe)t.push(['referidos','Recomendá y ganá']);
   if(esSuper())t.push(['facturacion','Facturación']);
   if(esSuper())t.push(['idioma','Idioma del sistema']);
@@ -1068,7 +1069,7 @@ function navV(c){
   </div></nav>`}
 // Menú: Panel a la vista y el resto en grupos desplegables (un grupo con una sola sección se muestra como botón directo).
 const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes','visitas','porteria']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
-  ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','facturacion','referidos','importar','auditoria','idioma','opiniones','ayuda']]];
+  ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','miempresa','facturacion','referidos','importar','auditoria','idioma','opiniones','ayuda']]];
 function menuV(tabs){const lab={};tabs.forEach(([k,l])=>lab[k]=l);const usados={};
   const btn=k=>{usados[k]=1;return`<button class="${S.vista===k?'on':''}" data-act="tab" data-id="${k}">${esc(lab[k])}</button>`};
   let h=(lab.panel?btn('panel'):'')+(lab.general?btn('general'):'');
@@ -2760,6 +2761,8 @@ function restaurarFoco(f){if(!f)return;let b;try{b=$app.querySelector(f.sel)}cat
   if(e.type!=='checkbox'&&e.tagName!=='SELECT'&&e.value!==f.v)e.value=f.v;
   try{e.focus({preventScroll:true})}catch(x){}try{if(f.ss!=null)e.setSelectionRange(f.ss,f.se)}catch(x){}}
 // ---------- Asistente con IA (Asistente.gs): burbuja abajo a la derecha, fuera de #app para que render() no la borre ----------
+// Se llama Don Ramón (19/12/2026): el personaje es el perro de Pablo, con gorra de portero.
+const ASIS_AVA='https:\/\/tuedificioaldia.com\/wa\/ramon-avatar.png';
 const ASIS={abierto:false,msgs:[],enviando:false,err:'',borrador:'',quedan:null,ed:''};
 const ASIS_SUG_U=['¿Cuánto debo de gastos comunes?','¿Cómo reservo el salón?','¿Llegó algún paquete para mí?','Tengo un problema en mi apartamento'];
 const ASIS_SUG_A=['¿Cuánto gastamos en ascensor este año?','¿Hay montos raros este mes?','¿Qué reclamos hay abiertos?','¿Qué vence en los próximos 60 días?'];
@@ -2776,13 +2779,13 @@ function asisPintar(){let c=document.getElementById('asis');
     c.addEventListener('keydown',e=>{if(e.target.id==='asis_in'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();asisEnviar()}
       if(e.key==='Escape'&&ASIS.abierto){ASIS.abierto=false;asisPintar()}})}
   const foco=document.activeElement&&document.activeElement.id==='asis_in';
-  if(!ASIS.abierto){c.innerHTML=`<button class="asis-fab" data-asis="abrir" aria-label="Abrir el asistente" title="Preguntale al asistente"><span aria-hidden="true">&#128172;</span><span class="asis-fab-t">Asistente</span></button>`;return}
+  if(!ASIS.abierto){c.innerHTML=`<button class="asis-fab" data-asis="abrir" aria-label="Abrir a Don Ramón, el asistente" title="Preguntale a Don Ramón"><img class="asis-ava" src="${ASIS_AVA}" alt="" aria-hidden="true"><span class="asis-fab-t">Don Ramón</span></button>`;return}
   const adm=esLector(),sug=adm?ASIS_SUG_A:ASIS_SUG_U;
   const burb=ASIS.msgs.map((m,i)=>m.r==='u'?`<div class="asis-m asis-u">${esc(m.t)}</div>`
     :`<div class="asis-m asis-a">${asisMd(m.t)}${m.prop?asisPropV(m.prop,i):''}</div>`).join('');
-  c.innerHTML=`<section class="asis-panel" role="dialog" aria-label="Asistente de ${esc(nomEd())}">
-  <header class="asis-cab"><div><b>Asistente</b><div class="muted small">${esc(nomEd())}</div></div><button class="btn-x" data-asis="cerrar" aria-label="Cerrar el asistente" title="Cerrar">&#10005;</button></header>
-  <div class="asis-lista" id="asis_lista" aria-live="polite">${ASIS.msgs.length?'':`<div class="asis-m asis-a">Hola${S.yo.nombre?' '+esc(String(S.yo.nombre).split(' ')[0]):''}. Preguntame lo que necesites sobre el edificio${adm?'':': tu cuenta, reservas, paquetes, documentos o un problema para reclamar'}.</div>
+  c.innerHTML=`<section class="asis-panel" role="dialog" aria-label="Don Ramón, asistente de ${esc(nomEd())}">
+  <header class="asis-cab"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><img class="asis-ava" src="${ASIS_AVA}" alt=""><div><b>Don Ramón</b><div class="muted small">Asistente de ${esc(nomEd())}</div></div></div><button class="btn-x" data-asis="cerrar" aria-label="Cerrar el asistente" title="Cerrar">&#10005;</button></header>
+  <div class="asis-lista" id="asis_lista" aria-live="polite">${ASIS.msgs.length?'':`<div class="asis-m asis-a">Hola${S.yo.nombre?' '+esc(String(S.yo.nombre).split(' ')[0]):''}, soy Don Ramón &#128054;. Preguntame lo que necesites sobre el edificio${adm?'':': tu cuenta, reservas, paquetes, documentos o un problema para reclamar'}.</div>
     <div class="asis-sug">${sug.map(s=>`<button class="asis-chip" data-asis="sug" data-t="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}${burb}
     ${ASIS.enviando?'<div class="asis-m asis-a asis-pens" aria-label="Pensando"><span></span><span></span><span></span></div>':''}
     ${ASIS.err?`<div class="aviso warn small">${esc(ASIS.err)}</div>`:''}</div>
@@ -2818,7 +2821,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   if(S.cargando)h='<main class="wrap login"><p class="muted">Cargando...</p></main>';
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
-    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
+    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   const foco=focoActual();
   $app.innerHTML=h;
@@ -5082,6 +5085,72 @@ const ACT_LLV={
 function porTrasLlave(r){try{navigator.vibrate&&navigator.vibrate(r.ok?80:[60,60,60])}catch(e){}
   if(r&&r.residente&&r.ok)api('visitasPorteria',S.token).then(d=>{S.por.d=d;render()}).catch(()=>{})}
 
+// ---------- Mi empresa (Empresa.gs, v74): costos de Twilio y Claude, pagos y vencimientos de la empresa · solo superusuario ----------
+function miEmpCargar(ref){const X=S.emp||(S.emp={});X.cargando=true;X.error='';render();
+  api('empresaPanel',S.token,!!ref).then(d=>{X.cargando=false;X.d=d;render()}).catch(e=>{X.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.error=msgErr(e);render()})}
+const empN=(n,m)=>(m==='UYU'?'$ ':m==='EUR'?'€ ':'US$ ')+Number(n||0).toLocaleString('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const empF=f=>f?f.split('-').reverse().join('/'):'—';
+function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(()=>miEmpCargar(false),0);
+  const cab=`<header class="stack-sm"><div class="kicker">Sistema · solo superusuario</div><h1>Mi empresa</h1>
+    <p class="muted small" style="margin:0">${d?'Actualizado '+esc(d.actualizado)+(d.semanal?' · resumen por mail y al celular los lunes a las 8':''):'Cargando...'}
+    ${d?` · <button class="btn btn-ghost small" data-act="empRef" ${X.cargando?'disabled':''}>${X.cargando?'Actualizando...':'Actualizar ahora'}</button>`:''}</p>
+    ${X.error?`<div class="aviso warn">${esc(X.error)}</div>`:''}${X.aviso?`<div class="aviso">${esc(X.aviso)}</div>`:''}</header>`;
+  if(!d)return cab;
+  const t=d.twilio||{},c=d.claude||{};
+  const tarj=(tit,cuerpo,col)=>`<section class="stack-sm" style="padding:16px;border:1px solid var(--div);border-left:4px solid ${col};border-radius:6px;background:var(--surface);min-width:260px;flex:1">${'<h2 style="margin:0">'+tit+'</h2>'}${cuerpo}</section>`;
+  const tw=t.error?`<p class="err">${esc(t.error)}</p>`:`<div style="font-size:28px;font-weight:800">${empN(t.saldo,t.moneda==='USD'?'USD':t.moneda)}</div><div class="muted small">saldo disponible</div>
+    <p style="margin:6px 0 0">Este mes: <b>${empN(t.mes)}</b>${t.mesAnterior!=null?` · mes anterior: ${empN(t.mesAnterior)}`:''}</p>
+    ${(t.items||[]).length?`<table class="table small" style="margin-top:6px"><tbody>${t.items.map(x=>`<tr><td>${esc(x.desc)}</td><td class="r">${esc(String(x.cant))}</td><td class="r">${empN(x.usd)}</td></tr>`).join('')}</tbody></table>`:''}`;
+  const cl=c.fuente==='anthropic'?`<div style="font-size:28px;font-weight:800">${empN(c.saldo)}</div><div class="muted small">saldo estimado de ${empN(c.credito)} cargados el ${empF(c.desde)}</div>
+    <p style="margin:6px 0 0">Esta semana: <b>${empN(c.semana)}</b> · este mes: <b>${empN(c.mes)}</b></p>`
+    :`<div style="font-size:28px;font-weight:800">${empN(c.asistente?c.asistente.usd:0)}</div><div class="muted small">asistente este mes (estimado) · ${c.asistente?c.asistente.preguntas:0} preguntas</div>
+    <p class="small" style="margin:6px 0 0">${c.error?`<span class="err">${esc(c.error)}</span><br>`:''}Es solo el asistente: no incluye la lectura de facturas y documentos. Para ver el gasto real y el saldo, creá una <b>clave de administración</b> en la consola de Claude (Settings → Admin keys) y cargala en Propiedades del script como <code>ANTHROPIC_ADMIN_KEY</code>.</p>`;
+  const col={vencido:'#c0392b',pronto:'#d98c00',ok:'#229a48',hecho:'#8a8f98','sin fecha':'#8a8f98'};
+  const vf=X.vf,pf=X.pf;
+  const vForm=vf?`<div class="stack-sm" style="padding:12px;border:1px solid var(--div);border-radius:6px"><div class="grid2">
+      <div class="field" style="grid-column:1/-1"><label for="ev_n">Qué vence</label><input id="ev_n" class="input" maxlength="120" value="${esc(vf.nombre||'')}"></div>
+      <div class="field"><label for="ev_f">Fecha</label><input id="ev_f" class="input" type="date" value="${esc(vf.fecha||'')}"></div>
+      <div class="field"><label for="ev_r">Se repite</label><select id="ev_r" class="input"><option value="">No</option><option value="mensual" ${vf.repite==='mensual'?'selected':''}>Todos los meses</option><option value="anual" ${vf.repite==='anual'?'selected':''}>Todos los años</option></select></div>
+      <div class="field"><label for="ev_a">Avisar con (días)</label><input id="ev_a" class="input" type="number" min="0" max="120" value="${esc(String(vf.aviso!=null?vf.aviso:30))}"></div>
+      <div class="field" style="grid-column:1/-1"><label for="ev_o">Nota</label><input id="ev_o" class="input" maxlength="400" value="${esc(vf.nota||'')}"></div></div>
+    <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="empVencOk">Guardar</button><button class="btn btn-ghost" data-act="empVencX">Cancelar</button>${vf.id?`<button class="btn btn-ghost" style="color:var(--m700);margin-left:auto" data-act="empVencDel" data-id="${esc(vf.id)}">Borrar</button>`:''}</div></div>`:'';
+  const venc=`<section class="stack-sm"><div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">Vencimientos de la empresa</h2>${vf?'':'<button class="btn btn-secondary small" data-act="empVencNuevo">+ Agregar</button>'}</div>${vForm}
+    <div class="scroll"><table class="table" style="min-width:640px"><thead><tr><th>Qué vence</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody>
+    ${(d.venc||[]).map(v=>`<tr><td><b>${esc(v.nombre)}</b>${v.repite?` <span class="tag">${v.repite==='anual'?'anual':'mensual'}</span>`:''}${v.nota?`<div class="sub">${esc(v.nota)}</div>`:''}</td><td>${empF(v.fecha)}</td>
+      <td><span style="color:${col[v.estado]};font-weight:700">${v.estado==='vencido'?'Vencido hace '+(-v.dias)+' d':v.estado==='hecho'?'Hecho '+empF(v.ultimoHecho):v.dias===0?'Hoy':v.estado==='pronto'?'En '+v.dias+' días':v.dias!=null?'En '+v.dias+' días':'—'}</span></td>
+      <td class="r" style="white-space:nowrap">${v.estado!=='hecho'?`<button class="btn btn-ghost small" data-act="empVencHecho" data-id="${esc(v.id)}">${v.repite?'Hecho → próximo':'Hecho'}</button>`:''}<button class="btn btn-ghost small" data-act="empVencEd" data-id="${esc(v.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>`;
+  const pForm=pf?`<div class="stack-sm" style="padding:12px;border:1px solid var(--div);border-radius:6px"><div class="grid2">
+      <div class="field"><label for="ep_f">Fecha</label><input id="ep_f" class="input" type="date" value="${esc(pf.fecha||hoyIso())}"></div>
+      <div class="field"><label for="ep_p">Proveedor</label><input id="ep_p" class="input" maxlength="80" list="ep_pl" value="${esc(pf.proveedor||'')}"><datalist id="ep_pl">${['Anthropic (Claude)','Twilio','Cloudflare','Google Workspace','Antel','DNPI','DGI','BPS','Mercado Pago'].map(x=>`<option value="${x}">`).join('')}</datalist></div>
+      <div class="field" style="grid-column:1/-1"><label for="ep_c">Concepto</label><input id="ep_c" class="input" maxlength="160" value="${esc(pf.concepto||'')}"></div>
+      <div class="field"><label for="ep_m">Monto</label><input id="ep_m" class="input" inputmode="decimal" value="${esc(pf.monto!=null?String(pf.monto):'')}"></div>
+      <div class="field"><label for="ep_mo">Moneda</label><select id="ep_mo" class="input">${['USD','UYU','EUR'].map(m=>`<option ${pf.moneda===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="field" style="grid-column:1/-1"><label for="ep_cp">Link al comprobante (opcional)</label><input id="ep_cp" class="input" placeholder="https://..." value="${esc(pf.comprobante||'')}"></div>
+      <div class="field" style="grid-column:1/-1"><label for="ep_o">Nota</label><input id="ep_o" class="input" maxlength="300" value="${esc(pf.nota||'')}"></div></div>
+    <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="empPagoOk">Guardar</button><button class="btn btn-ghost" data-act="empPagoX">Cancelar</button>${pf.id?`<button class="btn btn-ghost" style="color:var(--m700);margin-left:auto" data-act="empPagoDel" data-id="${esc(pf.id)}">Borrar</button>`:''}</div></div>`:'';
+  const pagos=`<section class="stack-sm"><div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">Pagos realizados</h2>${pf?'':'<button class="btn btn-secondary small" data-act="empPagoNuevo">+ Cargar pago</button>'}</div>${pForm}
+    ${(d.pagosMes||[]).length?`<div class="row small" style="gap:14px;flex-wrap:wrap">${d.pagosMes.slice(0,6).map(x=>`<span><b>${esc(x.mes.split('-').reverse().join('/'))}</b>: ${empN(x.total,x.moneda)}</span>`).join('')}</div>`:''}
+    <div class="scroll"><table class="table" style="min-width:640px"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Concepto</th><th class="r">Monto</th><th></th></tr></thead><tbody>
+    ${(d.pagos||[]).length?d.pagos.map(p=>`<tr><td>${empF(p.fecha)}</td><td>${esc(p.proveedor)}</td><td>${esc(p.concepto)}${p.comprobante?` · <a href="${esc(p.comprobante)}" target="_blank" rel="noopener">comprobante</a>`:''}${p.nota?`<div class="sub">${esc(p.nota)}</div>`:''}</td><td class="r">${empN(p.monto,p.moneda)}</td>
+      <td class="r"><button class="btn btn-ghost small" data-act="empPagoEd" data-id="${esc(p.id)}">Editar</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">Todavía no hay pagos cargados.</td></tr>'}</tbody></table></div></section>`;
+  return cab+`<div class="row" style="gap:14px;flex-wrap:wrap;align-items:stretch">${tarj('Twilio · WhatsApp',tw,'#25d366')}${tarj('Claude · IA',cl,'#d97757')}</div>`+venc+pagos}
+const ACT_EMP={
+  empRef:()=>miEmpCargar(true),
+  empVencNuevo:()=>{S.emp.vf={aviso:30};render();setTimeout(()=>{const e=document.getElementById('ev_n');e&&e.focus()},0)},
+  empVencEd:id=>{const v=(S.emp.d.venc||[]).find(z=>z.id===id);if(v){S.emp.vf=Object.assign({},v);render()}},
+  empVencX:()=>{S.emp.vf=null;render()},
+  empVencOk:()=>{const X=S.emp,v=X.vf;const d={id:v.id||'',nombre:val('ev_n'),fecha:val('ev_f'),repite:val('ev_r'),aviso:val('ev_a'),nota:val('ev_o')};
+    api('empresaVencGuardar',S.token,d).then(r=>{X.d=r;X.vf=null;X.aviso='Vencimiento guardado.';render()}).catch(e=>{X.error=msgErr(e);render()})},
+  empVencDel:id=>{if(!confirm('¿Borrar este vencimiento?'))return;const X=S.emp;api('empresaVencBorrar',S.token,id).then(r=>{X.d=r;X.vf=null;render()}).catch(e=>{X.error=msgErr(e);render()})},
+  empVencHecho:id=>{const X=S.emp;api('empresaVencHecho',S.token,id).then(r=>{X.d=r;X.aviso='Marcado como hecho.';render()}).catch(e=>{X.error=msgErr(e);render()})},
+  empPagoNuevo:()=>{S.emp.pf={moneda:'USD'};render();setTimeout(()=>{const e=document.getElementById('ep_p');e&&e.focus()},0)},
+  empPagoEd:id=>{const p=(S.emp.d.pagos||[]).find(z=>z.id===id);if(p){S.emp.pf=Object.assign({},p);render()}},
+  empPagoX:()=>{S.emp.pf=null;render()},
+  empPagoOk:()=>{const X=S.emp,p=X.pf;const d={id:p.id||'',fecha:val('ep_f'),proveedor:val('ep_p'),concepto:val('ep_c'),monto:val('ep_m'),moneda:val('ep_mo'),comprobante:val('ep_cp').trim(),nota:val('ep_o')};
+    api('empresaPagoGuardar',S.token,d).then(r=>{X.d=r;X.pf=null;X.aviso='Pago guardado.';render()}).catch(e=>{X.error=msgErr(e);render()})},
+  empPagoDel:id=>{if(!confirm('¿Borrar este pago?'))return;const X=S.emp;api('empresaPagoBorrar',S.token,id).then(r=>{X.d=r;X.pf=null;render()}).catch(e=>{X.error=msgErr(e);render()})}
+};
+
 const ACT_VIS={
   visNueva:t=>{const X=S.vis;X.form={tipo:t,nombre:'',dias:[1,2,3,4,5]};X.nueva=null;X.error='';render();setTimeout(()=>{const e=document.getElementById(t==='delivery'?'vi_e':t==='proveedor'?'vi_e':'vi_n');e&&e.focus()},0)},
   visCancelarForm:()=>{S.vis.form=null;render()},
@@ -6987,7 +7056,7 @@ Object.assign(ACT,{
 });
 
 Object.assign(ACT,ACT_RS);
-Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);ACT.ubicAuto=v=>{const p=String(v||'').split('|');ubicAuto(p[0],p[1])};
+Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);Object.assign(ACT,ACT_EMP);ACT.ubicAuto=v=>{const p=String(v||'').split('|');ubicAuto(p[0],p[1])};
 // Tablero de Pendientes: mantener apretada una tarjeta y soltarla en otra columna (mouse, dedo o lápiz).
 // Con el mouse arranca al moverla unos píxeles; con el dedo, después de mantenerla apretada un instante (así se puede seguir
 // desplazando la pantalla). Un toque corto sigue abriendo la tarjeta.
