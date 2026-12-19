@@ -484,7 +484,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 /* Asistente (v48) */
 #asis{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--serif)}
 .asis-fab{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px;background:var(--accent);color:var(--bg);font:600 14px var(--serif);box-shadow:var(--shadow);cursor:pointer}
-.asis-fab:hover{background:var(--a600)}.asis-fab span[aria-hidden]{font-size:18px;line-height:1}
+.asis-fab:hover{background:var(--a600)}.asis-ava{width:30px;height:30px;border-radius:50%;background:#e6f2f6;flex:none}.asis-cab .asis-ava{width:40px;height:40px}.asis-fab span[aria-hidden]{font-size:18px;line-height:1}
 .asis-panel{width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--bg);color:var(--text);border:1px solid var(--div);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
 .asis-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--div);background:var(--surface)}
 .asis-lista{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=73; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=74; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -2760,6 +2760,8 @@ function restaurarFoco(f){if(!f)return;let b;try{b=$app.querySelector(f.sel)}cat
   if(e.type!=='checkbox'&&e.tagName!=='SELECT'&&e.value!==f.v)e.value=f.v;
   try{e.focus({preventScroll:true})}catch(x){}try{if(f.ss!=null)e.setSelectionRange(f.ss,f.se)}catch(x){}}
 // ---------- Asistente con IA (Asistente.gs): burbuja abajo a la derecha, fuera de #app para que render() no la borre ----------
+// Se llama Don Ramón (19/12/2026): el personaje es el perro de Pablo, con gorra de portero.
+const ASIS_AVA='https:\/\/tuedificioaldia.com\/wa\/ramon-avatar.png';
 const ASIS={abierto:false,msgs:[],enviando:false,err:'',borrador:'',quedan:null,ed:''};
 const ASIS_SUG_U=['¿Cuánto debo de gastos comunes?','¿Cómo reservo el salón?','¿Llegó algún paquete para mí?','Tengo un problema en mi apartamento'];
 const ASIS_SUG_A=['¿Cuánto gastamos en ascensor este año?','¿Hay montos raros este mes?','¿Qué reclamos hay abiertos?','¿Qué vence en los próximos 60 días?'];
@@ -2776,13 +2778,13 @@ function asisPintar(){let c=document.getElementById('asis');
     c.addEventListener('keydown',e=>{if(e.target.id==='asis_in'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();asisEnviar()}
       if(e.key==='Escape'&&ASIS.abierto){ASIS.abierto=false;asisPintar()}})}
   const foco=document.activeElement&&document.activeElement.id==='asis_in';
-  if(!ASIS.abierto){c.innerHTML=`<button class="asis-fab" data-asis="abrir" aria-label="Abrir el asistente" title="Preguntale al asistente"><span aria-hidden="true">&#128172;</span><span class="asis-fab-t">Asistente</span></button>`;return}
+  if(!ASIS.abierto){c.innerHTML=`<button class="asis-fab" data-asis="abrir" aria-label="Abrir a Don Ramón, el asistente" title="Preguntale a Don Ramón"><img class="asis-ava" src="${ASIS_AVA}" alt="" aria-hidden="true"><span class="asis-fab-t">Don Ramón</span></button>`;return}
   const adm=esLector(),sug=adm?ASIS_SUG_A:ASIS_SUG_U;
   const burb=ASIS.msgs.map((m,i)=>m.r==='u'?`<div class="asis-m asis-u">${esc(m.t)}</div>`
     :`<div class="asis-m asis-a">${asisMd(m.t)}${m.prop?asisPropV(m.prop,i):''}</div>`).join('');
-  c.innerHTML=`<section class="asis-panel" role="dialog" aria-label="Asistente de ${esc(nomEd())}">
-  <header class="asis-cab"><div><b>Asistente</b><div class="muted small">${esc(nomEd())}</div></div><button class="btn-x" data-asis="cerrar" aria-label="Cerrar el asistente" title="Cerrar">&#10005;</button></header>
-  <div class="asis-lista" id="asis_lista" aria-live="polite">${ASIS.msgs.length?'':`<div class="asis-m asis-a">Hola${S.yo.nombre?' '+esc(String(S.yo.nombre).split(' ')[0]):''}. Preguntame lo que necesites sobre el edificio${adm?'':': tu cuenta, reservas, paquetes, documentos o un problema para reclamar'}.</div>
+  c.innerHTML=`<section class="asis-panel" role="dialog" aria-label="Don Ramón, asistente de ${esc(nomEd())}">
+  <header class="asis-cab"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><img class="asis-ava" src="${ASIS_AVA}" alt=""><div><b>Don Ramón</b><div class="muted small">Asistente de ${esc(nomEd())}</div></div></div><button class="btn-x" data-asis="cerrar" aria-label="Cerrar el asistente" title="Cerrar">&#10005;</button></header>
+  <div class="asis-lista" id="asis_lista" aria-live="polite">${ASIS.msgs.length?'':`<div class="asis-m asis-a">Hola${S.yo.nombre?' '+esc(String(S.yo.nombre).split(' ')[0]):''}, soy Don Ramón &#128054;. Preguntame lo que necesites sobre el edificio${adm?'':': tu cuenta, reservas, paquetes, documentos o un problema para reclamar'}.</div>
     <div class="asis-sug">${sug.map(s=>`<button class="asis-chip" data-asis="sug" data-t="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}${burb}
     ${ASIS.enviando?'<div class="asis-m asis-a asis-pens" aria-label="Pensando"><span></span><span></span><span></span></div>':''}
     ${ASIS.err?`<div class="aviso warn small">${esc(ASIS.err)}</div>`:''}</div>
