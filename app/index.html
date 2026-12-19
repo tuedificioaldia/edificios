@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=68; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=69; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -1059,6 +1059,7 @@ function usuarioMenuV(){const y=S.yo,nom=y.nombre||(esUnidad(y.usuario)?'Apto '+
     <div class="cuenta-head"><span>${esc(nomEd())}</span><button class="btn btn-ghost small" data-act="salir">Cerrar sesión</button></div>
     <div class="cuenta-body"><span class="avatar lg" aria-hidden="true">${esc(iniciales())}</span><div><div class="n">${esc(nom)}</div><div class="muted">Usuario: ${esc(y.usuario)}</div><div class="muted">${esc(rolTxt())}</div></div></div>
     <div class="cuenta-tema"><span class="muted">Tema</span><div class="seg" role="group" aria-label="Tema">${TEMAS.map(([k,l])=>`<button class="${temaActual()===k?'on':''}" data-act="tema" data-id="${k}" aria-pressed="${temaActual()===k}">${l}</button>`).join('')}</div></div>
+    <div class="cuenta-tema"><span class="muted">WhatsApp</span><select class="input" style="max-width:200px;padding:4px 8px;font-size:12px" data-chg="waModo" aria-label="Cómo abrir WhatsApp en este dispositivo">${WA_MODOS.map(([k,l])=>`<option value="${k}" ${waModo()===k?'selected':''}>${l}</option>`).join('')}</select></div>
     <div class="cuenta-foot"><button data-act="mfaAbrir">&#128274; Verificación en 2 pasos</button>${esSuper()?'<button data-act="tab" data-id="usuarios">Administrar usuarios</button>':''}${esAdmin()?'<button data-act="tab" data-id="auditoria">Ver auditoría</button>':''}${esSuper()?'<button data-act="tab" data-id="edificios">Copropiedades y administradores</button><button data-act="tab" data-id="facturacion">Facturación (Mercado Pago)</button><button data-act="cobroAbrir">Calcular ingreso por el sistema</button>':''}${S.yo&&S.yo.titular&&!S.yo.global?'<button data-act="persMias">Personas de mi apartamento</button>':''}${S.yo&&S.yo.global&&S.yo.rol==='admin'&&!S.yo.jefe?'<button data-act="eqAbrir">&#128101; Mi equipo</button>':''}${esSuper()?'<button data-act="eqAbrir">&#128101; Equipos de los administradores</button>':''}${S.yo&&S.yo.global&&!S.yo.jefe&&esAdminRol()?'<button data-act="oidcAbrir">&#128273; Ingreso con cuenta de empresa</button>':''}<button data-act="instalarVer">&#128241; Instalar en el celular</button><button data-act="comAbrirDev">&#9993; Enviar un comentario al desarrollador</button><button data-act="clave">Cambiar mi clave</button><button data-act="idiomaVer">&#127760; Idioma: <span data-notr>${esc(idiomaNombre(I18N.l))}</span></button><button data-act="guiaVer">Ver la guía paso a paso</button><button data-act="tab" data-id="ayuda">Manual de uso</button><button data-act="actualizar">Actualizar datos</button></div>
   </div>`:''}</div>`}
 
@@ -1705,6 +1706,20 @@ const SERV_NOM={vigilancia:'Empresa de vigilancia',porteria:'Portería',limpieza
 const servNom=k=>(S.servNombres&&S.servNombres[k])||SERV_NOM[k]||k;
 function servLista(){const l=(esAdmin()||esLector())?(S.proveedores||[]).filter(p=>p.servicio).map(p=>({servicio:p.servicio,proveedor:p.proveedor,telefono:p.telefono,fijo:p.fijo,reclamos:p.reclamos})):(S.servicios||[]);
   return l.slice().sort((a,b)=>SERV_ORDEN.indexOf(a.servicio)-SERV_ORDEN.indexOf(b.servicio))}
+// ----- Cómo se abre WhatsApp (v69): preferencia de cada dispositivo -----
+//   nav: como siempre (link wa.me en pestaña nueva; en el celular abre la app directo)
+//   app: app de WhatsApp de la computadora (whatsapp://): si ya está abierta, el mensaje cae ahí, sin pestañas
+//   web: WhatsApp Web siempre en la MISMA pestaña (se reutiliza, no se abre una nueva por cada mensaje)
+const WA_MODOS=[['nav','Celular / navegador'],['app','App de la computadora'],['web','WhatsApp Web (misma pestaña)']];
+function waModo(){const m=ls.get('eda-wa-modo');return WA_MODOS.some(x=>x[0]===m)?m:'nav'}
+function waPartes(url){try{const u=new URL(url);if(!/(^|\.)wa\.me$/.test(u.hostname))return null;return{tel:u.pathname.replace(/\D/g,''),texto:u.searchParams.get('text')||''}}catch(e){return null}}
+function waAbrir(url){const p=waPartes(url),modo=waModo();
+  if(!p||modo==='nav'){window.open(url,'_blank','noopener');return}
+  const q=(p.tel?'phone='+p.tel+'&':'')+'text='+encodeURIComponent(p.texto);
+  if(modo==='app'){const a=document.createElement('a');a.href='whatsapp:\/\/send?'+q;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);return}
+  const w=window.open('https:\/\/web.whatsapp.com\/send?'+q,'eda_whatsapp');try{if(w){w.opener=null;w.focus()}}catch(e){}}
+// Todos los links wa.me de la app pasan por acá (los demás manejadores del clic, como "marcar enviado", siguen funcionando).
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||waModo()==='nav'||!waPartes(a.href))return;e.preventDefault();waAbrir(a.href)},true);
 function waTxt(t,txt){const n=telWa(t);return n.length>=11?'https:\/\/wa.me\/'+n+'?text='+encodeURIComponent(txt):''}
 function servCardV(){const l=servLista();if(!l.length||!S.ed)return '';const adm=esAdmin(),gs=(S.ed.grupos||[]).filter(g=>g.link);
   return`<section class="serv-card noprint"><div class="small" style="font-weight:700;margin-bottom:6px">Servicios del ${esBarrio()?'barrio':'edificio'}</div>
@@ -5954,7 +5969,7 @@ const ACT={
   waApto:u=>abrirWa({usuario:u}),
   waGrupoAbrir:id=>abrirWa({grupo:id}),
   waAbrir:i=>{const m=S.modal;if(!m||m.tipo!=='wa'||!m.dest)return;const d=m.dest[+i],n=d&&telWa(d.tel);if(!n||n.length<11)return;
-    m.texto=val('wa_txt');window.open('https:\/\/wa.me/'+n+'?text='+encodeURIComponent(m.texto),'_blank','noopener');m.enviados[i]=true;
+    m.texto=val('wa_txt');waAbrir('https:\/\/wa.me/'+n+'?text='+encodeURIComponent(m.texto));m.enviados[i]=true;
     api('registrarWaApto',S.token,waDestTxt(m)+' · '+d.rol.toLowerCase()+(d.nombre?' '+d.nombre:''),waSinClave(m,m.texto),adjTxt(m)).catch(()=>{});render()},
   waGrupoIr:()=>{const m=S.modal,g=m&&grupoDe(m.grupo);if(!g)return;m.texto=val('wa_txt');const ok=copiarSinc(m.texto);
     if(g.link)window.open(g.link,'_blank','noopener');m.copiado=true;if(!ok&&!navigator.clipboard)window.prompt('Copiá este texto:',m.texto);
@@ -6330,7 +6345,7 @@ const ACT={
     if(x.tieneClave&&!confirm('¿Generar una clave nueva para '+(x.nombre||u)+'? La anterior deja de funcionar.'))return;
     api('claveMiembroEquipo',S.token,u,m.de).then(r=>{m.claves[u]=r.clave;x.tieneClave=true;render()}).catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);m.msg=msgErr(e);m.msgErr=true;render()})},
   eqWa:u=>{const m=S.modal,x=m.lista.find(z=>z.usuario===u),c=m.claves[u];if(!x||!c)return;
-    window.open('https:\/\/wa.me\/'+telWa(x.telefono)+'?text='+encodeURIComponent(msgAcceso(x.nombre,x.usuario,c,S.url,'los edificios que administrás')),'_blank','noopener')},
+    waAbrir('https:\/\/wa.me\/'+telWa(x.telefono)+'?text='+encodeURIComponent(msgAcceso(x.nombre,x.usuario,c,S.url,'los edificios que administrás')))},
   eqCopiar:(u,btn)=>{const m=S.modal,x=m.lista.find(z=>z.usuario===u),c=m.claves[u];if(!x||!c)return;copiarTxt(msgAcceso(x.nombre,x.usuario,c,S.url,'los edificios que administrás'),btn,'Copiar acceso')},
   googleIr:()=>{S.gIr=true;S.loginError='';render();api('googleInicio',S.modoAdmin?'':(S.edTok||'')).then(r=>{if(r&&r.url){window.open(r.url,'_top');return}S.gIr=false;S.loginError=(r&&r.error)||'No se pudo abrir Google.';render()}).catch(e=>{S.gIr=false;S.loginError=msgErr(e);render()})},
   mfaRespaldo:()=>{const m=S.modal;if(!m||m.tipo!=='mfa')return;m.usarRespaldo=true;m.error='';render();setTimeout(()=>{const e=document.getElementById('mfa_c');e&&e.focus()},0)},
@@ -6870,6 +6885,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.imp&&S.modal&&S.modal.tipo==='importar'){const m=S.modal,k=t.dataset.imp;if(k==='hoja'){m.hoja=+t.value;prepImp(m)}else{if(t.value==='')delete m.map[k];else m.map[k]=+t.value;m.res=interpretar(m)}render();return}
   if(t.dataset&&t.dataset.chg==='perMes'){cargarPersonal(t.value);return}
   if(t.dataset&&t.dataset.chg==='licSync'){ACT.licSync();return}
+  if(t.dataset&&t.dataset.chg==='waModo'){ls.set('eda-wa-modo',t.value);S.sync=t.value==='app'?'Listo: WhatsApp se abre en la app de esta computadora.':t.value==='web'?'Listo: WhatsApp Web se abre siempre en la misma pestaña.':'Listo: WhatsApp se abre como antes.';render();return}
   if(t.dataset&&t.dataset.chg==='mfaExigir'){const m=S.modal;if(!m||m.tipo!=='equipo')return;const v=!!t.checked;m.mfaGuardando=true;render();
     api('mfaExigirEquipo',S.token,m.de||'',v).then(r=>{m.mfaGuardando=false;m.mfaExige=!!r.exige;m.msg=r.exige?'Listo: la verificación en 2 pasos queda exigida. Quien no la tenga la activa en su próximo ingreso.':'La verificación en 2 pasos queda opcional.';m.msgErr=false;render()})
     .catch(e=>{m.mfaGuardando=false;m.msg=msgErr(e);m.msgErr=true;render()});return}
