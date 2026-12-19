@@ -3922,7 +3922,7 @@ function amFormV(F){
     </div>
     <p class="err">${esc(F.error||'')}</p>
     <div class="row"><button class="btn btn-primary" data-act="amGuardar" ${F.enviando?'disabled':''}>${F.enviando?'Guardando...':'Guardar'}</button><button class="btn btn-secondary" data-act="amCancelar">Cancelar</button></div></section>`}
-function amPayload(F,nom){return{id:F.id||'',nombre:nom,tipo:F.tipo,torre:F.torre,capacidad:F.capacidad,horario:F.horario||'',hDesde:F.hDesde,hHasta:F.hHasta,tipoRes:amTipoRes(F),turno:F.turno,franjas:F.franjas||[],antMax:F.antMax,antMin:F.antMin,maxDia:F.maxDia,dias:F.dias||[],cierres:F.cierres||[],extras:(F.extras||[]).filter(x=>String(x.nombre||'').trim()),aprobacion:!!F.aprobacion,estado:F.estado||'disponible',estadoHasta:F.estadoHasta||'',estadoMotivo:F.estadoMotivo||'',reserva:F.reserva,costo:F.costo,moneda:F.moneda,reglas:F.reglas,nota:F.nota,activo:F.activo}}
+function amPayload(F,nom){return{id:F.id||'',nombre:nom,tipo:F.tipo,torre:F.torre,capacidad:F.capacidad,horario:F.horario||'',hDesde:F.hDesde,hHasta:F.hHasta,tipoRes:amTipoRes(F),turno:F.turno,franjas:F.franjas||[],antMax:F.antMax,antMin:F.antMin,maxDia:F.maxDia,dias:F.dias||[],cierres:F.cierres||[],extras:(F.extras||[]).filter(x=>String(x.nombre||'').trim()),aprobacion:!!F.aprobacion,recordar:+F.recordar||0,moroso:!!F.moroso,estado:F.estado||'disponible',estadoHasta:F.estadoHasta||'',estadoMotivo:F.estadoMotivo||'',reserva:F.reserva,costo:F.costo,moneda:F.moneda,reglas:F.reglas,nota:F.nota,activo:F.activo}}
 function leerAm(){const F=S.amForm;if(!F||!document.getElementById('am_n'))return F;
   if(document.getElementById('am_k'))F.cant=+val('am_k')||1;
   return leerAmRes(Object.assign(F,{nombre:val('am_n').trim(),tipo:val('am_t'),torre:document.getElementById('am_to')?val('am_to'):'',capacidad:val('am_c').trim(),
@@ -4450,7 +4450,8 @@ function reciboV(m){const p=m.p;
         ${p.por?`<tr><td class="muted">Registrado por</td><td>${esc(p.por)}${p.creado?' · '+esc(p.creado):''}</td></tr>`:''}
       </tbody></table>
       <p class="small muted">Recibimos de ${esc(m.nombre||(UN().S+' '+m.unidad))} la suma indicada a cuenta de gastos comunes. Comprobante emitido por Tu Edificio al Día el ${esc(fUy(hoyIso()))}.</p></div>
-    <div class="dialog-actions noprint"><button class="btn btn-secondary" data-act="cerrar">Cerrar</button><button class="btn btn-primary" data-act="reciboImprimir">Imprimir / guardar PDF</button></div></div></div>`}
+    ${m.error?`<p class="err noprint">${esc(m.error)}</p>`:''}
+    <div class="dialog-actions noprint"><button class="btn btn-secondary" data-act="cerrar">Cerrar</button><button class="btn btn-secondary" data-act="reciboImprimir">Imprimir</button><button class="btn btn-primary" data-act="reciboPdf" data-id="${esc(p.id)}" ${m.bajando?'disabled':''}>${m.bajando?'Armando el PDF...':'Descargar PDF'}</button></div></div></div>`}
 // Pagar desde el celular (opción A): tarjeta del propietario en el panel + modal con datos para copiar y bancos de Uruguay.
 const BANCOS_UY=[['BROU','https:\/\/www.brou.com.uy'],['Santander','https:\/\/www.santander.com.uy'],['Itaú','https:\/\/www.itau.com.uy'],['Scotiabank','https:\/\/www.scotiabank.com.uy'],['BBVA','https:\/\/www.bbva.com.uy']];
 const pagoVeo=()=>!!(S.yo&&!S.yo.global&&S.ed&&S.ed.gc);
@@ -5027,7 +5028,7 @@ function amReglasTxt(a){const tr=amTipoRes(a);return[a.hDesde&&a.hHasta?'De '+a.
   tr==='turnos'?'turnos de '+turnoTxt(+a.turno):'',tr==='franjas'?'franjas: '+(a.franjas||[]).map(f=>esc(f.nombre)+' '+f.desde+'–'+f.hasta).join(', '):'',
   a.reserva?'se reserva hasta '+pl(+a.antMax||30,'día','días')+' antes'+(+a.antMin?' y con '+pl(+a.antMin,'hora','horas')+' de anticipación':''):'',
   a.reserva&&+a.maxDia?'máximo '+pl(+a.maxDia,tr==='turnos'?'turno':tr==='franjas'?'franja':'reserva',tr==='turnos'?'turnos':tr==='franjas'?'franjas':'reservas')+' por '+UN().s+' y día':'',
-  a.reserva&&a.aprobacion?'la aprueba la administración':''].filter(Boolean).join(' · ')}
+  a.reserva&&a.aprobacion?'la aprueba la administración':'',a.reserva&&a.moroso?'hay que estar al día con los gastos comunes':'',a.reserva&&+a.recordar?'recordatorio '+pl(+a.recordar,'hora','horas')+' antes':''].filter(Boolean).join(' · ')}
 
 // Formulario de la amenity: estado, días habilitados (calendario), horario, forma de reserva y reglas.
 function amDiasV(F){const hoy=hoyIso(),dias=F.dias||[],mes=F.calMes||hoy.slice(0,7),enMes=dias.filter(d=>d.slice(0,7)===mes).length,tr=amTipoRes(F),fr=F.franjas||[];
@@ -5059,6 +5060,8 @@ function amDiasV(F){const hoy=hoyIso(),dias=F.dias||[],mes=F.calMes||hoy.slice(0
     <div class="field"><label for="am_tu">Cómo se reserva</label><select id="am_tu" class="input" data-chg="amTipoRes">${[['libre','Horario libre (desde / hasta)'],['franjas','Franjas horarias (mediodía, noche…)'],['30','Turnos de 30 minutos'],['45','Turnos de 45 minutos'],['60','Turnos de 1 hora'],['90','Turnos de 1 h 30'],['120','Turnos de 2 horas']].map(([v,t])=>`<option value="${v}" ${(tr==='turnos'?String(F.turno):tr)===v?'selected':''}>${t}</option>`).join('')}</select>
       <div class="sub">Barbacoa: franjas (mediodía y noche). Pádel, tenis: turnos de 1 hora. Salón: horario libre.</div></div>
     <div class="field"><label class="row small" style="gap:8px;cursor:pointer;margin-top:22px"><input type="checkbox" id="am_ap" ${F.aprobacion?'checked':''}> Requiere aprobación de la administración</label><div class="sub">La reserva queda pendiente hasta que otra persona de la administración la aprueba (doble firma).</div></div>
+    <div class="field"><label for="am_rec">Recordatorio a la unidad</label><select id="am_rec" class="input">${[[0,'Sin recordatorio'],[1,'1 hora antes'],[2,'2 horas antes'],[3,'3 horas antes'],[6,'6 horas antes'],[12,'12 horas antes'],[24,'24 horas antes']].map(([v,t])=>`<option value="${v}" ${+(F.recordar||0)===v?'selected':''}>${t}</option>`).join('')}</select><div class="sub">Le llega al celular y por mail antes de su reserva (puede demorar hasta una hora).</div></div>
+    <div class="field"><label class="row small" style="gap:8px;cursor:pointer;margin-top:22px"><input type="checkbox" id="am_mor" ${F.moroso?'checked':''}> No dejar reservar a quien debe gastos comunes</label><div class="sub">Si la unidad tiene cuotas vencidas sin pagar, no puede reservar desde su app. La administración sí puede reservar a su pedido.</div></div>
     ${tr==='franjas'?`<div class="field full"><label>Franjas horarias</label><div class="stack-sm" style="gap:6px">${fr.map((f,i)=>`<div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">
         <input id="am_fn_${i}" class="input" style="max-width:220px" maxlength="40" value="${esc(f.nombre||'')}" placeholder="ej. Mediodía" aria-label="Nombre de la franja">
         ${ruedaIn('am_fd_'+i,f.desde||'',{paso:15,tit:'Desde',ph:'Desde'})}<span class="muted small">a</span>${ruedaIn('am_fh_'+i,f.hasta||'',{paso:15,tit:'Hasta',ph:'Hasta'})}
@@ -5080,7 +5083,7 @@ function amDiasV(F){const hoy=hoyIso(),dias=F.dias||[],mes=F.calMes||hoy.slice(0
     <div class="field"><label for="am_an">Anticipación mínima (horas)</label><input id="am_an" class="input num" type="number" min="0" max="720" value="${esc(F.antMin==null?0:F.antMin)}"><div class="sub">0 = hasta el momento del turno.</div></div>`}
 // Lee del formulario los campos de reserva (lo llama leerAm).
 function leerAmRes(F){const g=id=>document.getElementById(id);if(!g('am_tu'))return F;const v=val('am_tu');
-  F.tipoRes=/^\d+$/.test(v)?'turnos':v;F.turno=/^\d+$/.test(v)?+v:0;F.aprobacion=amChk('am_ap');F.estado=val('am_es')||'disponible';
+  F.tipoRes=/^\d+$/.test(v)?'turnos':v;F.turno=/^\d+$/.test(v)?+v:0;F.aprobacion=amChk('am_ap');F.recordar=+val('am_rec')||0;F.moroso=amChk('am_mor');F.estado=val('am_es')||'disponible';
   if(g('am_eh'))F.estadoHasta=val('am_eh');if(g('am_em'))F.estadoMotivo=val('am_em').trim();
   if(g('am_hd'))F.hDesde=val('am_hd');if(g('am_hh'))F.hHasta=val('am_hh');
   if(F.franjas)F.franjas=F.franjas.map((f,i)=>g('am_fn_'+i)?{id:f.id,nombre:val('am_fn_'+i).trim(),desde:val('am_fd_'+i),hasta:val('am_fh_'+i)}:f);
@@ -5472,6 +5475,10 @@ const ACT_V11={
     api('boletaGuardar',S.token,c).then(r=>{m.enviando=false;m.d.cfg=r.cfg;m.borr=null;m.editar=false;render()}).catch(e=>{m.enviando=false;m.msg=msgErr(e);m.msgErr=true;render()})},
   bolImprimir:()=>{const b=document.getElementById('boletas_box');if(!b)return;let p=document.getElementById('print_area');if(!p){p=document.createElement('div');p.id='print_area';document.body.appendChild(p)}
     p.innerHTML=b.innerHTML;document.body.classList.add('solo-boletas');setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('solo-boletas');p.innerHTML=''},500)},50)},
+  reciboPdf:id=>{const m=S.modal;if(!m||m.tipo!=='recibo'||m.bajando)return;m.bajando=true;m.error='';render();
+    api('gcReciboPdf',S.token,id).then(r=>{m.bajando=false;const bin=atob(r.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+      const u=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=r.nombre||'Recibo.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);render()})
+      .catch(e=>{m.bajando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);m.error=msgErr(e);render()})},
   reciboImprimir:()=>{document.body.classList.add('solo-recibo');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('solo-recibo'),500)},50)},
   bcLeer:()=>{const G=S.gc,B=G.bc;B.texto=val('bc_t');B.error='';B.msg='';const inp=document.getElementById('bc_f');
     if(!(inp&&inp.files&&inp.files[0])&&!B.texto.trim()){B.error='Elegí el archivo del extracto o pegá las filas.';render();return}
