@@ -521,6 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
+window.__EDA_VER=67; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -528,7 +529,7 @@ function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k)
   return function(){var a=[].slice.call(arguments),s=ok,f=ko,u=uo;
     fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rpc:String(k),a:a}),redirect:'follow',credentials:'omit',cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('Service unavailable ('+r.status+')');return r.json()})
-      .then(function(j){if(j&&j.e!=null){if(f)f(new Error(j.e),u)}else if(s)s(j?j.r:null,u)})
+      .then(function(j){if(j&&j.v>window.__EDA_VER&&!window.__EDA_NUEVA){window.__EDA_NUEVA=j.v;setTimeout(function(){try{dispatchEvent(new CustomEvent('eda-version',{detail:j.v}))}catch(e){}},0)}if(j&&j.e!=null){if(f)f(new Error(j.e),u)}else if(s)s(j?j.r:null,u)})
       .catch(function(e){if(f)f(e instanceof Error?e:new Error(String(e)),u)})}}});return p}
 var q={},qs={};new URLSearchParams(location.search).forEach(function(v,k){if(!(k in q))q[k]=v;(qs[k]=qs[k]||[]).push(v)});
 window.google={script:{run:new Proxy({},{get:function(_,k){return corredor()[k]}}),
@@ -3452,6 +3453,16 @@ function mfaCfgV(m){const e=m.estado;
 function mfaEquipoV(m){const sup=!!m.admins;
   return`<label class="row small" style="gap:8px;align-items:flex-start;flex-wrap:nowrap;padding:10px 12px;border:1px solid var(--div);border-radius:6px"><input type="checkbox" data-chg="mfaExigir" ${m.mfaExige?'checked':''} ${m.mfaGuardando?'disabled':''} style="margin-top:3px">
     <span>&#128274; <b>Exigir verificación en 2 pasos</b> ${sup?'a este administrador y a su equipo':'a mí y a mi equipo'}. Al próximo ingreso, quien no la tenga la va a tener que activar con una app autenticadora.${m.mfaExige&&!sup&&!m.mfaJefe?' <b>Activala vos también</b> desde el menú de tu cuenta.':''}</span></label>`}
+// ----- Versión nueva (v67) -----
+// El servidor manda su versión en cada respuesta (Rpc.gs). Si esta página guardada es más vieja: en el ingreso se recarga
+// sola (una vez); con la sesión abierta, aviso arriba con "Recargar" (así no se pierde lo que se está escribiendo).
+async function edaRecargar(){try{if(window.caches){const c=await caches.open('eda-v3'),r=await fetch('/app/',{cache:'reload'});if(r.ok)await c.put(new URL('/app/',location.origin).href,r.clone())}}catch(e){}location.reload()}
+addEventListener('eda-version',e=>{const v=e.detail,k='eda-recargo-'+v;
+  if(!S.yo&&!ss.get(k)){ss.set(k,'1');edaRecargar();return}
+  if(document.getElementById('eda_ver'))return;const d=document.createElement('div');d.id='eda_ver';d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;background:#14213d;color:#fff;padding:10px 14px;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font-size:14px;max-width:calc(100% - 20px)';
+  d.innerHTML='<span>Hay una versión nueva de Tu Edificio al Día.</span><button type="button" class="btn btn-primary btn-sm">Recargar</button>';
+  d.querySelector('button').onclick=()=>{d.querySelector('button').disabled=true;edaRecargar()};document.body.appendChild(d)});
 function gElegirV(m){return`<div class="backdrop"><div class="dialog" style="width:min(460px,100%)">
   <div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">${G_LOGO} ¿A dónde querés entrar?</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar">&#10005;</button></div>
   <p class="small muted">Tu cuenta de Google (<span data-notr>${esc(m.mail)}</span>) está registrada en más de un lugar.</p>
