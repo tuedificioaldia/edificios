@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=71; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=73; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -3071,13 +3071,22 @@ function mailBox(a,tipo){const A=S.asam,us=S.usuarios.filter(u=>u.activo),con=us
     <span class="muted small">${us.length-con.length?pl(us.length-con.length,'unidad sin mail','unidades sin mail')+' · ':''}${A.mailCuota!=null?'Gmail permite '+A.mailCuota+' mails más hoy':''}</span></div>
     ${A.res&&A.res.tipo===tipo?`<div class="aviso${A.res.errores&&A.res.errores.length?' warn':''}">${esc(A.res.txt)}</div>`:''}</div>`}
 
+// Envío desde el número de WhatsApp de Tu Edificio al Día a todos los celulares del edificio (v73).
+function waNumBox(a,tipo){const A=S.asam,r=A.resWa&&A.resWa.tipo===tipo?A.resWa:null;
+  return`<div class="stack-sm" style="padding:12px 14px;border:1px solid var(--div);border-left:4px solid #25d366;border-radius:6px;max-width:880px">
+    <div class="row" style="gap:10px;align-items:center"><button class="btn btn-primary" data-act="asWaNum" data-id="${tipo}" ${A.enviandoWa?'disabled':''}>${A.enviandoWa?'Enviando...':'&#128241; Enviar por WhatsApp a todo el edificio'}</button>
+    <span class="muted small">Sale del número de Tu Edificio al Día a cada celular cargado (titular y personas del apartamento), una vez por celular. No hace falta abrir tu WhatsApp. Quien escribió BAJA no lo recibe.</span></div>
+    ${r?`<div class="aviso${r.errores&&r.errores.length||r.err?' warn':''}">${esc(r.txt)}</div>`:''}</div>`}
+function waResTxt(r){if(!r)return'';if(r.error)return'No se pudo enviar por WhatsApp: '+r.error;
+  return'WhatsApp: '+pl(r.celulares,'celular','celulares')+' ('+pl(r.unidades.length,'unidad','unidades')+')'+(r.sinCel.length?'. Sin celular cargado: '+r.sinCel.join(', '):'')
+    +(r.sinPlantilla.length?'. Les llega cuando Meta apruebe la plantilla (o si escriben al número): '+r.sinPlantilla.join(', '):'')+(r.errores.length?'. Con error: '+r.errores.join(' | '):'')+'.'}
 function convocarV(a){const h=horasHastaC(a),faltan=faltanConv(a);
   return`<section class="stack" style="gap:20px">
   ${faltan.length?`<div class="aviso warn">Antes de convocar: ${esc(faltan.join(' y '))} (paso 1).</div>`:''}
   ${!faltan.length&&h<48?`<div class="aviso warn">Faltan ${h<0?'0':h} horas para la asamblea. La Ley 20.058 pide enviar la documentación con al menos 48 horas de anticipación.</div>`:''}
   ${a.estado==='borrador'?'':`<div class="aviso">Convocada${a.convocada?' el '+esc(fechaHora(a.convocada)):''}. Podés reenviar a quien falte.</div>`}
   <div class="stack-sm" style="max-width:880px"><h3>Mensaje</h3><pre class="txt">${esc(msgAsamblea(a,'convocatoria',{nombre:'Ana'}))}</pre><p class="muted small">Cada mensaje sale con el nombre de la unidad. Para cambiar el texto, editá los datos en el paso 1.</p></div>
-  ${faltan.length?'':`<div class="stack-sm"><h3>Por mail</h3>${mailBox(a,'convocatoria')}</div><div class="stack-sm"><h3>Por WhatsApp</h3><div class="row" style="gap:10px"><a class="btn btn-primary" href="${esc(waTodosHref(a))}" target="_blank" rel="noopener" data-keep="1" data-act="asWaTodos" data-id="${esc(a.id)}">WhatsApp a todos (grupo del edificio)</a><span class="muted small">Abre WhatsApp con la convocatoria lista; elegís el grupo del edificio o varios contactos. Abajo, uno por uno con el nombre de cada unidad.</span></div>${enviosTabla(a,'convocatoria')}</div>`}
+  ${faltan.length?'':`<div class="stack-sm"><h3>Por mail</h3>${mailBox(a,'convocatoria')}</div><div class="stack-sm"><h3>Por WhatsApp</h3>${waNumBox(a,'convocatoria')}<div class="row" style="gap:10px"><a class="btn btn-secondary" href="${esc(waTodosHref(a))}" target="_blank" rel="noopener" data-keep="1" data-act="asWaTodos" data-id="${esc(a.id)}">WhatsApp a todos (grupo del edificio)</a><span class="muted small">Abre WhatsApp con la convocatoria lista; elegís el grupo del edificio o varios contactos. Abajo, uno por uno con el nombre de cada unidad.</span></div>${enviosTabla(a,'convocatoria')}</div>`}
   </section>`}
 
 function enCursoV(a){const q=quorum(a),coef=S.ed&&S.ed.voto==='coeficiente',cerr=a.estado==='cerrada';
@@ -3127,7 +3136,7 @@ function enviarV(a){const lim=a.fecha?new Date(new Date(a.fecha+'T12:00:00').get
   <div class="row"><a class="btn btn-secondary" href="${esc(a.pdfUrl)}" target="_blank" rel="noopener" data-keep="1">Ver el acta en PDF &#8599;</a>
     <span class="muted small">La Ley 20.058 pide comunicarla a todos los copropietarios dentro de 30 días: antes del ${esc(fd(lim))}. Asentala también en el libro de actas.</span></div>
   <div class="stack-sm"><h3>Por mail (con el PDF adjunto)</h3>${mailBox(a,'acta')}</div>
-  <div class="stack-sm"><h3>Por WhatsApp (con el link al PDF)</h3>${enviosTabla(a,'acta')}</div>
+  <div class="stack-sm"><h3>Por WhatsApp (con el link al PDF)</h3>${waNumBox(a,'acta')}${enviosTabla(a,'acta')}</div>
   </section>`}
 function leerPrep(){const D=S.asam.draft;return{tipo:val('as_tipo'),numero:val('as_num'),fecha:val('as_fecha'),hora:val('as_hora'),duracion:val('as_dur'),modalidad:val('as_modo'),lugar:val('as_lugar'),meet:val('as_meet').trim(),docs:val('as_docs').trim(),orden:D.orden.map((t,k)=>val('as_o_'+k).trim()).filter(Boolean)}}
 function syncOrden(){const D=S.asam.draft;D.orden=D.orden.map((t,k)=>{const e=document.getElementById('as_o_'+k);return e?e.value:t})}
@@ -4719,6 +4728,7 @@ function comunicadosV(){const X=S.cm,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeo
     <label class="row small" style="gap:8px;cursor:pointer"><input type="checkbox" id="cm_i" ${F.importante?'checked':''}> Importante (se destaca arriba)</label>
     ${F.id?`<label class="row small" style="gap:8px;cursor:pointer"><input type="checkbox" id="cm_a" ${F.activo!==false?'checked':''}> Visible para las unidades</label>`:''}
     <label class="row small" style="gap:8px;cursor:pointer"><input type="checkbox" id="cm_m" ${F.id?'':'checked'}> Avisar por mail a todas las unidades</label>
+    ${F.id?'':`<label class="row small" style="gap:8px;cursor:pointer"><input type="checkbox" id="cm_w"> &#128241; Enviar también por WhatsApp a todo el edificio (desde el número de Tu Edificio al Día)</label>`}
     <p class="err">${esc(F.error||'')}</p>
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="cmGuardar" ${F.enviando?'disabled':''}>${F.enviando?'Publicando...':F.id?'Guardar':'Publicar'}</button><button class="btn btn-ghost" data-act="cmCancelar">Cancelar</button></div></section>`:''}
   <section class="stack-sm">${d.comunicados.length?d.comunicados.slice().sort((a,b)=>(b.importante&&b.activo)-(a.importante&&a.activo)||b.fecha.localeCompare(a.fecha)).map(c=>{const ab=X.abierto===c.id;
@@ -5792,10 +5802,10 @@ const ACT_V11={
   cmEditar:id=>{const c=S.cm.d&&S.cm.d.comunicados.find(x=>x.id===id);if(c){S.cm.form=Object.assign({},c);render();window.scrollTo(0,0)}},
   cmCancelar:()=>{S.cm.form=null;render()},
   cmGuardar:()=>{const X=S.cm,F=X.form;if(!F)return;const ch=id=>{const e=document.getElementById(id);return e?e.checked:null};
-    Object.assign(F,{titulo:val('cm_t').trim(),texto:val('cm_x').trim(),importante:ch('cm_i'),activo:F.id?ch('cm_a'):true,error:''});const avisar=ch('cm_m');
+    Object.assign(F,{titulo:val('cm_t').trim(),texto:val('cm_x').trim(),importante:ch('cm_i'),activo:F.id?ch('cm_a'):true,error:''});const avisar=ch('cm_m'),porWa=!!ch('cm_w');
     if(F.titulo.length<3){F.error='Poné un título.';render();return}if(!F.texto){F.error='Escribí el texto.';render();return}
     F.enviando=true;render();
-    api('comunicadoGuardar',S.token,{id:F.id||'',titulo:F.titulo,texto:F.texto,importante:F.importante,activo:F.activo},avisar).then(r=>{X.d=r;X.form=null;S.sync=avisar?'Publicado y avisado por mail':'Guardado';render()})
+    api('comunicadoGuardar',S.token,{id:F.id||'',titulo:F.titulo,texto:F.texto,importante:F.importante,activo:F.activo},avisar,porWa).then(r=>{X.d=r;X.form=null;S.sync=(avisar?'Publicado y avisado por mail':F.id?'Guardado':'Publicado')+(r.wa?' · '+waResTxt(r.wa):'');if(r.wa)X.waRes=waResTxt(r.wa);render()})
     .catch(e=>{F.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);F.error=msgErr(e);render()})},
   cmAbrir:id=>{const X=S.cm,c=X.d&&X.d.comunicados.find(x=>x.id===id);if(!c)return;X.abierto=X.abierto===id?'':id;
     if(!c.leido&&X.abierto){c.leido=true;S.cmSinLeer=Math.max(0,(S.cmSinLeer||0)-1);api('comunicadoLeer',S.token,id).catch(()=>{})}render()},
@@ -6666,6 +6676,12 @@ const ACT={
     api('enviarMailsAsamblea',S.token,a.id,tipo,[],modo==='pend').then(r=>{S.asam.enviando=false;const x=asSel()||a;x.envios=r.envios;S.asam.mailCuota=r.cuota;if(tipo==='convocatoria'&&x.estado==='borrador'){x.estado='convocada'}
       S.asam.res={tipo,errores:r.errores,txt:pl(r.enviados.length,'mail enviado','mails enviados')+(r.sinMail.length?'. Sin mail: '+r.sinMail.join(', '):'')+(r.errores.length?'. Con error: '+r.errores.join(' | '):'')+'.'};render();cargarAsambleas()})
     .catch(e=>{S.asam.enviando=false;S.asam.res={tipo,errores:[1],txt:msgErr(e)};render()})},
+  asWaNum:tipo=>{const a=asSel();if(!a)return;
+    if(!confirm('¿Enviar '+(tipo==='acta'?'el acta':'la convocatoria')+' por WhatsApp, desde el número de Tu Edificio al Día, a todos los celulares cargados del edificio?'))return;
+    S.asam.enviandoWa=true;S.asam.resWa=null;render();
+    api('enviarWaAsamblea',S.token,a.id,tipo).then(r=>{S.asam.enviandoWa=false;const x=asSel()||a;x.envios=r.envios;if(tipo==='convocatoria'&&x.estado==='borrador')x.estado='convocada';
+      S.asam.resWa={tipo,errores:r.errores,txt:waResTxt(r)};render();cargarAsambleas()})
+    .catch(e=>{S.asam.enviandoWa=false;S.asam.resWa={tipo,err:true,txt:msgErr(e)};render()})},
   asAsis:id=>{const [u,e]=id.split('|'),a=asSel();if(!a)return;const x=a.asistencia[u]||{};a.asistencia[u]={e,apod:e==='apoderado'?(x.apod||''):''};render();guardarYa()},
   asVoto:id=>{const [k,u,o]=id.split('|'),a=asSel();if(!a)return;const p=a.puntos[+k]=a.puntos[+k]||{};p.votos=p.votos||{};if(p.votos[u]===o)delete p.votos[u];else p.votos[u]=o;render();guardarYa()},
   asVotoTodos:id=>{const [k,o]=id.split('|'),a=asSel();if(!a)return;const p=a.puntos[+k]=a.puntos[+k]||{};p.votos={};if(o)quorum(a).pres.forEach(u=>p.votos[u.usuario]=o);render();guardarYa()},
