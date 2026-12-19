@@ -668,7 +668,7 @@ const esAdminRol=()=>!!(S.yo&&(S.yo.rol==='admin'||S.yo.rol==='superadmin'));
 const PERM_MODS=[['facturas','Facturas y pagos'],['saldos','Saldos, cotización y cierres'],['proveedores','Proveedores'],['apartamentos','Apartamentos y propietarios'],
   ['personal','Personal'],['asambleas','Asambleas'],['presupuestos','Presupuestos y trabajos'],['pendientes','Pendientes'],['auditoria','Auditoría'],['gastoscomunes','Gastos comunes'],['comunidad','Comunicados y reclamos'],['reservas','Reservas: cargar a pedido de una unidad'],['reservasok','Reservas: aprobar (segunda firma)'],['paquetes','Paquetes (portería)'],['visitas','Visitas (portería)']];
 const TAB_MOD={cobrar:'gastoscomunes',panel:'facturas',informe:'facturas',totales:'facturas',saldos:'saldos',cotizacion:'saldos',cierres:'saldos',proveedores:'proveedores',proveedor:'proveedores',
-  apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',reservas:'reservas',paquetes:'paquetes',visitas:'visitas',porteria:'visitas'};
+  apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',reservas:'reservas',paquetes:'paquetes',visitas:'visitas',porteria:'visitas',general:'facturas',importar:'apartamentos'};
 const permMod=m=>m&&S.yo&&S.yo.jefe&&S.yo.permisos?(S.yo.permisos[m]||'w'):'w';
 // En una sección de solo lectura el equipo ve la pantalla como la comisión (sin botones para cambiar nada). Apartamentos tiene
 // su propia vista de lectura para administradores, así que ahí lo frena el servidor.
@@ -773,12 +773,14 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   if(esAdminRol()&&S.yo.global)t.push(['general','Todos mis edificios']);
   if(esAdminRol()&&S.yo.global)t.push(['cobrar','Pendiente de cobrar']);
   if(esSuper())t.push(['vivo','En vivo']);
-  if(S.yo)t.push(['referidos','Recomendá y ganá']);
+  if(S.yo&&!S.yo.jefe)t.push(['referidos','Recomendá y ganá']);
   if(esSuper())t.push(['facturacion','Facturación']);
   if(esSuper())t.push(['idioma','Idioma del sistema']);
   if(S.op&&S.op.dev)t.push(['opiniones','Opiniones y comentarios']);
   t.push(['ayuda','Ayuda']);
-  return t.filter(([k])=>k==='panel'||permMod(TAB_MOD[k])!=='n')}
+  return t.filter(([k])=>permMod(TAB_MOD[k])!=='n')}
+// Pantalla de inicio: el Panel; si la persona del equipo no tiene acceso a facturas (ej. portería), la primera sección que sí tiene.
+function vistaInicio(){const t=tabsPermitidas().map(x=>x[0]);return t.indexOf('panel')>=0?'panel':['porteria','paquetes','visitas','comunicados','reclamos','reservas'].find(k=>t.indexOf(k)>=0)||t[0]||'ayuda'}
 
 // Mantenimiento mensual y proveedores
 const normTxt=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -807,7 +809,7 @@ function aplicar(r){const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;
   cargarOpinion();cargarMiIdioma();if(cambioEd||!PUSH.estado)setTimeout(pushIniciar,300);
   if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.por=porVacio()}
   ss.set(SK,r.token);if(r.yo&&r.yo.tema)ls.set(TK,r.yo.tema);aplicarTema();
-  if(!tabsPermitidas().some(t=>t[0]===S.vista)&&S.vista!=='proveedor')S.vista='panel';
+  if(!tabsPermitidas().some(t=>t[0]===S.vista)&&S.vista!=='proveedor')S.vista=vistaInicio();
   if(esSuper()&&S.vista==='cotizacion'&&!S.movCot)cargarMovCot();
   if(esSuper()&&S.vista==='edificios'&&!S.gruposEd)cargarGruposEd();
   if(esLector())cargarCierres();
@@ -2697,7 +2699,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   let h;
   if(S.cargando)h='<main class="wrap login"><p class="muted">Cargando...</p></main>';
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir')?modalV():'');
-  else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista='panel';
+  else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
     const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   const foco=focoActual();
@@ -3047,7 +3049,7 @@ const PASOS=[
   {s:'Tu cuenta',r:'todos',sel:'.cuenta-btn',t:'Tu cuenta',x:'Desde acá cambiás tu clave, elegís el tema claro u oscuro, volvés a ver esta guía o el manual, y cerrás la sesión.'}
 ];
 const G={on:false,i:0,lista:[],nomas:false};
-function pasosRol(){return PASOS.filter(p=>p.r==='todos'||(p.r==='pres'&&(esLector()||S.presProp))||(p.r==='lector'&&esLector())||(p.r==='admin'&&esAdmin())||(p.r==='super'&&esSuper()))}
+function pasosRol(){const tp=tabsPermitidas().map(x=>x[0]);return PASOS.filter(p=>!p.v||tp.indexOf(p.v)>=0).filter(p=>p.r==='todos'||(p.r==='pres'&&(esLector()||S.presProp))||(p.r==='lector'&&esLector())||(p.r==='admin'&&esAdmin())||(p.r==='super'&&esSuper()))}
 const txtPaso=p=>typeof p.x==='function'?p.x():p.x;
 function guiaAlIngresar(){if(!S.yo||S.yo.guia==='oculta')return;const k='cuentas-guia-vista-'+S.yo.usuario+'-'+(S.ed?S.ed.id:'');
   if(ss.get(k))return;ss.set(k,'1');setTimeout(()=>{if(!S.modal)iniciarGuia()},400)}
@@ -3077,7 +3079,7 @@ function moverGuia(){const p=G.lista[G.i],el=elPaso(p);
     let y=top+h+m;if(y+ch>innerHeight-8)y=top-ch-m;if(y<8)y=Math.max(8,Math.min(innerHeight-ch-8,top+h/2-ch/2));
     let x=Math.min(Math.max(8,left),innerWidth-cw-8);card.style.top=y+'px';card.style.left=x+'px'}
   else{luz.style.cssText='';card.style.top=Math.max(8,innerHeight*0.32-ch/2)+'px';card.style.left=Math.max(8,(innerWidth-cw)/2)+'px'}}
-function cerrarGuia(){if(!G.on)return;const c=document.getElementById('g_nomas'),nomas=c?c.checked:G.nomas;G.on=false;posGuia();S.vista='panel';render();window.scrollTo(0,0);
+function cerrarGuia(){if(!G.on)return;const c=document.getElementById('g_nomas'),nomas=c?c.checked:G.nomas;G.on=false;posGuia();S.vista=vistaInicio();render();window.scrollTo(0,0);
   const v=nomas?'oculta':'';if(S.yo&&(S.yo.guia||'')!==v)setPrefGuia(v)}
 function setPrefGuia(v){const ant=S.yo.guia;S.yo=Object.assign({},S.yo,{guia:v});
   api('guardarGuia',S.token,v).then(()=>{S.sync=v?'La guía no se va a mostrar al ingresar':'La guía se va a mostrar al ingresar';pintarSync()}).catch(e=>{S.yo=Object.assign({},S.yo,{guia:ant});errorServidor(e)})}
@@ -4694,8 +4696,8 @@ const cargarPor=()=>cargarLista('por','visitasPorteria');
 function porCfgV(){const X=S.por,c=X.d.config||{};if(!esAdmContratadoOSuper())return'';
   if(!X.cfg)return`<div class="row small" style="gap:8px;align-items:center"><span class="muted">Visitas con QR: <b>${c.activo?'activado':'desactivado'}</b>${c.activo?' · aviso al entrar: '+(c.avisoIngreso?'sí':'no')+' · ingresos por visita: '+c.usosVisita:''}</span><button class="btn btn-ghost small" data-act="porCfg">Configurar</button></div>`;
   return`<section class="stack-sm" style="max-width:560px;padding:14px;border:1px solid var(--div);border-radius:6px"><h3 style="margin:0">Configuración de Visitas</h3>
-    <label class="row small" style="gap:8px;cursor:pointer"><input id="pc_a" type="checkbox" data-keep="1" ${c.activo?'checked':''}> <span><b>Activar visitas con QR</b> en ${esc(nomEd())}: las unidades ven la pestaña Visitas.</span></label>
-    <label class="row small" style="gap:8px;cursor:pointer"><input id="pc_i" type="checkbox" data-keep="1" ${c.avisoIngreso?'checked':''}> <span>Avisar a la unidad en el celular cuando entra su visita.</span></label>
+    <label class="row small" style="gap:8px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input id="pc_a" type="checkbox" data-keep="1" ${c.activo?'checked':''}> <span><b>Activar visitas con QR</b> en ${esc(nomEd())}: las unidades ven la pestaña Visitas.</span></label>
+    <label class="row small" style="gap:8px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input id="pc_i" type="checkbox" data-keep="1" ${c.avisoIngreso?'checked':''}> <span>Avisar a la unidad en el celular cuando entra su visita.</span></label>
     <div class="field" style="max-width:260px"><label for="pc_u">Ingresos por invitación de visita (por defecto)</label><select id="pc_u" class="input">${[1,2,3,4,5].map(n=>`<option ${+c.usosVisita===n?'selected':''}>${n}</option>`).join('')}</select></div>
     <p class="small muted" style="margin:0">El portero o la empresa de vigilancia entran con su usuario del equipo, con el permiso «Visitas (portería)».</p>
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="porCfgGuardar" ${X.enviando?'disabled':''}>Guardar</button><button class="btn btn-ghost" data-act="porCfgCerrar">Cancelar</button></div></section>`}
