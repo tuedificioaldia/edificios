@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=70; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=71; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -713,8 +713,9 @@ function deptoCampoV(pre,P,val,alta){const id=pre+'depto',a=alta?'data-ne="depto
     :`<input id="${id}" class="input" ${a} data-ubic="depto" value="${esc(val||'')}" placeholder="${esc(P[2])}" autocomplete="off">`}`}
 function ubicCamposV(v,alta){const a=k=>alta?`data-ne="${k}"`:'',id=k=>(alta?'ne_':'ee_')+k,dl=alta?'barrios_ne':'barrios_ee';
   if(alta&&v.depto==null){v.pais=v.pais||'UY';v.depto='Montevideo'}
-  const P=edPaisDe(v.pais),mvd=enMvd(v.pais,v.depto);
-  return`<div class="field"><label for="${id('pais')}">País</label><select id="${id('pais')}" class="input" ${a('pais')} data-ubic="pais">${ED_PAIS.map(p=>`<option value="${p[0]}" ${P[0]===p[0]?'selected':''}>${esc(p[1])}</option>`).join('')}</select></div>
+  const P=edPaisDe(v.pais),mvd=enMvd(v.pais,v.depto),pre=alta?'ne_':'ee_';
+  return`<div class="field" style="grid-column:1/-1"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-secondary btn-sm" data-act="ubicAuto" data-id="${pre}|dir">&#128269; Completar desde la dirección</button><button type="button" class="btn btn-ghost btn-sm" data-act="ubicAuto" data-id="${pre}|gps">&#128205; Usar mi ubicación</button></div><p class="small muted" id="${pre}ubic_msg" style="margin:4px 0 0">Completa país, departamento y barrio con el mapa. Municipio y CCZ se eligen a mano.</p></div>
+    <div class="field"><label for="${id('pais')}">País</label><select id="${id('pais')}" class="input" ${a('pais')} data-ubic="pais">${ED_PAIS.map(p=>`<option value="${p[0]}" ${P[0]===p[0]?'selected':''}>${esc(p[1])}</option>`).join('')}</select></div>
     <div class="field" id="${id('depto_w')}">${deptoCampoV(alta?'ne_':'ee_',P,v.depto,alta)}</div>
     <div class="field"><label for="${id('barrio')}">Barrio</label><input id="${id('barrio')}" class="input" list="${mvd?dl:''}" ${a('barrio')} placeholder="ej. Pocitos" value="${esc(v.barrio||'')}" autocomplete="off"><datalist id="${dl}">${BARRIOS_MVD.map(b=>`<option value="${esc(b)}">`).join('')}</datalist></div>
     <div id="${id('im_w')}" style="display:${mvd?'contents':'none'}"><div class="field"><label for="${id('municipio')}">Municipio (Intendencia de Montevideo)</label><select id="${id('municipio')}" class="input" ${a('municipio')} data-ubic="mun"><option value="">— (fuera de Montevideo o sin dato)</option>${Object.keys(IM_MUN).map(k=>`<option value="${k}" ${v.municipio===k?'selected':''}>Municipio ${k}</option>`).join('')}</select></div>
@@ -728,6 +729,33 @@ function ubicSync(t){const pre=t.id.slice(0,3),g=k=>document.getElementById(pre+
   else if(t.dataset.ubic==='mun'){const c=ccz.value;ccz.innerHTML=cczOpts(mun.value,IM_MUN[mun.value]&&IM_MUN[mun.value].indexOf(+c)<0?'':c)}
   else if(ccz.value&&!mun.value){mun.value=munDeCcz(ccz.value);ccz.innerHTML=cczOpts(mun.value,ccz.value)}
   if(pre==='ne_'&&S.nuevoEd)Object.assign(S.nuevoEd,{pais:pa.value,depto:de?de.value:'',municipio:mun.value,ccz:ccz.value})}
+// Ubicación automática (19/12/2026): con la dirección cargada o con la ubicación de este dispositivo (si estás en el edificio).
+// OpenStreetMap (Nominatim) devuelve país, departamento y barrio; municipio y CCZ de Montevideo no vienen en el mapa.
+const OSM_URL='https:\/\/nominatim.openstreetmap.org\/';
+function ubicBarrioIne(b){const n=sinTilde(b);if(!n)return'';
+  return BARRIOS_MVD.find(x=>sinTilde(x)===n)||BARRIOS_MVD.find(x=>x.split(/,\s*/).some(p=>sinTilde(p)===n))||BARRIOS_MVD.find(x=>sinTilde(x).startsWith(n+' ')||n.startsWith(sinTilde(x.split(',')[0])))||b}
+function ubicPos(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Este navegador no da la ubicación.'));
+  navigator.geolocation.getCurrentPosition(p=>res(p.coords),e=>rej(new Error(e&&e.code===1?'No diste permiso para usar la ubicación (o esta ventana no lo permite).':'No se pudo obtener la ubicación.')),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
+async function ubicAuto(pre,modo){const msg=document.getElementById(pre+'ubic_msg'),dice=(t,err)=>{if(msg){msg.textContent=t;msg.className='small '+(err?'err':'muted')}};
+  const g=k=>document.getElementById(pre+k);let addr;
+  try{if(modo==='gps'){dice('Buscando tu ubicación…');const c=await ubicPos();dice('Buscando el barrio…');
+      const r=await fetch(OSM_URL+'reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=es&lat='+c.latitude+'&lon='+c.longitude);if(!r.ok)throw new Error('El mapa no respondió.');addr=(await r.json()).address}
+    else{const dir=(g('dir')||{}).value||'';if(!dir.trim())throw new Error('Escribí primero la dirección de puerta.');
+      const pa=(g('pais')||{}).value||'UY',de=(g('depto')||{}).value||'',P=edPaisDe(pa);dice('Buscando la dirección en el mapa…');
+      const q=[dir.trim(),de,P[0]==='OT'?'':P[1]].filter(Boolean).join(', ');
+      const r=await fetch(OSM_URL+'search?format=jsonv2&addressdetails=1&limit=1&accept-language=es'+(P[0]!=='OT'?'&countrycodes='+P[0].toLowerCase():'')+'&q='+encodeURIComponent(q));if(!r.ok)throw new Error('El mapa no respondió.');
+      const l=await r.json();if(!l.length)throw new Error('No encontré esa dirección en el mapa. Revisala (calle y número) o completá a mano.');addr=l[0].address}
+    if(!addr)throw new Error('El mapa no devolvió datos para ese lugar.');
+    const cc=String(addr.country_code||'').toUpperCase(),pais=ED_PAIS.some(p=>p[0]===cc)?cc:'OT';
+    const pa=g('pais');if(pa&&pa.value!==pais){pa.value=pais;ubicSync(pa)}
+    let depto=String(addr.state||addr.province||addr.region||'').replace(/^Departamento de /i,'');const P=edPaisDe(pais);
+    if(P[3]){depto=P[3].find(d=>sinTilde(d)===sinTilde(depto))||''}
+    const de=g('depto');if(de&&depto){de.value=depto;ubicSync(de)}
+    const mvd=enMvd(pais,depto),bOsm=addr.suburb||addr.neighbourhood||addr.quarter||addr.city_district||(mvd?'':addr.city||addr.town||addr.village)||'';
+    const barrio=mvd?ubicBarrioIne(bOsm):bOsm,ba=g('barrio');if(ba&&barrio){ba.value=barrio;if(pre==='ne_'&&S.nuevoEd)S.nuevoEd.barrio=barrio}
+    if(pre==='ne_'&&S.nuevoEd)Object.assign(S.nuevoEd,{pais:pais,depto:depto||(S.nuevoEd.depto||'')});
+    dice('Listo: '+[P[1],depto,barrio].filter(Boolean).join(' · ')+'.'+(mvd?' Elegí el municipio y el CCZ.':'')+' Revisalo antes de guardar. Datos © OpenStreetMap.')}
+  catch(e){dice(msgErr(e),true)}}
 // Buscador de copropiedades: últimas usadas primero, después por nombre.
 const EDREC='tea-ed-recientes';
 function edRecientes(){try{return JSON.parse(ls.get(EDREC)||'[]')}catch(e){return[]}}
@@ -6943,7 +6971,7 @@ Object.assign(ACT,{
 });
 
 Object.assign(ACT,ACT_RS);
-Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);
+Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);ACT.ubicAuto=v=>{const p=String(v||'').split('|');ubicAuto(p[0],p[1])};
 // Tablero de Pendientes: mantener apretada una tarjeta y soltarla en otra columna (mouse, dedo o lápiz).
 // Con el mouse arranca al moverla unos píxeles; con el dedo, después de mantenerla apretada un instante (así se puede seguir
 // desplazando la pantalla). Un toque corto sigue abriendo la tarjeta.
