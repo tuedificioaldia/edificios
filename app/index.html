@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=78; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=79; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -669,7 +669,7 @@ const esAdminRol=()=>!!(S.yo&&(S.yo.rol==='admin'||S.yo.rol==='superadmin'));
 const PERM_MODS=[['facturas','Facturas y pagos'],['saldos','Saldos, cotización y cierres'],['proveedores','Proveedores'],['apartamentos','Apartamentos y propietarios'],
   ['personal','Personal'],['asambleas','Asambleas'],['presupuestos','Presupuestos y trabajos'],['pendientes','Pendientes'],['auditoria','Auditoría'],['gastoscomunes','Gastos comunes'],['comunidad','Comunicados y reclamos'],['reservas','Reservas: cargar a pedido de una unidad'],['reservasok','Reservas: aprobar (segunda firma)'],['paquetes','Paquetes (portería)'],['visitas','Visitas (portería)']];
 const TAB_MOD={cobrar:'gastoscomunes',panel:'facturas',informe:'facturas',totales:'facturas',saldos:'saldos',cotizacion:'saldos',cierres:'saldos',proveedores:'proveedores',proveedor:'proveedores',
-  apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',reservas:'reservas',paquetes:'paquetes',visitas:'visitas',porteria:'visitas',general:'facturas',importar:'apartamentos'};
+  apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',reservas:'reservas',paquetes:'paquetes',miplata:'facturas',visitas:'visitas',porteria:'visitas',general:'facturas',importar:'apartamentos'};
 const permMod=m=>m&&S.yo&&S.yo.jefe&&S.yo.permisos?(S.yo.permisos[m]||'w'):'w';
 // En una sección de solo lectura el equipo ve la pantalla como la comisión (sin botones para cambiar nada). Apartamentos tiene
 // su propia vista de lectura para administradores, así que ahí lo frena el servidor.
@@ -787,6 +787,7 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   if(S.yo&&!S.yo.global&&S.ed&&S.ed.visitas)t.push(['visitas','Visitas']);
   if(esAdminRol()&&S.yo.global)t.push(['porteria','Portería']);
   if(S.ed&&S.ed.reservas)t.push(['reservas','Reservas']);
+  if(S.yo&&S.ed)t.push(['miplata','Mi plata']);
   if(esLector()||(S.ed&&S.ed.gc))t.push(['gastos',esLector()?'Gastos comunes':'Mis gastos comunes']);
   if(esAdmin()||(S.ed&&S.ed.planos))t.push(['planos','Planos']);
   if(S.yo)t.push(['documentos','Documentos']);
@@ -1069,7 +1070,7 @@ function navV(c){
   ${S.vista==='panel'||S.vista==='informe'||S.vista==='reparto'?`<select class="input" style="width:auto;min-width:170px" data-chg="mes" aria-label="Mes">${c.meses.map(k=>`<option value="${k}" ${k===S.mes?'selected':''}>${mesLabel(k)}</option>`).join('')}</select>`:''}
   </div></nav>`}
 // Menú: Panel a la vista y el resto en grupos desplegables (un grupo con una sola sección se muestra como botón directo).
-const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes','visitas','porteria','contactos']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
+const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes','visitas','porteria','contactos']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['miplata','cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
   ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','miempresa','facturacion','referidos','importar','auditoria','idioma','opiniones','ayuda']]];
 function menuV(tabs){const lab={};tabs.forEach(([k,l])=>lab[k]=l);const usados={};
   const btn=k=>{usados[k]=1;return`<button class="${S.vista===k?'on':''}" data-act="tab" data-id="${k}">${esc(lab[k])}</button>`};
@@ -1758,6 +1759,48 @@ function servCardV(){const l=servLista();if(!l.length||!S.ed)return '';const adm
     <div class="row" style="gap:4px">${x.telefono?waBtn(x.telefono):''}${tel?`<a class="btn btn-ghost small" href="${esc(telHref(tel))}">Llamar</a>`:''}
       ${adm&&x.telefono&&gs.length?gs.map(g=>`<a class="btn btn-ghost small" href="${esc(waTxt(x.telefono,'Hola '+x.proveedor+', te compartimos el grupo de WhatsApp '+(g.nombre?'"'+g.nombre+'" ':'')+'del '+S.ed.nombre+' para estar en contacto: '+g.link))}" target="_blank" rel="noopener" title="Le manda a ${esc(x.proveedor)} el link de invitación del grupo">Invitar al grupo${gs.length>1?' '+esc(g.nombre):''} &#8599;</a>`).join(''):''}
       ${!x.telefono&&!tel?`<span class="small muted">${adm?'Sin teléfono: cargalo en Proveedores → Editar contacto':'Sin teléfono cargado'}</span>`:''}</div></div>`}).join('')}</div></section>`}
+// ---------- Mi plata, peso por peso (v79) ----------
+// En qué se fue la plata del edificio en el mes, cuánto le toca a la unidad y un auditor con semáforo (miPlata en MiPlata.gs).
+function mpCargar(){const X=S.mp||(S.mp={});X.cargando=true;X.error='';render();
+  api('miPlata',S.token,X.mes||'',X.unidad===undefined?null:X.unidad).then(r=>{X.cargando=false;X.d=r;X.mes=r.mes;X.unidad=r.unidad;render()}).catch(e=>{X.cargando=false;X.error=msgErr(e);render()})}
+const MP_COLOR={rojo:'#c0392b',ambar:'#d68910',verde:'#1e8449'};
+function mpVar(a,b){if(b==null||!(b>0))return'';const p=Math.round((a-b)/b*100);if(Math.abs(p)<3)return'<span class="small muted">igual</span>';
+  return`<span class="small" style="color:${p>0?MP_COLOR.rojo:MP_COLOR.verde};font-weight:600">${p>0?'▲':'▼'} ${Math.abs(p)} %</span>`}
+function miPlataV(){const X=S.mp||(S.mp={abiertos:{}});X.abiertos=X.abiertos||{};if(!X.d&&!X.cargando&&!X.error)setTimeout(mpCargar,0);const d=X.d;
+  const head=`<div><h2 style="margin:0">Mi plata, peso por peso</h2><p class="muted small" style="margin:4px 0 0">En qué se gastó la plata del ${esBarrio()?'barrio':'edificio'}, cuánto te toca y si hay algo para revisar.</p></div>`;
+  if(!d)return`<section class="stack" style="gap:14px">${head}${X.error?`<p class="err">${esc(X.error)}</p><button class="btn btn-secondary" data-act="mpRef">Reintentar</button>`:'<p class="muted">Cargando…</p>'}</section>`;
+  const ctl=`<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+    <select class="input" style="width:auto" data-chg="mpMes" aria-label="Mes">${d.meses.map(m=>`<option value="${m}" ${m===d.mes?'selected':''}>${mesLabel(m)}</option>`).join('')}</select>
+    ${d.lector?`<select class="input" style="width:auto" data-chg="mpUni" aria-label="Unidad"><option value="">Todo el ${esBarrio()?'barrio':'edificio'}</option>${d.unidades.map(u=>`<option value="${esc(u.usuario)}" ${u.usuario===d.unidad?'selected':''}>${esc(u.usuario)}${u.nombre?' · '+esc(u.nombre):''}</option>`).join('')}</select>`:''}
+    ${X.cargando?'<span class="small muted">Actualizando…</span>':''}</div>`;
+  const A=d.auditor,col=MP_COLOR[A.nivel],nR=A.senales.filter(s=>s.nivel==='rojo').length,nA=A.senales.length-nR;
+  const verF=(id,n)=>id?`<button class="btn btn-ghost small" data-act="abrirArch" data-id="${esc(id)}" data-nombre="${esc(n)}">Ver factura</button>`:'';
+  const aud=`<div class="pr-card stack-sm" style="border-left:6px solid ${col}"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">
+      <span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;background:${col};flex:none"></span>
+      <div><div style="font-weight:700">${A.nivel==='verde'?'Todo en orden':nR?nR+(nR===1?' alerta':' alertas')+(nA?' y '+nA+' para mirar':''):nA+(nA===1?' cosa para mirar':' cosas para mirar')}</div>
+      <div class="small muted">Auditor automático: revisó ${A.revisados} ${A.revisados===1?'gasto':'gastos'} de ${mesLabel(d.mes)} (duplicados, pagos sin autorizar, montos raros, facturas sin archivo y vencidas).</div></div></div>
+    ${A.senales.map(s=>`<div class="row" style="gap:8px;align-items:flex-start;flex-wrap:nowrap;border-top:1px solid var(--div);padding-top:6px">
+      <span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:${MP_COLOR[s.nivel]};margin-top:6px;flex:none"></span>
+      <div style="flex:1"><div style="font-weight:600">${esc(s.titulo)}</div><div class="small muted">${esc(s.detalle)}</div></div>${verF(s.archivo,s.proveedor)}</div>`).join('')}</div>`;
+  const un=d.unidad,cuo=(d.cuota||[]);
+  const res=`<div class="pr-card stack-sm"><div class="small muted">${mesLabel(d.mes)}</div>
+    <div style="font-size:20px;font-weight:700">El ${esBarrio()?'barrio':'edificio'} gastó ${money(d.total)}</div>
+    <div class="small">${d.totalAnterior!=null?`Mes anterior ${money(d.totalAnterior)} ${mpVar(d.total,d.totalAnterior)}`:''}${d.totalPromedio!=null?` · Promedio de ${d.mesesPromedio} ${d.mesesPromedio===1?'mes':'meses'} ${money(d.totalPromedio)} ${mpVar(d.total,d.totalPromedio)}`:''}</div>
+    ${un?`<div style="font-size:18px;margin-top:4px">Tu parte (${esc(d.base)}): <strong>${money(d.tuParte)}</strong></div>`:''}
+    ${cuo.length?`<div class="small" style="margin-top:4px">${cuo.map(c=>`Te liquidaron ${c.cuenta!==un?'(inquilino) ':''}<strong>${money(c.total,c.moneda)}</strong>${c.partes.length?': '+c.partes.map(p=>esc(p.concepto)+' <span class="nw">'+money(p.monto,c.moneda)+'</span>').join(' · '):''}`).join('<br>')}</div>`:''}
+    ${d.cobroFijo&&un?`<div class="small muted">Desde que la asamblea aprobó un cobro fijo por mes, lo que pagás no cambia con el gasto de cada mes: la diferencia sale de los fondos o queda en ellos.</div>`:''}
+    ${un?`<div class="small muted">Tu parte es una estimación: el gasto de cada rubro por tu ${esc(d.criterio==='m2'?'superficie':d.criterio==='igual'?'parte':'coeficiente')}.</div>`:''}</div>`;
+  const max=Math.max(1,...d.rubros.map(r=>r.total));
+  const rub=d.rubros.length?d.rubros.map(r=>{const ab=X.abiertos[r.rubro];return`<div class="pr-card stack-sm" style="gap:6px">
+      <button class="row" style="all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap" data-act="mpRub" data-id="${esc(r.rubro)}" aria-expanded="${ab?'true':'false'}">
+        <span style="font-weight:700;flex:1;min-width:140px">${ab?'▾':'▸'} ${esc(r.rubro)}</span>
+        <span>${money(r.total)}</span>${un?`<span class="small muted">tu parte ${money(r.tuParte)}</span>`:''}
+        ${r.anterior!=null?`<span class="small muted">vs. mes anterior</span>${mpVar(r.total,r.anterior)}`:''}${r.promedio!=null?`<span class="small muted">vs. promedio</span>${mpVar(r.total,r.promedio)}`:''}</button>
+      <div style="height:8px;border-radius:4px;background:var(--div)"><div style="height:8px;border-radius:4px;width:${Math.round(r.total/max*100)}%;background:var(--acc,#1a73e8)"></div></div>
+      ${ab?`<div class="scroll"><table class="table small"><thead><tr><th>Gasto</th><th class="r">Edificio</th>${un?'<th class="r">Tu parte</th>':''}<th></th></tr></thead><tbody>
+        ${r.items.map(i=>`<tr><td><strong>${esc(i.proveedor)}</strong>${i.numero?' · Nº '+esc(i.numero):''}${i.detalle?`<div class="muted">${esc(i.detalle)}</div>`:''}${i.usd?`<div class="muted">US$ ${fmtNum(i.usd)}</div>`:''}</td>
+          <td class="r nw">${money(i.monto)}</td>${un?`<td class="r nw">${money(i.tuParte)}</td>`:''}<td class="nw">${i.archivo?verF(i.archivo,i.proveedor):i.sinFactura?'<span class="muted">Sin factura</span>':'<span class="muted">Sin archivo</span>'}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`}).join(''):'<p class="muted">No hay gastos cargados en este mes.</p>';
+  return`<section class="stack" style="gap:14px">${head}${ctl}${aud}${res}<h3 style="margin:6px 0 0">¿En qué se fue la plata?</h3>${rub}</section>`}
 // ---------- Contactos útiles (v78) ----------
 // Proveedores que el administrador marca (o, sin elegir, los que tienen servicio o teléfono de reclamos) + emergencias fijas.
 const provEsUtil=p=>p.util==='si'||(p.util!=='no'&&!!(p.servicio||p.reclamos));
@@ -2846,7 +2889,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   if(S.cargando)h='<main class="wrap login"><p class="muted">Cargando...</p></main>';
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
-    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?contactosV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
+    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?contactosV():S.vista==='miplata'?miPlataV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   const foco=focoActual();
   $app.innerHTML=h;
@@ -6529,6 +6572,8 @@ const ACT={
   ctGuardar:()=>{const m=S.modal;if(!m||!m.provId)return;const c=leerContacto();
     if(c.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)){m.c=Object.assign({},m.c,c);m.error='El mail no es válido.';render();return}
     const p=S.proveedores.find(x=>x.clave===m.provId);if(!p)return;Object.assign(p,c);S.modal=null;render();guardarP()},
+  mpRef:()=>mpCargar(),
+  mpRub:id=>{const X=S.mp;if(!X)return;X.abiertos=X.abiertos||{};X.abiertos[id]=!X.abiertos[id];render()},
   persAbrir:u=>abrirPersonas(u),
   persMias:()=>abrirPersonas(S.yo.usuario),
   persAgregar:()=>{const m=S.modal,n=val('pe_n').trim();if(n.length<2){m.error='Poné el nombre de la persona.';render();return}llamarPers('guardarPersona',[m.usuario,{nombre:n}])},
@@ -7141,6 +7186,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='fileup_ct'){leerReporte(t.files[0]);return}
   if(t.dataset&&t.dataset.imp&&S.modal&&S.modal.tipo==='importar'){const m=S.modal,k=t.dataset.imp;if(k==='hoja'){m.hoja=+t.value;prepImp(m)}else{if(t.value==='')delete m.map[k];else m.map[k]=+t.value;m.res=interpretar(m)}render();return}
   if(t.dataset&&t.dataset.chg==='perMes'){cargarPersonal(t.value);return}
+  if(t.dataset&&(t.dataset.chg==='mpMes'||t.dataset.chg==='mpUni')){const X=S.mp||(S.mp={});if(t.dataset.chg==='mpMes')X.mes=t.value;else X.unidad=t.value;X.abiertos={};mpCargar();return}
   if(t.dataset&&t.dataset.chg==='licSync'){ACT.licSync();return}
   if(t.dataset&&t.dataset.chg==='waModo'){ls.set('eda-wa-modo',t.value);S.sync=t.value==='app'?'Listo: WhatsApp se abre en la app de esta computadora.':t.value==='web'?'Listo: WhatsApp Web se abre siempre en la misma pestaña.':'Listo: WhatsApp se abre como antes.';render();return}
   if(t.dataset&&t.dataset.chg==='mfaExigir'){const m=S.modal;if(!m||m.tipo!=='equipo')return;const v=!!t.checked;m.mfaGuardando=true;render();
