@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=77; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=78; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -790,6 +790,7 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   if(esLector()||(S.ed&&S.ed.gc))t.push(['gastos',esLector()?'Gastos comunes':'Mis gastos comunes']);
   if(esAdmin()||(S.ed&&S.ed.planos))t.push(['planos','Planos']);
   if(S.yo)t.push(['documentos','Documentos']);
+  if(S.yo&&S.ed)t.push(['contactos','Contactos útiles']);
   if(esLector())t.push(['reparto','Reparto por apartamento']);
   if(esAdmin()||(S.ed&&(S.ed.amenities||[]).some(a=>a.activo!==false)))t.push(['amenities','Amenities']);
   if(esLector())t.push(['cierres','Cierres'],['personal','Personal']);
@@ -834,7 +835,7 @@ function tcMes(k){const l=S.cotiz.filter(x=>+x.venta>0).sort((a,b)=>a.mes.locale
 const enPesos=a=>a.reduce((t,f)=>t+(f.moneda==='USD'?(+f.monto||0)*tcMes(mesDe(f)).v:(+f.monto||0)),0);
 
 function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:'mfa',error:''},r);setTimeout(()=>{const e=document.getElementById('mfa_c');e&&e.focus()},50);return}const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;
-  Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
+  Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],contactos:r.contactos||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
     misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
   cargarOpinion();cargarMiIdioma();if(cambioEd||!PUSH.estado)setTimeout(pushIniciar,300);
   if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.llv=llvVacio();S.por=porVacio()}
@@ -1068,7 +1069,7 @@ function navV(c){
   ${S.vista==='panel'||S.vista==='informe'||S.vista==='reparto'?`<select class="input" style="width:auto;min-width:170px" data-chg="mes" aria-label="Mes">${c.meses.map(k=>`<option value="${k}" ${k===S.mes?'selected':''}>${mesLabel(k)}</option>`).join('')}</select>`:''}
   </div></nav>`}
 // Menú: Panel a la vista y el resto en grupos desplegables (un grupo con una sola sección se muestra como botón directo).
-const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes','visitas','porteria']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
+const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','reclamos','reservas','paquetes','visitas','porteria','contactos']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
   ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','miempresa','facturacion','referidos','importar','auditoria','idioma','opiniones','ayuda']]];
 function menuV(tabs){const lab={};tabs.forEach(([k,l])=>lab[k]=l);const usados={};
   const btn=k=>{usados[k]=1;return`<button class="${S.vista===k?'on':''}" data-act="tab" data-id="${k}">${esc(lab[k])}</button>`};
@@ -1757,6 +1758,29 @@ function servCardV(){const l=servLista();if(!l.length||!S.ed)return '';const adm
     <div class="row" style="gap:4px">${x.telefono?waBtn(x.telefono):''}${tel?`<a class="btn btn-ghost small" href="${esc(telHref(tel))}">Llamar</a>`:''}
       ${adm&&x.telefono&&gs.length?gs.map(g=>`<a class="btn btn-ghost small" href="${esc(waTxt(x.telefono,'Hola '+x.proveedor+', te compartimos el grupo de WhatsApp '+(g.nombre?'"'+g.nombre+'" ':'')+'del '+S.ed.nombre+' para estar en contacto: '+g.link))}" target="_blank" rel="noopener" title="Le manda a ${esc(x.proveedor)} el link de invitación del grupo">Invitar al grupo${gs.length>1?' '+esc(g.nombre):''} &#8599;</a>`).join(''):''}
       ${!x.telefono&&!tel?`<span class="small muted">${adm?'Sin teléfono: cargalo en Proveedores → Editar contacto':'Sin teléfono cargado'}</span>`:''}</div></div>`}).join('')}</div></section>`}
+// ---------- Contactos útiles (v78) ----------
+// Proveedores que el administrador marca (o, sin elegir, los que tienen servicio o teléfono de reclamos) + emergencias fijas.
+const provEsUtil=p=>p.util==='si'||(p.util!=='no'&&!!(p.servicio||p.reclamos));
+function contactosLista(){const ord=SERV_ORDEN,k=p=>p.servicio?ord.indexOf(p.servicio):99;
+  if(!(esAdminRol()||esLector()))return S.contactos||[];
+  return(S.proveedores||[]).filter(p=>provEsUtil(p)&&(p.telefono||p.fijo||p.reclamos||p.urgencias)).map(p=>({proveedor:p.proveedor,servicio:p.servicio,rubro:p.servicio?servNom(p.servicio):(p.categoria||''),
+    telefono:p.telefono,fijo:p.fijo,reclamos:p.reclamos,urgencias:p.urgencias,horario:p.horario,clave:p.clave})).sort((a,b)=>k(a)-k(b)||a.proveedor.localeCompare(b.proveedor))}
+function emergenciasLista(){const e=S.ed||{};if(e.pais&&!/uruguay/i.test(e.pais))return[['Emergencias','911','']];
+  const l=[['Emergencias: policía, ambulancia y bomberos','911','24 horas'],['Bomberos','104',''],['UTE: falta de luz o cables caídos','0800 1930','*1930 desde el celular · 24 horas'],['OSE: falta de agua, pérdidas o saneamiento','0800 1871','*1871 desde el celular · 24 horas']];
+  if(!e.depto||/montevideo/i.test(e.depto))l.push(['Montevideo Gas: olor o escape de gas','2901 9090','24 horas · no prender luces ni usar el ascensor']);return l}
+function contactosV(){const l=contactosLista(),adm=esAdmin()&&TAB_MOD.proveedores&&permMod('proveedores')==='w',em=emergenciasLista();
+  const tel=(t,lab)=>t?`<a class="btn btn-ghost small" href="${esc(telHref(t))}">${esc(lab||'Llamar')}</a>`:'';
+  const card=x=>`<div class="pr-card stack-sm" style="gap:6px"><div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:8px"><div style="flex:1;min-width:0">
+      ${x.rubro?`<div class="small muted">${esc(x.rubro)}</div>`:''}<div style="font-weight:600">${esc(x.proveedor)}</div>
+      ${x.horario?`<div class="small muted">${esc(x.horario)}</div>`:''}</div>
+      ${adm&&x.clave?`<button class="btn btn-ghost small" data-act="provContacto" data-id="${esc(x.clave)}" title="Editar el contacto">Editar</button>`:''}</div>
+    ${x.urgencias?`<div class="small"><strong>Urgencias:</strong> ${esc(x.urgencias)}</div>`:''}
+    <div class="row" style="gap:4px;flex-wrap:wrap">${tel(x.urgencias,'Llamar urgencias')}${tel(x.reclamos,'Llamar para reclamos')}${x.fijo&&x.fijo!==x.reclamos?tel(x.fijo,'Llamar'):''}${x.telefono?tel(x.telefono,x.fijo||x.reclamos?'Llamar al celular':'Llamar'):''}${x.telefono?waBtn(x.telefono):''}</div></div>`;
+  return`<section class="stack" style="gap:16px"><div><h2 style="margin:0">Contactos útiles</h2><p class="muted small" style="margin:4px 0 0">Los servicios del ${esBarrio()?'barrio':'edificio'} para llamar cuando no hay nadie en portería, y los teléfonos de emergencia.</p></div>
+    <div class="pr-card stack-sm" style="border-left:4px solid var(--rojo,#c0392b)"><div style="font-weight:700">Emergencias</div>
+      ${em.map(([n,t,s])=>`<div class="row" style="justify-content:space-between;gap:8px;align-items:center"><div><div style="font-weight:600">${esc(n)}</div>${s?`<div class="small muted">${esc(s)}</div>`:''}</div><a class="btn btn-secondary small" href="${esc(telHref(t))}">Llamar ${esc(t)}</a></div>`).join('')}</div>
+    ${l.length?`<div class="grid2" style="gap:10px">${l.map(card).join('')}</div>`:`<p class="muted">${adm?'Todavía no hay contactos. En <strong>Proveedores</strong>, abrí el contacto de cada uno y marcá «Mostrar en Contactos útiles».':'La administración todavía no cargó contactos.'}</p>`}
+    ${adm?`<p class="small muted">Elegí quiénes aparecen desde <strong>Proveedores</strong> → contacto del proveedor → «Mostrar en Contactos útiles». Ahí también cargás el teléfono de urgencias y el horario.</p>`:''}</section>`}
 function contactoV(m){const c=m.c||{},ed=m.editable,dir=ed?(m.dirPrev||c.direccion||''):(c.direccion||'');
   return`<div class="backdrop"><div class="dialog" style="width:min(640px,100%)">
     <div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">${esc(m.titulo)}</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>
@@ -1765,6 +1789,9 @@ function contactoV(m){const c=m.c||{},ed=m.editable,dir=ed?(m.dirPrev||c.direcci
       <div class="field"><label for="ct_fijo">Teléfono fijo</label><input id="ct_fijo" class="input" inputmode="tel" placeholder="2XXX XXXX" value="${esc(c.fijo||'')}"></div>
       ${m.provId?`<div class="field full"><label for="ct_rec">Teléfono para reclamos o pedir servicio</label><input id="ct_rec" class="input" inputmode="tel" placeholder="ej. 0800 1234 o 2900 1234 int. 5" value="${esc(c.reclamos||'')}"><div class="sub" style="margin-top:3px">Este lo ven también los propietarios (por ejemplo, para llamar al ascensorista si el ascensor se para).</div></div>`:''}
       ${m.provId?`<div class="field full"><label for="ct_srv">Servicio que presta al ${esBarrio()?'barrio':'edificio'}</label><select id="ct_srv" class="input"><option value="">Ninguno en especial</option>${SERV_ORDEN.map(k=>`<option value="${k}" ${c.servicio===k?'selected':''}>${esc(servNom(k))}</option>`).join('')}</select><div class="sub" style="margin-top:3px">Si lo marcás (por ejemplo, empresa de vigilancia), su nombre, WhatsApp y teléfono aparecen en el panel de todas las unidades.</div></div>`:''}
+      ${m.provId?`<div class="field full"><label class="row small" style="gap:8px;cursor:pointer;align-items:flex-start"><input type="checkbox" id="ct_util" ${provEsUtil(c)?'checked':''}> <span>Mostrar en <strong>Contactos útiles</strong><span class="sub" style="display:block">Lo ven todos (administración, comisión y propietarios) para llamar fuera del horario de portería.</span></span></label></div>
+      <div class="field"><label for="ct_urg">Teléfono de urgencias</label><input id="ct_urg" class="input" inputmode="tel" placeholder="ej. 0800 1234 (24 h)" value="${esc(c.urgencias||'')}"></div>
+      <div class="field"><label for="ct_hor">Horario de atención</label><input id="ct_hor" class="input" placeholder="ej. lun a vie 9 a 18 · urgencias 24 h" value="${esc(c.horario||'')}"></div>`:''}
       <div class="field full"><label for="ct_mail">Mail</label>${mailCampo(c.email,'id="ct_mail"',{ph:'ventas@empresa.com.uy'})}</div>
       <div class="field full"><label for="ct_dir">Dirección</label><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="ct_dir" class="input" style="flex:1" placeholder="ej. Av. Italia 2500, Montevideo" value="${esc(dir)}"><button class="btn btn-secondary btn-sm" data-act="ctPrevMapa">Ver en el mapa</button></div></div>
     </div>`:`<div class="stack" style="gap:6px">${contactoResumen(c)}</div>`}
@@ -1772,7 +1799,7 @@ function contactoV(m){const c=m.c||{},ed=m.editable,dir=ed?(m.dirPrev||c.direcci
       <div class="small"><a href="${esc(urlMapa(dir))}" target="_blank" rel="noopener">Abrir en Google Maps &#8599;</a></div>`:''}
     <p id="ct_err" class="err">${esc(m.error||'')}</p>
     <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">${ed?'Cancelar':'Cerrar'}</button>${ed?'<button class="btn btn-primary" data-act="ctGuardar">Guardar</button>':''}</div></div></div>`}
-function leerContacto(){const r={telefono:val('ct_cel').trim(),fijo:val('ct_fijo').trim(),email:val('ct_mail').trim(),direccion:val('ct_dir').trim()};if(document.getElementById('ct_rec'))r.reclamos=val('ct_rec').trim();if(document.getElementById('ct_srv'))r.servicio=val('ct_srv');return r}
+function leerContacto(){const r={telefono:val('ct_cel').trim(),fijo:val('ct_fijo').trim(),email:val('ct_mail').trim(),direccion:val('ct_dir').trim()};if(document.getElementById('ct_rec'))r.reclamos=val('ct_rec').trim();if(document.getElementById('ct_srv'))r.servicio=val('ct_srv');const u=document.getElementById('ct_util');if(u){r.util=u.checked?'si':'no';r.urgencias=val('ct_urg').trim();r.horario=val('ct_hor').trim()}return r}
 
 // Personas del apartamento: el titular y otras personas, cada una con su clave (entran con el mismo número).
 function abrirPersonas(usuario){const m={tipo:'personas',usuario,cargando:true,claves:{}};S.menuCuenta=false;S.modal=m;render();
@@ -2819,7 +2846,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   if(S.cargando)h='<main class="wrap login"><p class="muted">Cargando...</p></main>';
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
-    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
+    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?contactosV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   const foco=focoActual();
   $app.innerHTML=h;
