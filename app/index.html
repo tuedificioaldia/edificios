@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=79; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=80; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -1964,6 +1964,15 @@ function pendientesV(){const P=S.pend,adm=esAdmin(),varios=!!(S.yo&&S.yo.global&
       :`<p class="muted">${L.length?'No hay pendientes con este filtro.':adm?'Todavía no hay pendientes. Tocá “Nuevo pendiente” para cargar el primero.':'La administración todavía no cargó pendientes.'}</p>`}</section>`}</main>`}
 
 // Modal: alta, edición y bitácora de un pendiente.
+// Pendientes de personal con certificados o junta médica (v80): botón que abre Personal → Certificaciones con el formulario
+// de "Subir certificado" para la persona que nombra el pendiente (ej. "Junta médica de Sandra Galván").
+const pdNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function pdCertBtn(p){if(!esAdmin()||!p||!p.id||(p.edificio&&S.ed&&p.edificio!==S.ed.id))return'';
+  if(!/certific|junta medica|licencia medica/.test(pdNorm(p.titulo+' '+p.detalle)))return'';
+  return`<div class="pr-card row" style="gap:10px;align-items:center;margin-top:8px"><div style="flex:1;min-width:200px"><div style="font-weight:600">Certificados médicos</div><div class="small muted">Subí el PDF o la foto del certificado: la app lee las fechas desde y hasta, el médico y la mutualista, y lo guarda en la ficha de la persona.</div></div><button class="btn btn-secondary btn-sm" data-act="pdCert" data-id="${esc(p.id)}">Subir certificado</button></div>`}
+function pdCertAbrir(){const P=S.per,t=pdNorm(P.abrirCert);P.abrirCert='';const ps=(P.lic&&P.lic.personas)||[];
+  const x=ps.find(p=>{const w=pdNorm(p.nombre).split(/\s+/).filter(s=>s.length>2);return w.length&&w.every(s=>t.indexOf(s)>=0)})||ps.find(p=>p.activo)||ps[0];
+  if(x)ACT.ceNuevo(x.id);else render()}
 function pendienteV(m){const p=m.p,adm=esAdmin()&&m.editable,nuevo=!p.id,P=S.pend,rubros=P.rubros&&P.rubros.length?P.rubros:PD_RUBROS_DEF;
   const eds=(S.misEdificios||[]).filter(e=>e.activo!==false);
   const aptos=(m.edificio===(S.ed&&S.ed.id)?S.usuarios:[]).map(u=>u.usuario);
@@ -1988,6 +1997,7 @@ function pendienteV(m){const p=m.p,adm=esAdmin()&&m.editable,nuevo=!p.id,P=S.pen
     :`<div class="stack" style="gap:6px"><div style="font-weight:600;font-size:17px">${esc(p.titulo)}</div>${p.detalle?`<div style="white-space:pre-wrap">${esc(p.detalle)}</div>`:''}
       <div class="row" style="gap:8px">${pdPrioTag(p)} ${pdEstTag(p)} ${pdDiasTxt(p)}</div>
       ${ro('Rubro',esc(p.rubro))}${ro('Vence',p.vence?fechaUy(p.vence):'')}${ro('Responsable',esc(p.responsable))}${ro('Proveedor',esc(p.proveedor))}${ro('Apartamento',esc(p.apto))}</div>`}
+    ${pdCertBtn(p)}
     ${!nuevo?`<section class="stack" style="gap:8px"><h3>Bitácora</h3>
       ${m.puedeNota?`<div class="row noprint" style="flex-wrap:nowrap;gap:8px;align-items:flex-start"><textarea id="pd_nota" class="input" rows="2" maxlength="1500" placeholder="Llamé al proveedor, viene el jueves; la comisión pidió otro presupuesto..." style="flex:1;resize:vertical;height:62px;min-height:62px"></textarea><button class="btn btn-secondary" data-act="pdNota" ${m.guardando?'disabled':''}>Agregar</button></div>`:''}
       ${p.bitacora&&p.bitacora.length?`<div class="stack" style="gap:6px;max-height:260px;overflow:auto">${p.bitacora.slice().reverse().map(b=>`<div class="small" style="border-left:3px solid var(--div);padding-left:10px"><span class="muted">${esc(fechaHora(b.fecha))} · ${esc(b.por)}</span><div>${esc(b.texto)}</div></div>`).join('')}</div>`:'<p class="small muted">Sin anotaciones.</p>'}
@@ -2077,7 +2087,7 @@ function personalV(){const P=S.per,adm=esAdmin(),ed=S.ed||{};
 
 // ---------- Licencias y certificaciones médicas (Licencias.gs) ----------
 function licCargar(){const P=S.per;P.licCargando=true;P.licErr='';render();
-  api('persLicencias',S.token).then(r=>{P.lic=r;P.licCargando=false;render()}).catch(e=>{P.licCargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);P.licErr=msgErr(e);render()})}
+  api('persLicencias',S.token).then(r=>{P.lic=r;P.licCargando=false;if(P.abrirCert)pdCertAbrir();else render()}).catch(e=>{P.licCargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);P.licErr=msgErr(e);render()})}
 const nomPorId=id=>{const L=S.per.lic;const p=L&&L.personas.find(x=>x.id===id);return p?p.nombre:'—'};
 function licCuerpoV(sub){const P=S.per,L=P.lic,adm=esAdmin();
   if(!L){if(!P.licCargando&&!P.licErr)setTimeout(licCargar,0);return P.licErr?`<p class="err">${esc(P.licErr)}</p><div><button class="btn btn-secondary" data-act="licRecargar">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>'}
@@ -6524,6 +6534,7 @@ const ACT={
     api('licGuardar',S.token,{id:m.id||'',empleado:m.empleado,desde:m.desde,hasta:m.hasta,dias:m.dias,anio:m.tl==='anual'?m.anio:'',tipo:m.tl,nota:m.nota}).then(r=>{S.per.lic=r;S.modal=null;S.sync='Licencia guardada';render()}).catch(e=>{m.guardando=false;m.error=msgErr(e);render()})},
   licQuitar:id=>{const x=S.per.lic.licencias.find(z=>z.id===id);if(!x||!confirm('¿Quitar la licencia de '+nomPorId(x.empleado)+' del '+fechaUy(x.desde)+' al '+fechaUy(x.hasta)+'?'))return;
     api('licEliminar',S.token,id).then(r=>{S.per.lic=r;S.sync='Licencia quitada';render()}).catch(e=>alert(msgErr(e)))},
+  pdCert:id=>{const p=((S.pend&&S.pend.lista)||[]).find(x=>x.id===id),P=S.per;S.modal=null;P.sub='certificados';P.abrirCert=p?(p.titulo+' '+p.detalle):' ';ACT.tab('personal');if(P.d&&P.lic)pdCertAbrir();else render()},
   ceNuevo:id=>{S.modal={tipo:'ceForm',empleado:id,ct:'enfermedad',desde:'',hasta:'',medico:'',sociedad:'',nota:''};render()},
   ceEditar:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(!x)return;S.modal={tipo:'ceForm',id:x.id,empleado:x.empleado,ct:x.tipo,desde:x.desde,hasta:x.hasta,medico:x.medico,sociedad:x.sociedad,nota:x.nota};render()},
   ceVer:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(x&&x.archivoId)verArchivoApp(x.archivoId,x.archivo)},
