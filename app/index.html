@@ -123,7 +123,7 @@ button.edsel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-alig
 .drop{border:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:4px;padding:34px 20px;text-align:center;cursor:pointer;background:var(--bg)}
 .drop:hover,.drop.over{background:var(--a100)}
 .aviso{font-size:13px;padding:10px 12px;border-radius:2px;background:var(--a100);color:var(--a800)}
-.vc-barra{position:sticky;top:0;z-index:60;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#7a3e00;color:#fff;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.vc-barra .btn{margin-left:auto;background:#fff;color:#7a3e00;border-color:#fff}.vc-ro{background:#ffd8a8;color:#5a2d00;border-radius:2px;padding:2px 8px;font-weight:700;letter-spacing:.02em}.vc-h{margin:10px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+.vc-barra{position:sticky;top:0;z-index:60;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#7a3e00;color:#fff;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.vc-barra .btn{margin-left:auto;background:#fff;color:#7a3e00;border-color:#fff}.vc-ro{background:#ffd8a8;color:#5a2d00;border-radius:2px;padding:2px 8px;font-weight:700;letter-spacing:.02em}.vc-off{opacity:.45;cursor:not-allowed!important}a.vc-off{pointer-events:none}.vc-h{margin:10px 0 4px;text-transform:uppercase;letter-spacing:.06em}
 
 .vis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .vis-tipo{border:0;border-radius:12px;color:#fff;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -523,7 +523,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=82; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=83; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -599,6 +599,13 @@ const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 // Ver como (v82, VerComo.gs): ventana de soporte del superusuario, solo lectura. Misma lista que VC_LEER del servidor (el que manda es el servidor).
 const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» no se pueden hacer cambios.';
+// v83: en la ventana "Ver como" se apagan los botones que hacen algo (lista sacada del código: acciones que terminan llamando a
+// una función del servidor que escribe; la prueba sim/vc2 la vuelve a calcular y avisa si cambió) y los campos de los formularios.
+// Quedan activos la navegación, los filtros, los buscadores y los selectores de mes, para poder mirar todo.
+const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar empPagoDel empPagoOk empVencDel empVencHecho empVencOk eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
+const VC_ACT_MAS=new Set('pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
+const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
+const VC_CHG_OK=new Set('perMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais'.split(' '));
 const VC_LEER_CLI={};('datos cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
 // Tema: el del usuario (guardado en la planilla); antes de ingresar, el último usado en este navegador.
 const TK='cuentas-edificio-tema',TEMAS=[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']];
@@ -640,6 +647,7 @@ function progEnvolver(fn,pr){if(PROG_NO[fn]||(!PROG_TXT[fn]&&Date.now()-progUlt>
   return pr.then(r=>{clearTimeout(t);const err=r&&r.error;if(e)progFin(e,!err,err?'No se pudo completar':'Listo');return r},
     x=>{clearTimeout(t);if(e)progFin(e,false,'No se pudo completar');throw x})}
 function api(fn,...a){
+  if(VCW&&VC_NOOP[fn])return Promise.resolve({});
   if(VCW&&!VC_LEER_CLI[fn])return Promise.reject(new Error(VC_MSG));
   if(window.__EDA_BLOQ)return Promise.reject(new Error('Tu Edificio al Día no funciona adentro de otro sitio.'));
   if(!REMOTE)return Promise.reject(new Error('Abrí la página desde la URL de la aplicación.'));
@@ -5274,6 +5282,16 @@ function vcBarraV(){const y=S.yo;
 function vcFinV(){return`<main class="wrap login"><section class="stack" style="max-width:520px;margin:60px auto;text-align:center">
   <h1>&#128065; Ver como</h1><p class="muted">Esta vista de solo lectura terminó (pasaron los 30 minutos o se cerró). Cerrá esta ventana y, si hace falta, abrila de nuevo desde Copropiedades.</p>
   <div><button class="btn btn-primary" data-act="vcCerrar">Cerrar la ventana</button></div></section></main>`}
+function vcAviso(){S.sync='Solo lectura: desde «Ver como» no se pueden hacer cambios.';pintarSync()}
+function vcNav(el){if(el.dataset&&el.dataset.chg)return VC_CHG_OK.has(el.dataset.chg);return el.type==='search'||/_q$/.test(el.id||'')||(el.dataset&&el.dataset.vcNav!=null)}
+function vcApagar(r){if(!VCW||!S.yo||!r||!r.querySelectorAll)return;
+  r.querySelectorAll('[data-act]').forEach(b=>{if((VC_ACT_NO.has(b.dataset.act)||VC_ACT_MAS.has(b.dataset.act))&&!b.classList.contains('vc-off')){if('disabled' in b)b.disabled=true;b.setAttribute('aria-disabled','true');b.classList.add('vc-off');b.title='Solo lectura'}});
+  r.querySelectorAll('input,select,textarea').forEach(el=>{if(el.type==='hidden'||el.disabled||vcNav(el))return;el.disabled=true;el.classList.add('vc-off')});
+  r.querySelectorAll('a.pago-btn,a.banco,a[href^="https://wa.me"],a[href^="whatsapp:"],a[href*="web.whatsapp.com"],a[href*="api.whatsapp.com"],a[href^="mailto:"]').forEach(a=>{if(!a.classList.contains('vc-off')){a.classList.add('vc-off');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.title='Solo lectura'}});
+  r.querySelectorAll('button[type=submit],input[type=submit]').forEach(b=>{if(!b.disabled){b.disabled=true;b.classList.add('vc-off');b.title='Solo lectura'}})}
+if(VCW){let pend=false;new MutationObserver(()=>{if(pend)return;pend=true;Promise.resolve().then(()=>{pend=false;vcApagar(document.body)})}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('submit',e=>{if(!S.yo)return;e.preventDefault();e.stopImmediatePropagation();vcAviso()},true);
+  ['change','input'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(S.yo&&t&&t.matches&&t.matches('input,select,textarea')&&!vcNav(t)){e.stopImmediatePropagation();if(ev==='change')vcAviso()}},true))}
 if(VCW)setInterval(()=>{const e=document.getElementById('vc_rest');if(e)e.textContent=vcRestan();if(S.yo&&S.yo.vcHasta&&Date.now()>S.yo.vcHasta){ss.del(SK);S.yo=null;S.token=null;S.modal=null;render()}},20000);
 function vcV(m){const d=m.d,q=m.q||'';
   const it=(u,mb,txt,sub)=>`<button class="edpick-i vc-i" data-act="vcIr" data-id="${esc(u+'|'+(mb||''))}" data-q="${esc(sinTilde(txt+' '+(sub||'')))}"><span class="edpick-n">${esc(txt)}</span><span class="edpick-s">${esc(sub||'')}</span></button>`;
@@ -7271,7 +7289,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PD_DR.ghost)pdDrFin
 document.addEventListener('click',e=>{if(S.menuCuenta&&!e.target.closest('.cuenta-menu')&&!e.target.closest('[data-act="cuenta"]')){S.menuCuenta=false;render()}
   if(S.menuG&&!e.target.closest('.menu-g')){S.menuG=null;render()}
   if(S.menuCuenta&&e.target.closest('.cuenta-menu [data-act]:not([data-act="tema"])'))S.menuCuenta=false;
-  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){if(!b.dataset.keep)e.preventDefault();f(b.dataset.id,b)}});
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(VCW&&S.yo&&(VC_ACT_NO.has(b.dataset.act)||VC_ACT_MAS.has(b.dataset.act))){e.preventDefault();vcAviso();return}const f=ACT[b.dataset.act];if(f){if(!b.dataset.keep)e.preventDefault();f(b.dataset.id,b)}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.ubic){ubicSync(t);return}
   // Celular y cédula con país: se arma el valor completo en el input oculto y se dispara el guardado de ese campo.
