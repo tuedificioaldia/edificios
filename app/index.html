@@ -123,6 +123,8 @@ button.edsel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-alig
 .drop{border:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:4px;padding:34px 20px;text-align:center;cursor:pointer;background:var(--bg)}
 .drop:hover,.drop.over{background:var(--a100)}
 .aviso{font-size:13px;padding:10px 12px;border-radius:2px;background:var(--a100);color:var(--a800)}
+.vc-barra{position:sticky;top:0;z-index:60;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#7a3e00;color:#fff;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.vc-barra .btn{margin-left:auto;background:#fff;color:#7a3e00;border-color:#fff}.vc-ro{background:#ffd8a8;color:#5a2d00;border-radius:2px;padding:2px 8px;font-weight:700;letter-spacing:.02em}.vc-h{margin:10px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+
 .vis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
 .vis-tipo{border:0;border-radius:12px;color:#fff;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .vis-tipo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -521,7 +523,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=81; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=82; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -538,7 +540,8 @@ window.google={script:{run:new Proxy({},{get:function(_,k){return corredor()[k]}
   host:{close:function(){},setHeight:function(){},setWidth:function(){}}}};
 window.__EDA_FETCH=true})();</script>
 <script>/* Ingreso rápido: pide los datos al servidor ya, mientras el navegador todavía procesa el resto de la app (~1 MB). La app los toma en cargar()/iniciar(). */
-window.__PRE=null;(function(){try{var g=window.google&&google.script&&google.script.run;if(!g)return;var t=sessionStorage.getItem('cuentas-edificio-token'),k=t?'':localStorage.getItem('cuentas-edificio-recordar'),fn=t?'datos':(k?'reingresar':'');if(!fn)return;
+window.__PRE=null;try{var vh=location.hash.match(/[#&]vc=([\w-]{20,64})/);if(vh){sessionStorage.setItem('cuentas-edificio-token',vh[1]);sessionStorage.setItem('eda-vc','1');history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+(function(){try{var g=window.google&&google.script&&google.script.run;if(!g)return;var t=sessionStorage.getItem('cuentas-edificio-token'),k=(t||sessionStorage.getItem('eda-vc'))?'':localStorage.getItem('cuentas-edificio-recordar'),fn=t?'datos':(k?'reingresar':'');if(!fn)return;
 window.__PRE={fn:fn,arg:t||k,p:new Promise(function(ok,ko){google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](t||k)})}}catch(e){window.__PRE=null}})();</script>
 <div id="app"></div>
 <div id="tip" class="tip" role="tooltip"></div>
@@ -594,6 +597,9 @@ const mesLabel=k=>{if(!k)return '—';if(k==='0000-00')return 'Saldo inicial';co
 const mesDe=f=>f.mes||String(f.recibida||'').slice(0,7);
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// Ver como (v82, VerComo.gs): ventana de soporte del superusuario, solo lectura. Misma lista que VC_LEER del servidor (el que manda es el servidor).
+const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» no se pueden hacer cambios.';
+const VC_LEER_CLI={};('datos cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
 // Tema: el del usuario (guardado en la planilla); antes de ingresar, el último usado en este navegador.
 const TK='cuentas-edificio-tema',TEMAS=[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']];
 const mqDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
@@ -634,6 +640,7 @@ function progEnvolver(fn,pr){if(PROG_NO[fn]||(!PROG_TXT[fn]&&Date.now()-progUlt>
   return pr.then(r=>{clearTimeout(t);const err=r&&r.error;if(e)progFin(e,!err,err?'No se pudo completar':'Listo');return r},
     x=>{clearTimeout(t);if(e)progFin(e,false,'No se pudo completar');throw x})}
 function api(fn,...a){
+  if(VCW&&!VC_LEER_CLI[fn])return Promise.reject(new Error(VC_MSG));
   if(window.__EDA_BLOQ)return Promise.reject(new Error('Tu Edificio al Día no funciona adentro de otro sitio.'));
   if(!REMOTE)return Promise.reject(new Error('Abrí la página desde la URL de la aplicación.'));
   const intento=n=>llamar(fn,a).catch(e=>{
@@ -642,7 +649,7 @@ function api(fn,...a){
   return progEnvolver(fn,intento(0));
 }
 // Para lo que usa Claude (leer un PDF tarda): hasta 4 minutos y sin reintentar, así no se paga dos veces la misma lectura.
-function apiLargo(fn,...a){if(!REMOTE)return Promise.reject(new Error('Abrí la página desde la URL de la aplicación.'));return progEnvolver(fn,llamar(fn,a,240000)).catch(e=>{if(/no respondió/.test(msgErr(e)))throw new Error('Tardó demasiado. Tocá Actualizar en un rato: puede que haya terminado igual.');throw e})}
+function apiLargo(fn,...a){if(VCW&&!VC_LEER_CLI[fn])return Promise.reject(new Error(VC_MSG));if(!REMOTE)return Promise.reject(new Error('Abrí la página desde la URL de la aplicación.'));return progEnvolver(fn,llamar(fn,a,240000)).catch(e=>{if(/no respondió/.test(msgErr(e)))throw new Error('Tardó demasiado. Tocá Actualizar en un rato: puede que haya terminado igual.');throw e})}
 
 const audVacio=()=>({lista:null,cargando:false,error:'',q:'',usuario:'',accion:'',apto:'',admin:'',alcance:'edificio',sel:'',pares:null,total:0});
 const cierresVacio=()=>({lista:null,github:null,cargando:false,error:'',verif:{},mes:'',nota:'',cerrando:false});
@@ -838,9 +845,9 @@ const enPesos=a=>a.reduce((t,f)=>t+(f.moneda==='USD'?(+f.monto||0)*tcMes(mesDe(f
 function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:'mfa',error:''},r);setTimeout(()=>{const e=document.getElementById('mfa_c');e&&e.focus()},50);return}const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;
   Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],contactos:r.contactos||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
     misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
-  cargarOpinion();cargarMiIdioma();if(cambioEd||!PUSH.estado)setTimeout(pushIniciar,300);
+  cargarOpinion();cargarMiIdioma();if(!VCW&&(cambioEd||!PUSH.estado))setTimeout(pushIniciar,300);
   if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.llv=llvVacio();S.por=porVacio()}
-  ss.set(SK,r.token);if(r.yo&&r.yo.tema)ls.set(TK,r.yo.tema);aplicarTema();
+  ss.set(SK,r.token);if(!VCW&&r.yo&&r.yo.tema)ls.set(TK,r.yo.tema);aplicarTema();
   if(!tabsPermitidas().some(t=>t[0]===S.vista)&&S.vista!=='proveedor')S.vista=vistaInicio();
   if(esSuper()&&S.vista==='cotizacion'&&!S.movCot)cargarMovCot();
   if(esSuper()&&S.vista==='edificios'&&!S.gruposEd)cargarGruposEd();
@@ -1619,6 +1626,7 @@ function edificiosV(){
         ${actual?'':`<button class="btn btn-secondary btn-sm" data-act="edEntrar" data-id="${esc(e.id)}">Entrar</button>`}
         ${sup?`<button class="btn btn-ghost small" data-act="edPagina" data-id="${esc(e.id)}">Página lanzadora (GitHub)</button>`:''}
         <button class="btn btn-ghost small" data-act="edEditar" data-id="${esc(e.id)}">Editar</button>
+        ${sup&&!VCW?`<button class="btn btn-ghost small" data-act="vcAbrir" data-id="${esc(e.id)}" title="Para dar soporte: ver la app como un administrador o una unidad, sin poder cambiar nada">&#128065; Ver como…</button>`:''}
         <button class="btn btn-ghost small" data-act="toAbrir" data-id="${esc(e.id)}" title="Complejo de varias torres">Torres (${(e.torres||[]).length||1})</button>
         ${sup?`<button class="btn btn-ghost small" data-act="edLink" data-id="${esc(e.id)}">Generar link nuevo</button>
         <a class="btn btn-ghost small" href="${esc(e.sheetUrl)}" target="_blank" rel="noopener">Planilla &#8599;</a>
@@ -2363,6 +2371,7 @@ function modalV(){
   const m=S.modal;if(!m)return '';
   if(m.tipo==='visor')return visorV(m);
   if(m.tipo==='edpick')return edPickV();
+  if(m.tipo==='vc')return vcV(m);
   if(m.tipo==='prResumen')return resumenV(m);
   if(m.tipo==='prElim')return eliminarPrV(m);
   if(m.tipo==='confElim')return confElimV(m);
@@ -2936,10 +2945,12 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   aplicarTema();
   let h;
   if(S.cargando)h='<main class="wrap login"><p class="muted">Cargando...</p></main>';
+  else if(VCW&&!S.yo)h=vcFinV();
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
     const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?contactosV():S.vista==='miplata'?miPlataV():S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
+  if(VCW&&S.yo&&!S.cargando)h=vcBarraV()+h;
   const foco=focoActual();
   $app.innerHTML=h;
   traducirDom($app);
@@ -3298,7 +3309,7 @@ const PASOS=[
 const G={on:false,i:0,lista:[],nomas:false};
 function pasosRol(){const tp=tabsPermitidas().map(x=>x[0]);return PASOS.filter(p=>!p.v||tp.indexOf(p.v)>=0).filter(p=>p.r==='todos'||(p.r==='pres'&&(esLector()||S.presProp))||(p.r==='lector'&&esLector())||(p.r==='admin'&&esAdmin())||(p.r==='super'&&esSuper()))}
 const txtPaso=p=>typeof p.x==='function'?p.x():p.x;
-function guiaAlIngresar(){if(!S.yo||S.yo.guia==='oculta')return;const k='cuentas-guia-vista-'+S.yo.usuario+'-'+(S.ed?S.ed.id:'');
+function guiaAlIngresar(){if(VCW||!S.yo||S.yo.guia==='oculta')return;const k='cuentas-guia-vista-'+S.yo.usuario+'-'+(S.ed?S.ed.id:'');
   if(ss.get(k))return;ss.set(k,'1');setTimeout(()=>{if(!S.modal)iniciarGuia()},400)}
 function iniciarGuia(){S.menuCuenta=false;S.modal=null;G.lista=pasosRol();G.i=0;G.on=true;G.nomas=S.yo&&S.yo.guia==='oculta';irPaso()}
 function irPaso(){const p=G.lista[G.i];if(!p)return cerrarGuia();if(p.v==='asambleas'){S.asam.sel=null;if(!S.asam.lista&&!S.asam.cargando)cargarAsambleas()}if(p.v&&S.vista!==p.v){S.vista=p.v;render()}else{render()}
@@ -4159,7 +4170,7 @@ function apDetV(m){const u=S.usuarios.find(x=>x.usuario===m.usuario);if(!u)retur
       <div><div class="small muted">Residentes hoy</div><div>${u.residentes?pl(u.residentes,'persona','personas'):'Sin residentes cargados'}</div></div>
       <div class="row" style="gap:6px">${estadoApto(u)}${u.comision?'<span class="tag tag-accent">Comisión</span>':''}</div>
       ${(()=>{const pls=(S.pl.lista||[]).filter(x=>x.unidad===u.usuario);return`<div><div class="small muted">Planos</div>${S.pl.lista?(pls.length?`<div class="row" style="gap:6px">${pls.map(x=>`<button class="btn btn-ghost small" data-act="plVer" data-id="${esc(x.id)}">${plIcono(x)} ${esc(x.nombre)}</button>`).join('')}</div>`:'<div class="sub">Sin planos propios</div>'):'<div class="sub"><span class="spin"></span>&nbsp; Cargando...</div>'}</div>`})()}</div>
-    <div class="dialog-actions" style="flex-wrap:wrap"><button class="btn btn-secondary" data-act="resAbrir" data-id="${id}">Residentes</button><button class="btn btn-secondary" data-act="inqAbrir" data-id="${id}">Inquilinos</button><button class="btn btn-secondary" data-act="waApto" data-id="${id}">WhatsApp</button>${esAdmin()?`<button class="btn btn-ghost" data-act="plSubirPara" data-id="${id}">Subir plano</button>`:''}<button class="btn btn-ghost" data-act="apDetFila" data-id="${id}">Ver en la lista</button><button class="btn btn-primary" data-act="cerrar">Cerrar</button></div></div></div>`}
+    <div class="dialog-actions" style="flex-wrap:wrap">${esSuper()&&!VCW?`<button class="btn btn-ghost" data-act="vcUnidad" data-id="${id}" title="Para dar soporte, sin poder cambiar nada">&#128065; Ver como esta unidad</button>`:''}<button class="btn btn-secondary" data-act="resAbrir" data-id="${id}">Residentes</button><button class="btn btn-secondary" data-act="inqAbrir" data-id="${id}">Inquilinos</button><button class="btn btn-secondary" data-act="waApto" data-id="${id}">WhatsApp</button>${esAdmin()?`<button class="btn btn-ghost" data-act="plSubirPara" data-id="${id}">Subir plano</button>`:''}<button class="btn btn-ghost" data-act="apDetFila" data-id="${id}">Ver en la lista</button><button class="btn btn-primary" data-act="cerrar">Cerrar</button></div></div></div>`}
 
 // ---------- residentes: quiénes viven en cada apartamento (sin límite y sin acceso a la app) ----------
 function abrirResidentes(usuario){const m={tipo:'res',usuario,cargando:true};S.modal=m;render();
@@ -5251,6 +5262,49 @@ function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.err
     ${(d.pagos||[]).length?d.pagos.map(p=>`<tr><td>${empF(p.fecha)}</td><td>${esc(p.proveedor)}</td><td>${esc(p.concepto)}${p.comprobante?` · <a href="${esc(p.comprobante)}" target="_blank" rel="noopener">comprobante</a>`:''}${p.nota?`<div class="sub">${esc(p.nota)}</div>`:''}</td><td class="r">${empN(p.monto,p.moneda)}</td>
       <td class="r"><button class="btn btn-ghost small" data-act="empPagoEd" data-id="${esc(p.id)}">Editar</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">Todavía no hay pagos cargados.</td></tr>'}</tbody></table></div></section>`;
   return cab+`<div class="row" style="gap:14px;flex-wrap:wrap;align-items:stretch">${tarj('Twilio · WhatsApp',tw,'#25d366')}${tarj('Claude · IA',cl,'#d97757')}</div>`+venc+pagos}
+// ---------- Ver como (v82): soporte del superusuario, solo lectura ----------
+// El superusuario elige una copropiedad y a quién mirar; se abre una ventana aparte con una sesión de solo lectura (30 min).
+// El servidor rechaza todo lo que cambia datos (VerComo.gs); acá además se cortan esas llamadas antes de salir.
+const VC_URL=()=>location.hostname==='tuedificioaldia.com'?location.origin+'/app/':'https://tuedificioaldia.com/app/';
+function vcRol(y){y=y||S.yo||{};return y.global?(y.jefe?'Equipo de '+y.jefe:'Administrador contratado'):y.miembro?'Persona del apartamento':/\/I$/.test(y.usuario||'')?'Inquilino':y.comision?'Comisión':'Propietario'}
+function vcRestan(){const h=S.yo&&S.yo.vcHasta;if(!h)return '';const m=Math.max(0,Math.ceil((h-Date.now())/60000));return m?'quedan '+pl(m,'minuto','minutos'):'terminó'}
+function vcBarraV(){const y=S.yo;
+  return`<div class="vc-barra noprint" role="status"><span>&#128065; <strong>Viendo como ${esc(y.nombre||y.usuario)}</strong> · ${esc(vcRol(y))}${y.global?'':' · '+esc(UN().S)+' '+esc(String(y.usuario).replace(/\/I$/,''))} · ${esc(S.ed?S.ed.nombre:'')}</span>
+    <span class="vc-ro">Solo lectura</span><span class="small" id="vc_rest">${vcRestan()}</span><button class="btn btn-sm" data-act="vcCerrar">Cerrar</button></div>`}
+function vcFinV(){return`<main class="wrap login"><section class="stack" style="max-width:520px;margin:60px auto;text-align:center">
+  <h1>&#128065; Ver como</h1><p class="muted">Esta vista de solo lectura terminó (pasaron los 30 minutos o se cerró). Cerrá esta ventana y, si hace falta, abrila de nuevo desde Copropiedades.</p>
+  <div><button class="btn btn-primary" data-act="vcCerrar">Cerrar la ventana</button></div></section></main>`}
+if(VCW)setInterval(()=>{const e=document.getElementById('vc_rest');if(e)e.textContent=vcRestan();if(S.yo&&S.yo.vcHasta&&Date.now()>S.yo.vcHasta){ss.del(SK);S.yo=null;S.token=null;S.modal=null;render()}},20000);
+function vcV(m){const d=m.d,q=m.q||'';
+  const it=(u,mb,txt,sub)=>`<button class="edpick-i vc-i" data-act="vcIr" data-id="${esc(u+'|'+(mb||''))}" data-q="${esc(sinTilde(txt+' '+(sub||'')))}"><span class="edpick-n">${esc(txt)}</span><span class="edpick-s">${esc(sub||'')}</span></button>`;
+  let l='';
+  if(d){l+=d.administracion.length?'<div class="small muted vc-h">Administración</div>'+d.administracion.map(a=>it(a.usuario,'',a.nombre,a.equipo?'Equipo de '+a.jefe:'Administrador contratado')).join(''):'';
+    l+='<div class="small muted vc-h">'+esc(UN().P)+'</div>'+d.unidades.map(u=>{const n=String(u.usuario).replace(/\/I$/,'');
+      return it(u.usuario,'',UN().S+' '+n+(u.nombre?' · '+u.nombre:''),u.inquilino?'Inquilino':u.comision?'Propietario · comisión':'Propietario')
+        +u.personas.map(p=>it(u.usuario,p.id,UN().S+' '+n+' · '+p.nombre,'Persona del apartamento')).join('')}).join('')}
+  return`<div class="backdrop"><div class="dialog edpick" role="dialog" aria-label="Ver como"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">&#128065; Ver como${d?' · '+esc(d.edificio.nombre):''}</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>
+    <p class="small muted" style="margin-top:0">Para dar soporte: se abre una ventana aparte con la app tal como la ve esa persona, <strong>solo para mirar</strong>. No se puede cambiar nada, no salen avisos y dura ${d?d.minutos:30} minutos.</p>
+    ${m.cargando?'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>':!d?`<p class="err">${esc(m.error||'')}</p>`:`<div class="stack-sm">
+    <input id="vc_q" class="input" placeholder="Buscar por ${esc(UN().s||'unidad')}, nombre o administrador" autocomplete="off" value="${esc(q)}" aria-label="Buscar a quién mirar"><div class="small muted" id="vc_n"></div>
+    <div class="edpick-l" id="vc_l">${l}</div>${m.error?`<p class="err">${esc(m.error)}</p>`:''}</div>`}
+    <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">Cancelar</button></div></div></div>`}
+function vcAbrirEd(edId,q){const m={tipo:'vc',ed:edId,cargando:true,q:q||''};S.modal=m;render();
+  api('verComoLista',S.token,edId).then(r=>{if(S.modal!==m)return;m.cargando=false;m.d=r;render();
+    const i=document.getElementById('vc_q');if(i){i.focus();if(m.q)i.dispatchEvent(new Event('input',{bubbles:true}))}})
+    .catch(e=>{if(S.modal!==m)return;m.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);m.error=msgErr(e);render()})}
+const ACT_VC={
+  vcAbrir:id=>vcAbrirEd(id,''),
+  vcUnidad:id=>{if(S.ed)vcAbrirEd(S.ed.id,String(id||''))},
+  vcIr:v=>{const m=S.modal;if(!m||m.tipo!=='vc')return;const p=String(v||'').split('|');
+    // La ventana se abre en el clic (si no, el navegador la bloquea) y después se le pone la dirección con la sesión.
+    const w=window.open('','eda_vc','popup=yes,width=1280,height=860');
+    if(!w){m.error='El navegador bloqueó la ventana emergente: permití las ventanas emergentes de este sitio y probá de nuevo.';render();return}
+    try{w.document.title='Ver como…';w.document.body.innerHTML='<p style="font:15px system-ui;padding:24px;color:#555">Abriendo la vista de solo lectura...</p>'}catch(e){}
+    api('verComo',S.token,m.ed,p[0],p[1]||'').then(r=>{w.location.href=VC_URL()+'#vc='+encodeURIComponent(r.token);try{w.focus()}catch(e){}})
+      .catch(e=>{try{w.close()}catch(x){}if(/SESION/.test(msgErr(e)))return errorServidor(e);m.error=msgErr(e);render()})},
+  vcCerrar:()=>{const t=S.token;if(t)api('cerrarSesion',t).catch(()=>{});ss.del(SK);ss.del('eda-vc');S.yo=null;S.token=null;
+    try{window.close()}catch(e){}setTimeout(()=>{try{ss.set('eda-vc','1')}catch(e){}render()},300)},
+};
 const ACT_EMP={
   empRef:()=>miEmpCargar(true),
   empVencNuevo:()=>{S.emp.vf={aviso:30};render();setTimeout(()=>{const e=document.getElementById('ev_n');e&&e.focus()},0)},
@@ -7178,7 +7232,7 @@ Object.assign(ACT,{
 });
 
 Object.assign(ACT,ACT_RS);
-Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);Object.assign(ACT,ACT_EMP);ACT.ubicAuto=v=>{const p=String(v||'').split('|');ubicAuto(p[0],p[1])};
+Object.assign(ACT,ACT_VIS);Object.assign(ACT,ACT_LLV);Object.assign(ACT,ACT_EMP);Object.assign(ACT,ACT_VC);if(VCW){const s0=ACT.salir;ACT.salir=()=>ACT.vcCerrar();ACT._salirNormal=s0}ACT.ubicAuto=v=>{const p=String(v||'').split('|');ubicAuto(p[0],p[1])};
 // Tablero de Pendientes: mantener apretada una tarjeta y soltarla en otra columna (mouse, dedo o lápiz).
 // Con el mouse arranca al moverla unos píxeles; con el dedo, después de mantenerla apretada un instante (así se puede seguir
 // desplazando la pantalla). Un toque corto sigue abriendo la tarjeta.
@@ -7372,6 +7426,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('focusout',e=>{const t=e.target;if(t.classList&&t.classList.contains('monto')){const n=parseMonto(t.value);t.value=n==null?'':fmt2(n)}
   if(t.dataset&&t.dataset.ci){const d=t.value.replace(/\D/g,'');t.value=ciFmt(d);t.classList.toggle('ci-mal',!!d&&!ciValida(d));t.title=d&&!ciValida(d)?'El dígito verificador no coincide':''}});
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='vc_q'){const n=filtrarLista(document.getElementById('vc_l'),t.value,'.vc-i'),c=document.getElementById('vc_n');if(c)c.textContent=t.value.trim()?n+' coinciden':'';if(S.modal&&S.modal.tipo==='vc')S.modal.q=t.value}
   if(t.id==='edpick_q'){const l=document.getElementById('edpick_l'),n=filtrarLista(l,t.value,'.edpick-i'),c=document.getElementById('edpick_n'),v=document.getElementById('edpick_v');if(c)c.textContent=n+' de '+l.children.length;if(v)v.hidden=n>0;return}
   if(t.id==='edf_q'){const n=filtrarLista(document.getElementById('edf_l'),t.value,'.ed-card'),c=document.getElementById('edf_n');if(c)c.textContent=t.value.trim()?n+' de '+S.edificios.filter(edPaisOk).length:'';return}
   if(t.classList&&t.classList.contains('tel-n')){const w=t.closest('.telc');telSync(w);w.querySelector('.tel-m').innerHTML='';return}
@@ -7429,7 +7484,7 @@ function iniciar(){
   if(REMOTE)api('googleDisponible').then(r=>{S.googleOn=!!(r&&r.activo);if(!S.yo)render()}).catch(()=>{});
   let t0=ss.get(SK);if(t0)cargar(t0);
   // Dispositivo recordado: entra sin clave mientras el recordatorio siga vigente (30 días desde el último uso).
-  const rk=!t0&&ls.get(RK);if(rk){t0='rec';S.cargando=true;render();
+  const rk=!t0&&!VCW&&ls.get(RK);if(rk){t0='rec';S.cargando=true;render();
     preTomar('reingresar',rk).then(r=>{S.cargando=false;if(r&&!r.error){S.vista='panel';aplicar(r)}else{ls.del(RK)}render()}).catch(()=>{S.cargando=false;render()})}
   // ?admin=1 (link corto /admin): siempre el acceso de administración, aunque este navegador recuerde un edificio.
   // Sin ?e= (URL de la app sola): acceso de administración; si este navegador recuerda un edificio, ofrece "Volver a ...".
