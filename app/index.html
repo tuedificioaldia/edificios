@@ -521,7 +521,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=80; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=81; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -1763,12 +1763,51 @@ function servCardV(){const l=servLista();if(!l.length||!S.ed)return '';const adm
 // En qué se fue la plata del edificio en el mes, cuánto le toca a la unidad y un auditor con semáforo (miPlata en MiPlata.gs).
 function mpCargar(){const X=S.mp||(S.mp={});X.cargando=true;X.error='';render();
   api('miPlata',S.token,X.mes||'',X.unidad===undefined?null:X.unidad).then(r=>{X.cargando=false;X.d=r;X.mes=r.mes;X.unidad=r.unidad;render()}).catch(e=>{X.cargando=false;X.error=msgErr(e);render()})}
+function mpCargarF(){const X=S.mp||(S.mp={});X.fCargando=true;X.fError='';render();
+  api('miPlataFuturo',S.token,X.unidad===undefined?null:X.unidad).then(r=>{X.fCargando=false;X.f=r;X.unidad=r.unidad;render()}).catch(e=>{X.fCargando=false;X.fError=msgErr(e);render()})}
 const MP_COLOR={rojo:'#c0392b',ambar:'#d68910',verde:'#1e8449'};
+const MP_CUOTAS=[1,3,6,10,12,18,24,36];
+// "Lo que viene": proyección de 6 meses y simulador de presupuestos (miPlataFuturo en MiPlata.gs).
+function mpFuturoV(X,head,tabs){const f=X.f;
+  if(!f){if(!X.fCargando&&!X.fError)setTimeout(mpCargarF,0);return`<section class="stack" style="gap:14px">${head}${tabs}${X.fError?`<p class="err">${esc(X.fError)}</p><button class="btn btn-secondary" data-act="mpRefF">Reintentar</button>`:'<p class="muted">Cargando…</p>'}</section>`}
+  const un=f.unidad,P=f.proyeccion,conFijo=P.some(p=>p.fijo!=null);
+  const uSel=f.lector?`<select class="input" style="width:auto" data-chg="mpUni" aria-label="Unidad"><option value="">Todo el ${esBarrio()?'barrio':'edificio'}</option>${f.unidades.map(u=>`<option value="${esc(u.usuario)}" ${u.usuario===un?'selected':''}>${esc(u.usuario)}${u.nombre?' · '+esc(u.nombre):''}</option>`).join('')}</select>`:'';
+  const max=Math.max(1,...P.map(p=>Math.max(p.gasto,p.fijo||0)));
+  const neg=P.find(p=>p.saldoFondos!=null&&p.saldoFondos<0);
+  const proy=`<div class="pr-card stack-sm"><div style="font-weight:700;font-size:17px">Próximos 6 meses</div>
+    <div class="small muted">Estimación del gasto del ${esBarrio()?'barrio':'edificio'} por rubro: el mismo mes del año anterior si hay datos, o el promedio de ${f.meses} ${f.meses===1?'mes':'meses'} con gastos, ajustado por IPC (${esc(String(f.ipc.pct).replace('.',','))} % anual · ${esc(f.ipc.fuente)}).</div>
+    ${P.length&&f.meses?`<div class="scroll"><table class="table small"><thead><tr><th>Mes</th><th class="r">Gasto estimado</th>${un?'<th class="r">Tu parte</th>':''}${conFijo?`<th class="r">Cobro fijo</th>${un?'<th class="r">Tu cuota fija</th>':''}<th class="r">Fondos en pesos</th>`:''}<th style="width:28%"></th></tr></thead><tbody>
+      ${P.map(p=>`<tr><td class="nw">${mesLabel(p.mes)}${p.mismoMesAnterior?'':' <span class="muted">*</span>'}</td><td class="r nw">${money(p.gasto)}</td>${un?`<td class="r nw">${money(p.tuParte)}</td>`:''}
+        ${conFijo?`<td class="r nw">${p.fijo!=null?money(p.fijo):'—'}</td>${un?`<td class="r nw">${p.tuFijo!=null?money(p.tuFijo):'—'}</td>`:''}<td class="r nw" style="${p.saldoFondos!=null&&p.saldoFondos<0?'color:'+MP_COLOR.rojo+';font-weight:700':''}">${p.saldoFondos!=null?money(p.saldoFondos):'—'}</td>`:''}
+        <td><div style="height:8px;border-radius:4px;background:var(--div)"><div style="height:8px;border-radius:4px;width:${Math.round(p.gasto/max*100)}%;background:var(--acc,#1a73e8)"></div></div></td></tr>`).join('')}</tbody></table></div>
+      ${P.some(p=>!p.mismoMesAnterior)?'<div class="small muted">* Sin datos del mismo mes del año anterior: se usa el promedio. El gas pesa más en invierno, así que el promedio puede quedar alto en verano y bajo en invierno.</div>':''}
+      ${conFijo&&f.fondos!=null?`<div class="small">Fondos en pesos al cierre de ${mesLabel(f.fondosMes)}: <strong>${money(f.fondos)}</strong>. ${neg?`<span style="color:${MP_COLOR.rojo};font-weight:600">A este ritmo quedan en negativo en ${mesLabel(neg.mes)}.</span>`:'A este ritmo, el cobro fijo alcanza para los gastos estimados.'}</div>`:''}`
+    :'<p class="muted">Todavía no hay meses con gastos para estimar.</p>'}</div>`;
+  // Simulador
+  const L=f.presupuestos,s=X.sim||(X.sim={}),pr=L.find(p=>p.id===s.pres)||L[0];
+  let sim;
+  if(!pr)sim=`<p class="muted">${f.lector?'No hay presupuestos con ofertas cargadas. Cuando cargues ofertas en Presupuestos, acá ves cuánto le toca a cada unidad.':'Cuando la administración comparta un presupuesto con ofertas, acá vas a ver cuánto te toca pagar.'}</p>`;
+  else{const of=pr.ofertas.find(o=>o.id===s.of)||pr.ofertas.slice().sort((a,b)=>a.monto-b.monto)[0],n=s.cuotas||1,mon=of.moneda;
+    const tot=p=>Math.round(of.monto*p*100)/100,mes=p=>Math.round(of.monto*p/n*100)/100;
+    sim=`<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+      <select class="input" style="width:auto;max-width:100%" data-chg="mpSimPres" aria-label="Presupuesto">${L.map(p=>`<option value="${esc(p.id)}" ${p.id===pr.id?'selected':''}>Nº ${p.numero} · ${esc(p.titulo)}</option>`).join('')}</select>
+      <select class="input" style="width:auto" data-chg="mpSimOf" aria-label="Oferta">${pr.ofertas.map(o=>`<option value="${esc(o.id)}" ${o.id===of.id?'selected':''}>${esc(o.proveedor)}${o.opcion?' ('+esc(o.opcion)+')':''} · ${money(o.monto,o.moneda)}</option>`).join('')}</select>
+      <select class="input" style="width:auto" data-chg="mpSimCuo" aria-label="Cuotas">${MP_CUOTAS.map(k=>`<option value="${k}" ${k===n?'selected':''}>${k===1?'Un solo pago':k+' cuotas'}</option>`).join('')}</select></div>
+      ${un?`<div style="font-size:18px;margin-top:6px">A tu unidad (${esc(f.base)}) le toca <strong>${money(tot(f.parte),mon)}</strong>${n>1?` · <strong>${money(mes(f.parte),mon)}</strong> por mes durante ${n} meses`:''}</div>`:''}
+      ${pr.ofertas.length>1?`<div class="small muted">Comparando: ${pr.ofertas.map(o=>esc(o.proveedor)+' '+money(Math.round(o.monto*(un?f.parte:1)/n*100)/100,o.moneda)+(n>1?'/mes':'')).join(' · ')}${un?' (tu parte)':' (todo el edificio)'}</div>`:''}
+      ${f.lector&&!un?`<div class="scroll"><table class="table small"><thead><tr><th>Unidad</th><th class="r">Parte</th><th class="r">Total</th>${n>1?'<th class="r">Por mes</th>':''}</tr></thead><tbody>
+        ${f.unidades.map(u=>`<tr><td>${esc(u.usuario)}${u.nombre?` <span class="muted">${esc(u.nombre)}</span>`:''}</td><td class="r">${String(Math.round(u.parte*10000)/100).replace('.',',')} %</td><td class="r nw">${money(tot(u.parte),mon)}</td>${n>1?`<td class="r nw">${money(mes(u.parte),mon)}</td>`:''}</tr>`).join('')}</tbody></table></div>`:''}
+      <div class="small muted">Reparto según el ${esc(f.criterio==='m2'?'metraje':f.criterio==='igual'?'reparto en partes iguales':'coeficiente')} de cada unidad, sin intereses ni recargos. Si la obra se paga con el fondo de reserva, lo que sale de cada unidad puede ser menos.</div>`}
+  const simC=`<div class="pr-card stack-sm"><div style="font-weight:700;font-size:17px">Simulador de obras y presupuestos</div><div class="small muted">Cuánto le toca a cada unidad si se aprueba una oferta, en un pago o en cuotas.</div>${sim}</div>`;
+  return`<section class="stack" style="gap:14px">${head}${tabs}${uSel?`<div class="row" style="gap:8px">${uSel}${X.fCargando?'<span class="small muted">Actualizando…</span>':''}</div>`:''}${simC}${proy}</section>`}
 function mpVar(a,b){if(b==null||!(b>0))return'';const p=Math.round((a-b)/b*100);if(Math.abs(p)<3)return'<span class="small muted">igual</span>';
   return`<span class="small" style="color:${p>0?MP_COLOR.rojo:MP_COLOR.verde};font-weight:600">${p>0?'▲':'▼'} ${Math.abs(p)} %</span>`}
-function miPlataV(){const X=S.mp||(S.mp={abiertos:{}});X.abiertos=X.abiertos||{};if(!X.d&&!X.cargando&&!X.error)setTimeout(mpCargar,0);const d=X.d;
-  const head=`<div><h2 style="margin:0">Mi plata, peso por peso</h2><p class="muted small" style="margin:4px 0 0">En qué se gastó la plata del ${esBarrio()?'barrio':'edificio'}, cuánto te toca y si hay algo para revisar.</p></div>`;
-  if(!d)return`<section class="stack" style="gap:14px">${head}${X.error?`<p class="err">${esc(X.error)}</p><button class="btn btn-secondary" data-act="mpRef">Reintentar</button>`:'<p class="muted">Cargando…</p>'}</section>`;
+function miPlataV(){const X=S.mp||(S.mp={abiertos:{}});X.abiertos=X.abiertos||{};
+  const head=`<div><h2 style="margin:0">Mi plata, peso por peso</h2><p class="muted small" style="margin:4px 0 0">En qué se gastó la plata del ${esBarrio()?'barrio':'edificio'}, cuánto te toca, si hay algo para revisar y lo que viene.</p></div>`;
+  const tabs=`<div class="seg" role="tablist">${[['mes','Este mes'],['futuro','Lo que viene']].map(([k,l])=>`<button role="tab" class="${(X.vista||'mes')===k?'on':''}" aria-selected="${(X.vista||'mes')===k}" data-act="mpVista" data-id="${k}">${l}</button>`).join('')}</div>`;
+  if(X.vista==='futuro')return mpFuturoV(X,head,tabs);
+  if(!X.d&&!X.cargando&&!X.error)setTimeout(mpCargar,0);const d=X.d;
+  if(!d)return`<section class="stack" style="gap:14px">${head}${tabs}${X.error?`<p class="err">${esc(X.error)}</p><button class="btn btn-secondary" data-act="mpRef">Reintentar</button>`:'<p class="muted">Cargando…</p>'}</section>`;
   const ctl=`<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
     <select class="input" style="width:auto" data-chg="mpMes" aria-label="Mes">${d.meses.map(m=>`<option value="${m}" ${m===d.mes?'selected':''}>${mesLabel(m)}</option>`).join('')}</select>
     ${d.lector?`<select class="input" style="width:auto" data-chg="mpUni" aria-label="Unidad"><option value="">Todo el ${esBarrio()?'barrio':'edificio'}</option>${d.unidades.map(u=>`<option value="${esc(u.usuario)}" ${u.usuario===d.unidad?'selected':''}>${esc(u.usuario)}${u.nombre?' · '+esc(u.nombre):''}</option>`).join('')}</select>`:''}
@@ -1800,7 +1839,7 @@ function miPlataV(){const X=S.mp||(S.mp={abiertos:{}});X.abiertos=X.abiertos||{}
       ${ab?`<div class="scroll"><table class="table small"><thead><tr><th>Gasto</th><th class="r">Edificio</th>${un?'<th class="r">Tu parte</th>':''}<th></th></tr></thead><tbody>
         ${r.items.map(i=>`<tr><td><strong>${esc(i.proveedor)}</strong>${i.numero?' · Nº '+esc(i.numero):''}${i.detalle?`<div class="muted">${esc(i.detalle)}</div>`:''}${i.usd?`<div class="muted">US$ ${fmtNum(i.usd)}</div>`:''}</td>
           <td class="r nw">${money(i.monto)}</td>${un?`<td class="r nw">${money(i.tuParte)}</td>`:''}<td class="nw">${i.archivo?verF(i.archivo,i.proveedor):i.sinFactura?'<span class="muted">Sin factura</span>':'<span class="muted">Sin archivo</span>'}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`}).join(''):'<p class="muted">No hay gastos cargados en este mes.</p>';
-  return`<section class="stack" style="gap:14px">${head}${ctl}${aud}${res}<h3 style="margin:6px 0 0">¿En qué se fue la plata?</h3>${rub}</section>`}
+  return`<section class="stack" style="gap:14px">${head}${tabs}${ctl}${aud}${res}<h3 style="margin:6px 0 0">¿En qué se fue la plata?</h3>${rub}</section>`}
 // ---------- Contactos útiles (v78) ----------
 // Proveedores que el administrador marca (o, sin elegir, los que tienen servicio o teléfono de reclamos) + emergencias fijas.
 const provEsUtil=p=>p.util==='si'||(p.util!=='no'&&!!(p.servicio||p.reclamos));
@@ -6584,6 +6623,8 @@ const ACT={
     if(c.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)){m.c=Object.assign({},m.c,c);m.error='El mail no es válido.';render();return}
     const p=S.proveedores.find(x=>x.clave===m.provId);if(!p)return;Object.assign(p,c);S.modal=null;render();guardarP()},
   mpRef:()=>mpCargar(),
+  mpRefF:()=>mpCargarF(),
+  mpVista:k=>{const X=S.mp||(S.mp={});X.vista=k==='futuro'?'futuro':'mes';render()},
   mpRub:id=>{const X=S.mp;if(!X)return;X.abiertos=X.abiertos||{};X.abiertos[id]=!X.abiertos[id];render()},
   persAbrir:u=>abrirPersonas(u),
   persMias:()=>abrirPersonas(S.yo.usuario),
@@ -7197,7 +7238,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='fileup_ct'){leerReporte(t.files[0]);return}
   if(t.dataset&&t.dataset.imp&&S.modal&&S.modal.tipo==='importar'){const m=S.modal,k=t.dataset.imp;if(k==='hoja'){m.hoja=+t.value;prepImp(m)}else{if(t.value==='')delete m.map[k];else m.map[k]=+t.value;m.res=interpretar(m)}render();return}
   if(t.dataset&&t.dataset.chg==='perMes'){cargarPersonal(t.value);return}
-  if(t.dataset&&(t.dataset.chg==='mpMes'||t.dataset.chg==='mpUni')){const X=S.mp||(S.mp={});if(t.dataset.chg==='mpMes')X.mes=t.value;else X.unidad=t.value;X.abiertos={};mpCargar();return}
+  if(t.dataset&&(t.dataset.chg==='mpMes'||t.dataset.chg==='mpUni')){const X=S.mp||(S.mp={});if(t.dataset.chg==='mpMes')X.mes=t.value;else{X.unidad=t.value;X.d=null;X.f=null}X.abiertos={};if(X.vista==='futuro')mpCargarF();else mpCargar();return}
+  if(t.dataset&&/^mpSim(Pres|Of|Cuo)$/.test(t.dataset.chg||'')){const X=S.mp||(S.mp={}),s=X.sim||(X.sim={});const k=t.dataset.chg;if(k==='mpSimPres'){s.pres=t.value;s.of=''}else if(k==='mpSimOf')s.of=t.value;else s.cuotas=+t.value||1;render();return}
   if(t.dataset&&t.dataset.chg==='licSync'){ACT.licSync();return}
   if(t.dataset&&t.dataset.chg==='waModo'){ls.set('eda-wa-modo',t.value);S.sync=t.value==='app'?'Listo: WhatsApp se abre en la app de esta computadora.':t.value==='web'?'Listo: WhatsApp Web se abre siempre en la misma pestaña.':'Listo: WhatsApp se abre como antes.';render();return}
   if(t.dataset&&t.dataset.chg==='mfaExigir'){const m=S.modal;if(!m||m.tipo!=='equipo')return;const v=!!t.checked;m.mfaGuardando=true;render();
