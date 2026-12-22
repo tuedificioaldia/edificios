@@ -523,7 +523,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=84; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=85; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -4726,7 +4726,7 @@ function gcAvisosPendV(d,adm){const l=d.avisos||[];if(!l.length)return '';
     <p class="small muted">Las unidades avisaron que pagaron. Revisá el comprobante (o el extracto del banco) y confirmá: al confirmar queda registrado el pago y la unidad recibe un mail.</p>
     <div class="scroll"><table class="table" style="min-width:720px"><thead><tr><th>${esc(UN().S)}</th><th>Fecha</th><th>Medio</th><th class="r">Monto</th><th></th></tr></thead><tbody>
     ${l.map(a=>`<tr><td style="font-weight:600">${esc(a.unidad)}<div class="sub">${esc(a.por||'')} · ${esc(a.creado)}</div></td><td class="nw">${fUy(a.fecha)}</td>
-      <td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${a.cuenta?`<div class="sub">A la cuenta ${esc(a.cuenta)}</div>`:''}${a.nota?`<div class="sub">${esc(a.nota)}</div>`:''}</td><td class="r num">${money(a.monto)}</td>
+      <td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${a.cuenta?`<div class="sub">A la cuenta ${esc(a.cuenta)}</div>`:''}${a.nota?`<div class="sub">${esc(a.nota)}</div>`:''}</td><td class="r num">${money(a.monto,a.moneda)}</td>
       <td class="r nw">${a.comprobanteId?`<button class="btn btn-ghost small" data-act="gcAvComp" data-id="${esc(a.id)}">Comprobante</button>`:'<span class="small muted">Sin comprobante</span>'}
       ${adm?`<button class="btn btn-primary btn-sm" data-act="gcAvOk" data-id="${esc(a.id)}">Confirmar</button><button class="btn btn-ghost small" data-act="gcAvNo" data-id="${esc(a.id)}" style="color:var(--m700)">Rechazar</button>`:''}</td></tr>`).join('')}
     </tbody></table></div></section>`}
@@ -4835,7 +4835,7 @@ function pagarV(m){const c=S.gc.mia||{},k=c.cobro||{},debe=c.saldo>0.004,debeU=!
   const cab=t=>`<div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">${t}</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>`;
   const env=m.aviso&&!F&&(c.avisos||[])[0]&&c.avisos[0].id!==m.av0;
   if(env)return`<div class="backdrop"><div class="dialog stack" style="width:min(560px,100%)">${cab('Aviso enviado')}
-    <p>&#10003; La administración recibió tu aviso de pago${c.avisos[0].monto?' por <b>'+money(c.avisos[0].monto)+'</b>':''}. Cuando lo confirme, vas a poder descargar el recibo en <b>Mis gastos comunes</b>.</p>
+    <p>&#10003; La administración recibió tu aviso de pago${c.avisos[0].monto?' por <b>'+money(c.avisos[0].monto,c.avisos[0].moneda)+'</b>':''}. Cuando lo confirme, vas a poder descargar el recibo en <b>Mis gastos comunes</b>.</p>
     <div class="row"><button class="btn btn-primary" data-act="cerrar">Listo</button></div></div></div>`;
   if(m.aviso)return`<div class="backdrop"><div class="dialog stack" style="width:min(760px,100%)">${cab('Avisar que pagué')}${F?gcAvisoFormV(c):''}</div></div>`;
   const ctas=gcCtasDe(k),hay=ctas.length||k.link;
@@ -4874,7 +4874,7 @@ function gcAvisoFormV(c){const F=S.gc.avForm;
   return`<section class="stack" style="gap:12px;max-width:760px;padding:16px;border:1px solid var(--div);border-radius:4px;background:var(--surface)"><h3>Avisar que pagué</h3>
     <p class="small muted">La administración lo revisa y lo confirma. Adjuntá el comprobante (foto o PDF) para que sea más rápido.</p>
     <div class="grid2"><div class="field"><label for="av_f">Fecha del pago</label><input id="av_f" class="input" type="date" max="${hoyIso()}" value="${esc(F.fecha||hoyIso())}"></div>
-      <div class="field"><label for="av_m">Monto $</label><input id="av_m" class="input num" inputmode="decimal" value="${esc(F.monto==null?'':String(F.monto).replace('.',','))}"></div>
+      <div class="field"><label for="av_m">Monto ${gcCtasDe((c&&c.cobro)||{}).some(x=>x.moneda==='USD')?'(en la moneda de la cuenta)':'$'}</label><input id="av_m" class="input num" inputmode="decimal" value="${esc(F.monto==null?'':String(F.monto).replace('.',','))}"></div>
       <div class="field"><label for="av_me">Medio</label><select id="av_me" class="input">${GC_MEDIOS_AV.map(x=>`<option ${F.medio===x?'selected':''}>${x}</option>`).join('')}</select></div>
       ${(()=>{const L=gcCtasDe((c&&c.cobro)||{});return L.length>1?`<div class="field"><label for="av_cta">¿A qué cuenta depositaste?</label><select id="av_cta" class="input"><option value="">Elegir…</option>${L.map(x=>`<option value="${esc(x.id)}" ${F.cuenta===x.id?'selected':''}>${esc(x.banco)} · ${x.moneda==='USD'?'US$':'$'} · ${esc(x.numero)}</option>`).join('')}</select></div>`:''})()}
       <div class="field"><label for="av_r">Referencia o Nº de operación</label><input id="av_r" class="input" value="${esc(F.referencia||'')}"></div>
@@ -4883,7 +4883,7 @@ function gcAvisoFormV(c){const F=S.gc.avForm;
     <p class="err">${esc(F.error||'')}</p>
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="gcAvEnviar" ${F.enviando?'disabled':''}>${F.enviando?'Enviando...':'Enviar aviso'}</button><button class="btn btn-ghost" data-act="gcAvCancelar">Cancelar</button></div></section>`}
 function gcMisAvisosV(c){const l=c.avisos||[];if(!l.length)return '';
-  return`<section class="stack-sm"><h3>Mis avisos de pago</h3><table class="table"><tbody>${l.map(a=>`<tr><td class="nw">${fUy(a.fecha)}</td><td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${a.cuenta?`<div class="sub">${esc(a.cuenta)}</div>`:''}${a.estado==='rechazado'&&a.motivo?`<div class="sub">Motivo: ${esc(a.motivo)}</div>`:''}</td><td class="r num">${money(a.monto)}</td><td class="r">${gcAvTag(a)}</td></tr>`).join('')}</tbody></table></section>`}
+  return`<section class="stack-sm"><h3>Mis avisos de pago</h3><table class="table"><tbody>${l.map(a=>`<tr><td class="nw">${fUy(a.fecha)}</td><td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${a.cuenta?`<div class="sub">${esc(a.cuenta)}</div>`:''}${a.estado==='rechazado'&&a.motivo?`<div class="sub">Motivo: ${esc(a.motivo)}</div>`:''}</td><td class="r num">${money(a.monto,a.moneda)}</td><td class="r">${gcAvTag(a)}</td></tr>`).join('')}</tbody></table></section>`}
 
 // ---------- comunicados con confirmación de lectura ----------
 const txtHtml=s=>esc(s).replace(/\n/g,'<br>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
