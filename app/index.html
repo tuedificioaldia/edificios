@@ -244,6 +244,8 @@ details.ayuda ol{margin:8px 0 0;padding-left:20px}
 .antig{font-size:12px;color:var(--verde);font-weight:600}
 input.ci-mal{border-color:var(--rojo)}
 .telc .btn{flex:0 0 auto}
+.ed-fil{display:grid;grid-template-columns:repeat(4,minmax(130px,190px)) minmax(240px,1fr);gap:12px;align-items:end}@media (max-width:1000px){.ed-fil{grid-template-columns:1fr 1fr}.ed-fil-q{grid-column:1/-1}}
+.ed-tabs button{font-size:15px;padding:10px 18px}
 .adm-lista{display:flex;flex-direction:column}
 .adm-card{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-top:1px solid var(--div)}.adm-card:last-child{border-bottom:1px solid var(--div)}
 .adm-card.adm-off{opacity:.7}
@@ -540,7 +542,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=88; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=89; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -622,7 +624,7 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
-const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais'.split(' '));
+const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
 const VC_LEER_CLI={};('datos cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf gcConstanciaPdf gcBuscarNumero googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios informeComision informeComisionPdf encuestas encuestaFilas encuestaLote').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
 // Tema: el del usuario (guardado en la planilla); antes de ingresar, el último usado en este navegador.
 const TK='cuentas-edificio-tema',TEMAS=[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']];
@@ -692,7 +694,7 @@ const pqVacio=()=>({d:null,cargando:false,error:'',form:null,espero:null,wa:null
 
 const comVacio=()=>({lista:null,cargando:false,error:'',form:null,asambleas:[],puedeEditar:false,hoy:''});
 const asamVacio=()=>({lista:null,cargando:false,error:'',sel:null,paso:'preparar',calendar:false,mailCuota:null,claude:false,draft:null,guardando:'',redactando:false,generando:false,enviando:false,res:null});
-const datosVacios=()=>({mp:null,enc:null,encPend:0,fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),llv:llvVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
+const datosVacios=()=>({mp:null,enc:null,encPend:0,empVenc:[],emp:null,fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),llv:llvVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
 const S=Object.assign(datosVacios(),{apEsq:(()=>{try{return ls.get('cuentas-edificio-esq')||'2d'}catch(e){return'2d'}})(),apRot:-30,vista:'panel',volverA:'panel',mes:hoyIso().slice(0,7),filtro:'todas',tipoGasto:'todas',modal:null,sync:'',loginError:'',loginUser:'',ingresando:false,cargando:false,dias:5,subirId:null,periodo:{modo:'actual'},prov:null,
   edTok:'',edInfo:null,modoAdmin:false,nuevoEd:null});
 // Roles: superadmin y admin administran; comisión ve todo sin modificar; propietario ve facturas y totales.
@@ -732,11 +734,25 @@ const edPaisOk=e=>!S.edPais||(e.pais||'UY')===S.edPais;
 function edPaisSelV(l,id){const c={};l.forEach(e=>{const p=e.pais||'UY';c[p]=(c[p]||0)+1});const ps=Object.keys(c);
   if(S.edPais&&!c[S.edPais])S.edPais='';
   return`<select id="${id}" class="input" data-chg="edPais" aria-label="País"><option value="">Todos los países (${l.length})</option>${ED_PAIS.filter(p=>c[p[0]]).map(p=>`<option value="${p[0]}" ${S.edPais===p[0]?'selected':''}>${esc(p[1])} (${c[p[0]]})</option>`).join('')}</select>`}
+// Filtros de Copropiedades: departamento, barrio y CCZ (S.edFil). '-' = sin cargar. Cada lista ofrece lo que hay según los filtros anteriores (país → departamento → barrio → CCZ).
+const edFilVal=(e,k)=>k==='ccz'?String(e.ccz||''):sinTilde(e[k]||'').trim();
+const ED_FIL=['depto','barrio','ccz'],edFilHasta=(e,n)=>edPaisOk(e)&&ED_FIL.slice(0,n).every(x=>{const f=(S.edFil||{})[x];return !f||(edFilVal(e,x)||'-')===f});
+const edFilOk=e=>edFilHasta(e,3);
+const edHayFil=()=>!!(S.edPais||S.edQ||Object.values(S.edFil||{}).some(Boolean));
+const edCuenta=n=>edHayFil()?n+' de '+S.edificios.length+' copropiedades':pl(n,'copropiedad','copropiedades');
+const edQOk=q=>{const ws=sinTilde(q).split(/\s+/).filter(Boolean);return t=>ws.every(w=>t.indexOf(w)>=0)};
+function edFilSelV(k,l){const c={},n={};S.edificios.filter(e=>edFilHasta(e,ED_FIL.indexOf(k))).forEach(e=>{const v=edFilVal(e,k)||'-';c[v]=(c[v]||0)+1;n[v]=n[v]||(v==='-'?'':k==='ccz'?'CCZ '+v:e[k])});
+  const f=(S.edFil||{})[k]||'',ks=Object.keys(c).filter(v=>v!=='-').sort((a,b)=>k==='ccz'?a-b:a.localeCompare(b));
+  return`<select id="edf_${k}" class="input" data-chg="edFil" data-k="${k}"><option value="">Todos</option>${ks.map(v=>`<option value="${esc(v)}" ${f===v?'selected':''}>${esc(n[v])} (${c[v]})</option>`).join('')}${c['-']?`<option value="-" ${f==='-'?'selected':''}>Sin ${l==='CCZ'?'CCZ':l.toLowerCase()} (${c['-']})</option>`:''}</select>`}
+// Al cambiar un filtro, los de más abajo que ya no tienen resultados se sueltan.
+function edFilAjustar(desde){S.edFil=S.edFil||{};for(let i=ED_FIL.length-1;i>desde&&!S.edificios.some(edFilOk);i--)S.edFil[ED_FIL[i]]=''}
+const edAdmins=e=>(S.admins||[]).filter(a=>a.rol!=='superadmin'&&!a.jefe&&a.activo&&(a.edificios==='*'||String(a.edificios||'').split(',').indexOf(e.id)>=0));
+const admTxt=a=>sinTilde([a.nombre,a.usuario,a.telefono,a.email,a.rol==='superadmin'?'superusuario':'administrador contratado',...S.edificios.filter(e=>a.rol!=='superadmin'&&String(a.edificios||'').split(',').indexOf(e.id)>=0).map(e=>e.nombre)].filter(Boolean).join(' '));
 const enMvd=(p,d)=>(p||'UY')==='UY'&&(!d||d==='Montevideo');
 const munDeCcz=c=>Object.keys(IM_MUN).find(k=>IM_MUN[k].indexOf(+c)>=0)||'';
 const sinTilde=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const ubicTxt=e=>[e.barrio,e.municipio?'Municipio '+e.municipio:'',e.ccz?'CCZ '+e.ccz:'',e.depto,e.pais&&e.pais!=='UY'?edPaisDe(e.pais)[1]:''].filter(Boolean).join(' · ');
-const edBuscaTxt=e=>sinTilde([e.nombre,e.id,e.barrio,e.depto,edPaisDe(e.pais)[1],e.municipio?'municipio '+e.municipio:'',e.ccz?'ccz '+e.ccz:'',e.direccion].filter(Boolean).join(' '));
+const edBuscaTxt=e=>sinTilde([e.nombre,e.id,e.barrio,e.depto,edPaisDe(e.pais)[1],e.municipio?'municipio '+e.municipio:'',e.ccz?'ccz '+e.ccz:'',e.direccion,...(esSuper()?edAdmins(e).map(a=>a.nombre+' '+a.usuario):[])].filter(Boolean).join(' '));
 function cczOpts(mun,sel){const l=mun&&IM_MUN[mun]?IM_MUN[mun]:[].concat(...Object.keys(IM_MUN).map(k=>IM_MUN[k])).sort((a,b)=>a-b);
   return'<option value="">—</option>'+l.map(c=>`<option value="${c}" ${String(sel)===String(c)?'selected':''}>CCZ ${c}${mun?'':' (Municipio '+munDeCcz(c)+')'}</option>`).join('')}
 // Campos de ubicación para el alta (data-ne) y la edición (ids ee_*).
@@ -872,7 +888,7 @@ function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:
   Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],contactos:r.contactos||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
     misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
   cargarOpinion();cargarMiIdioma();if(!VCW&&(cambioEd||!PUSH.estado))setTimeout(pushIniciar,300);
-  if(cambioEd||cambioYo){S.mp=null;S.enc=null}S.encPend=r.encPend||0; // Mi plata es de una unidad de un edificio: al cambiar no puede quedar lo del anterior
+  if(cambioEd||cambioYo){S.mp=null;S.enc=null}S.encPend=r.encPend||0;S.empVenc=r.empVenc||[]; // Mi plata es de una unidad de un edificio: al cambiar no puede quedar lo del anterior
   if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.llv=llvVacio();S.por=porVacio()}
   ss.set(SK,r.token);if(!VCW&&r.yo&&r.yo.tema)ls.set(TK,r.yo.tema);aplicarTema();
   if(!tabsPermitidas().some(t=>t[0]===S.vista)&&S.vista!=='proveedor')S.vista=vistaInicio();
@@ -1629,20 +1645,24 @@ function cobroV(m){const t=m.t,r=cobroCalc(m);
 
 function edificiosV(){
   const N=S.nuevoEd||(S.nuevoEd=nuevoEdVacio()),uni=unidadesNuevoEd(N),sup=esSuper();
-  const base=LC_BASE;
+  const ver=S.edVer==='nueva'||(S.edVer==='adms'&&sup)?S.edVer:'eds',vis=S.edificios.filter(edFilOk),qs=edQOk(S.edQ);
   return`<main class="wrap">
   ${sup?`<div class="noprint row" style="gap:10px;flex-wrap:wrap"><button class="btn btn-primary" data-act="cobroAbrir">Calcular ingreso por el sistema</button><button class="btn btn-secondary" data-act="demoRestablecer" ${S.demoTrabajando?'disabled':''} title="Copia de Rey Martin III con las personas reemplazadas por datos de ejemplo. Solo la ves vos.">${S.demoTrabajando?'Preparando la demo...':S.edificios.some(e=>e.id==='demo')?'Restablecer edificio demo':'Crear edificio demo'}</button></div>`:''}
   <header class="stack-sm"><div class="kicker">${sup?'Superadministración':'Administración'}</div><h1>Copropiedades</h1>
     <p class="muted lead">${sup?'Cada copropiedad (un edificio, un complejo de varias torres o un barrio privado) tiene su planilla, su carpeta de Drive y su link de acceso. Las unidades entran por ese link con su número; los administradores ven solo las copropiedades que tengan asignadas.'
       :'Tus copropiedades. Desde acá das de alta una nueva (edificio, complejo de torres o barrio privado) con todas sus unidades, y le agregás torres. Las claves de cada unidad se generan en '+esc(UN().P)+'. El link corto y la página del edificio los prepara el superusuario.'}</p></header>
-  <div class="row noprint" style="gap:12px;align-items:flex-end;flex-wrap:wrap"><div class="field" style="min-width:220px"><label for="edf_pais">País</label>${edPaisSelV(S.edificios,'edf_pais')}</div>
-    ${S.edificios.length>3?`<div class="field" style="flex:1;min-width:260px;max-width:480px"><label for="edf_q">Buscar</label><input id="edf_q" class="input" placeholder="Nombre, departamento, barrio, dirección, municipio o CCZ" autocomplete="off"><span class="small muted" id="edf_n"></span></div>`:''}</div>
+  <div class="noprint"><div class="seg ed-tabs" role="tablist" aria-label="Copropiedades y administradores">${[['eds','&#127970; Copropiedades',S.edificios.length],...(sup?[['adms','&#128101; Administradores',S.admins.length]]:[]),['nueva','+ Nueva copropiedad','']].map(([k,l,n])=>`<button role="tab" class="${ver===k?'on':''}" aria-selected="${ver===k}" data-act="edVer" data-id="${k}">${l}${n!==''?` <span class="muted small">${n}</span>`:''}</button>`).join('')}</div></div>
+  ${ver!=='eds'?'':`<div class="stack-sm noprint"><div class="ed-fil"><div class="field"><label for="edf_pais">País</label>${edPaisSelV(S.edificios,'edf_pais')}</div>
+    ${[['depto','Departamento'],['barrio','Barrio'],['ccz','CCZ']].map(([k,l])=>`<div class="field"><label for="edf_${k}">${l}</label>${edFilSelV(k,l)}</div>`).join('')}
+    <div class="field ed-fil-q"><label for="edf_q">Buscar</label><input id="edf_q" class="input" type="search" value="${esc(S.edQ||'')}" placeholder="Nombre, dirección, administrador, barrio…" autocomplete="off"></div></div>
+    <div class="row small" style="gap:10px;align-items:center"><span class="muted" id="edf_n" role="status">${edCuenta(vis.filter(e=>qs(edBuscaTxt(e))).length)}</span>${edHayFil()?'<button class="btn btn-ghost small" data-act="edFilLimpiar">Limpiar filtros</button>':''}</div></div>
   <section class="stack" style="gap:0" id="edf_l">
-    ${edOrden(S.edificios.filter(edPaisOk)).map(e=>{const actual=S.ed&&e.id===S.ed.id,lc=e.linkCorto;
+    ${edOrden(vis).map(e=>{const actual=S.ed&&e.id===S.ed.id,lc=e.linkCorto,ads=sup?edAdmins(e):[];
       const gs=sup?gruposDeEd(e.id):[];
-      return`<div class="ed-card" data-q="${esc(edBuscaTxt(e))}"><div class="ed-main">
+      return`<div class="ed-card" data-q="${esc(edBuscaTxt(e))}"${qs(edBuscaTxt(e))?'':' hidden style="display:none"'}><div class="ed-main">
       <div class="ed-head"><h3>${esc(e.nombre)}</h3><span class="tag tag-neutral">${esc(e.id)}</span>${e.activo?'':'<span class="tag tag-accent-2">Deshabilitado</span>'}${actual?'<span class="tag tag-accent">Edificio actual</span>':''}
-        <span class="small muted">&#128205; ${esc(ubicLarga(e))}</span>${e.direccion?`<span class="small">${esc(e.direccion)}</span>`:''}<span class="muted small">${pl(e.unidades||e.usuarios,'unidad','unidades')}${(e.torres||[]).length>1?' en '+e.torres.length+' torres ('+esc(e.torres.map(t=>t.nombre).join(', '))+')':''} · ${e.conClave} de ${e.usuarios} con clave${e.ruts?' · RUT '+esc(e.ruts.split(',').join(', ')):''}</span></div>
+        <span class="small muted">&#128205; ${esc(ubicLarga(e))}</span>${e.direccion?`<span class="small">${esc(e.direccion)}</span>`:''}<span class="muted small">${pl(e.unidades||e.usuarios,'unidad','unidades')}${(e.torres||[]).length>1?' en '+e.torres.length+' torres ('+esc(e.torres.map(t=>t.nombre).join(', '))+')':''} · ${e.conClave} de ${e.usuarios} con clave${e.ruts?' · RUT '+esc(e.ruts.split(',').join(', ')):''}</span>
+        ${sup?`<span class="small">&#128101; ${ads.length?'Administra: '+ads.map(a=>`<button class="btn btn-ghost small" style="padding:0 4px" data-act="edVerAdm" data-id="${esc(a.usuario)}" title="Ver a este administrador">${esc(a.nombre||a.usuario)}</button>`).join(', '):'<span class="muted">Sin administrador contratado</span>'}</span>`:''}</div>
       <div class="stack-sm">
         <div class="link-box"><span class="small muted" style="width:86px">Link</span><input class="input" readonly value="${esc(e.link)}" onclick="this.select()" aria-label="Link de ${esc(e.nombre)}"><button class="btn btn-ghost small" data-act="edCopiar" data-id="${esc(e.id)}|link">Copiar</button></div>
         <div class="link-box"><span class="small muted" style="width:86px">Link corto</span>${lc?`<input class="input" readonly value="${esc(lc)}" onclick="this.select()" aria-label="Link corto de ${esc(e.nombre)}"><button class="btn btn-ghost small" data-act="edCopiar" data-id="${esc(e.id)}|corto">Copiar</button>`:`<span class="small muted" style="flex:1">${sup?'Sin link corto. Cargalo con “Editar” después de publicar la página lanzadora.':'Sin link corto todavía: lo prepara el superusuario. Mientras tanto usá el link de arriba.'}</span>`}</div>
@@ -1662,8 +1682,8 @@ function edificiosV(){
         <button class="btn btn-ghost small" data-act="edIni" data-id="${esc(e.id)}|elegir" style="color:var(--m700)">Elegir qué borrar</button>`:''}
       </div></div>
       ${mapaEd(e)}</div>`}).join('')}
-  </section>
-  <section class="stack" style="gap:15px;max-width:880px"><h2>Nueva copropiedad</h2>
+  </section>`}
+  ${ver!=='nueva'?'':`<section class="stack" style="gap:15px;max-width:880px"><h2>Nueva copropiedad</h2>
     <p class="muted small">Se crean la carpeta en Drive (con “Facturas y comprobantes”), la planilla y una unidad por apartamento o casa. Las claves se generan después, desde Apartamentos o Casas.</p>
     <div class="field"><label>¿Qué es?</label><div class="seg" style="align-self:flex-start"><button class="${N.tipo!=='complejo'&&N.tipo!=='barrio'?'on':''}" data-act="neTipo" data-id="uno">&#127970; Un solo edificio</button><button class="${N.tipo==='complejo'?'on':''}" data-act="neTipo" data-id="complejo">&#127961; Complejo de varias torres</button><button class="${N.tipo==='barrio'?'on':''}" data-act="neTipo" data-id="barrio">&#127969; Barrio privado</button></div>
       ${N.tipo==='barrio'?'<div class="sub" style="margin-top:4px">Por ejemplo La Tahona, con los barrios Lomas, Toscana, Mirador, Altos, Viñedos, Chacras y Cavas: es un solo “edificio” en la app (mismas cuentas, facturas y asambleas) y cada barrio interno tiene sus casas, por manzana y solar o por número.</div>':''}
@@ -1687,8 +1707,8 @@ function edificiosV(){
       <div class="preview" id="ne_prev">${esc(uni.slice(0,40).join(', '))}${uni.length>40?' … '+esc(uni.slice(-3).join(', ')):''}</div></div>`}
     <p class="err" id="ne_err">${esc(N.error)}</p>
     <div class="row"><button class="btn btn-primary" data-act="edCrear" ${N.creando?'disabled':''}>${N.creando?'Creando (puede tardar unos segundos)...':N.tipo==='complejo'?'Crear complejo':N.tipo==='barrio'?'Crear barrio privado':'Crear edificio'}</button>${N.creando&&N.paso?`<span class="small muted"><span class="spin"></span>&nbsp; ${esc(N.paso)}</span>`:''}</div>
-  </section>
-  ${sup?adminsV():''}
+  </section>`}
+  ${ver==='adms'?adminsV():''}
   </main>`}
 // Mapa de la dirección al lado de cada edificio (clic: abre Google Maps).
 function mapaEd(e){if(!e.direccion)return`<button class="ed-mapa ed-mapa-vacio" data-act="edEditar" data-id="${esc(e.id)}" title="Cargá la dirección para ver el mapa"><span>&#128205; Sin dirección</span><span class="small muted">Cargala con “Editar” para ver el mapa</span></button>`;
@@ -1716,9 +1736,10 @@ function adminsV(){
   const eds=S.edificios;
   return`<section class="stack" style="gap:15px"><h2>Administradores</h2>
     <p class="muted small lead">Entran sin link (o desde el link de cualquiera de sus edificios) con su usuario. El superadministrador ve todos los edificios y es el único que crea edificios y administradores. El administrador contratado ve solo los edificios marcados: carga y gestiona las facturas (también las manuales), pero no da de alta edificios. Puede armar su equipo (Mi equipo, en su menú): personas con sus mismos permisos y edificios, que no pueden gestionar usuarios.</p>
-    <div class="adm-lista">
+    ${S.admins.length>3?`<div class="field noprint" style="max-width:480px"><label for="adm_q">Buscar</label><input id="adm_q" class="input" type="search" value="${esc(S.admQ||'')}" placeholder="Nombre, usuario, celular, mail o copropiedad" autocomplete="off"></div>`:''}
+    <div class="adm-lista" id="adm_l">
     ${S.admins.map(a=>{const id=esc(a.usuario),yo=a.usuario===S.yo.usuario,sup=a.rol==='superadmin',mis=String(a.edificios||'').split(','),nueva=S.claves['@'+a.usuario],wa=telWa(a.telefono).length>=11;
-      return`<div class="adm-card${a.activo?'':' adm-off'}">
+      return`<div class="adm-card${a.activo?'':' adm-off'}" id="adm_c_${id}" data-q="${esc(admTxt(a))}"${edQOk(S.admQ)(admTxt(a))?'':' hidden style="display:none"'}>
       <div class="adm-top">
         <div class="adm-quien"><input class="input adm-nombre" value="${esc(a.nombre)}" data-chg="adm" data-id="${id}" data-k="nombre" placeholder="Nombre y apellido" aria-label="Nombre de ${id}">
           <div class="sub">Usuario <strong>${id}</strong>${yo?' · vos':''}${a.jefe?' · equipo de <strong>'+esc(a.jefe)+'</strong>':''}${a.activo?'':' · <span style="color:var(--m700)">inactivo</span>'}</div></div>
@@ -3014,7 +3035,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
     const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='encuestas'?encuestasV():S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='procesos'?procesosV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?'<main class="wrap">'+contactosV()+'</main>':S.vista==='miplata'?'<main class="wrap">'+miPlataV()+'</main>':S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
-    h=navV(c)+facAvisoV()+avisoCmV()+avisoEncV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
+    h=navV(c)+facAvisoV()+avisoEmpV()+avisoCmV()+avisoEncV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   if(VCW&&S.yo&&!S.cargando)h=vcBarraV()+h;
   const foco=focoActual();
   $app.innerHTML=h;
@@ -3377,7 +3398,7 @@ const txtPaso=p=>typeof p.x==='function'?p.x():p.x;
 function guiaAlIngresar(){if(VCW||!S.yo||S.yo.guia==='oculta')return;const k='cuentas-guia-vista-'+S.yo.usuario+'-'+(S.ed?S.ed.id:'');
   if(ss.get(k))return;ss.set(k,'1');setTimeout(()=>{if(!S.modal)iniciarGuia()},400)}
 function iniciarGuia(){S.menuCuenta=false;S.modal=null;G.lista=pasosRol();G.i=0;G.on=true;G.nomas=S.yo&&S.yo.guia==='oculta';irPaso()}
-function irPaso(){const p=G.lista[G.i];if(!p)return cerrarGuia();if(p.v==='asambleas'){S.asam.sel=null;if(!S.asam.lista&&!S.asam.cargando)cargarAsambleas()}if(p.v&&S.vista!==p.v){S.vista=p.v;render()}else{render()}
+function irPaso(){const p=G.lista[G.i];if(!p)return cerrarGuia();if(p.v==='edificios')S.edVer=p.sel==='#ne_nombre'?'nueva':'eds';if(p.v==='asambleas'){S.asam.sel=null;if(!S.asam.lista&&!S.asam.cargando)cargarAsambleas()}if(p.v&&S.vista!==p.v){S.vista=p.v;render()}else{render()}
   const el=elPaso(p);if(el){const r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:'instant'})}else window.scrollTo(0,0);
   requestAnimationFrame(posGuia)}
 function elPaso(p){if(!p||!p.sel)return null;let e=document.querySelector(p.sel);if(e&&p.up)e=e.closest(p.up)||e;
@@ -4402,7 +4423,7 @@ function crearComplejo(N){N.error='';const ts=N.torres,tot=unidadesComplejo(N),d
   api('crearEdificio',S.token,{id:N.id,nombre:N.nombre.trim(),ruts:N.ruts,unidades:torreUnidades(t0),pisos:t0.pisos,por:t0.por,desde:t0.desde,modo:t0.modo||'pisos',torre:t0.nombre.trim(),prefijo:String(t0.prefijo).trim(),linkCorto:esSuper()?N.linkCorto.trim():'',voto:N.voto||val('ne_voto'),tipo:bar?'barrio':'edificio',direccion:String(N.direccion||'').trim(),pais:N.pais||'UY',depto:String(N.depto||'').trim(),barrio:String(N.barrio||'').trim(),municipio:N.municipio||'',ccz:N.ccz||''})
   .then(r=>{S.edificios=r.edificios||S.edificios;S.admins=r.admins||S.admins;
     return ts.slice(1).reduce((pr,t)=>pr.then(()=>{N.paso='Agregando '+t.nombre.trim()+'...';render();return api('guardarTorre',S.token,N.id,{nombre:t.nombre.trim(),prefijo:String(t.prefijo).trim(),modo:t.modo||'pisos',pisos:t.pisos,por:t.por,desde:t.desde,extra:t.extra}).then(x=>{S.edificios=x.edificios||S.edificios})}),Promise.resolve())})
-  .then(()=>{const b=N.linkCorto.trim().replace(/\/[^\/]*$/,'');if(b)ls.set(LCK,b);S.nuevoEd=nuevoEdVacio();S.sync=(bar?'Barrio creado con ':'Complejo creado con ')+pl(ts.length,T,T+'s');cargar(S.token)})
+  .then(()=>{const b=N.linkCorto.trim().replace(/\/[^\/]*$/,'');if(b)ls.set(LCK,b);S.nuevoEd=nuevoEdVacio();S.edVer='eds';S.sync=(bar?'Barrio creado con ':'Complejo creado con ')+pl(ts.length,T,T+'s');cargar(S.token)})
   .catch(e=>{N.creando=false;N.paso='';N.error=msgErr(e)+(S.edificios.some(x=>x.id===N.id)?' · Quedó creado: completá lo que falte con “'+(bar?'Barrios':'Torres')+'” en su tarjeta.':'');render()})}
 // Torres o barrios internos de un edificio existente (pestaña Edificios).
 function torresV(m){const e=S.edificios.find(x=>x.id===m.id);if(!e)return '';const ts=e.torres||[],N=m.nueva,u=torreUnidades(N),bar=e.tipo==='barrio',T=bar?'barrio':'torre',L=modoLab(N.modo||'pisos');
@@ -5547,6 +5568,13 @@ function porTrasLlave(r){try{navigator.vibrate&&navigator.vibrate(r.ok?80:[60,60
   if(r&&r.residente&&r.ok)api('visitasPorteria',S.token).then(d=>{S.por.d=d;render()}).catch(()=>{})}
 
 // ---------- Mi empresa (Empresa.gs, v74): costos de Twilio y Claude, pagos y vencimientos de la empresa · solo superusuario ----------
+const EMP_COL={30:['#ffe066','#1d1d1b'],15:['#f5923e','#1d1d1b'],10:['#c62828','#ffffff']}; // amarillo, naranja, rojo
+const empCuando=d=>d<0?'Venció hace '+pl(-d,'día','días'):d===0?'Vence HOY':d===1?'Vence mañana':'Vence en '+d+' días';
+// Vencimientos de la empresa en la página inicial del superusuario
+function avisoEmpV(){if(!esSuper()||!['panel','general'].includes(S.vista))return'';
+  const l=(S.emp&&S.emp.d?(S.emp.d.venc||[]):S.empVenc||[]).filter(v=>v.tramo).sort((a,b)=>a.dias-b.dias);if(!l.length)return'';
+  return`<div class="wrap noprint stack-sm" style="padding-top:12px" role="status" aria-label="Vencimientos de la empresa">${l.map(v=>{const [f,t]=EMP_COL[v.tramo],r=v.tramo===10;
+    return`<div class="row emp-av" data-tramo="${v.tramo}" style="gap:10px;align-items:center;flex-wrap:nowrap;background:${f};color:${t};border-radius:4px;padding:${r?'14px 16px':'9px 14px'};font-size:${r?'1.2rem':'.95rem'}"><span style="margin-right:auto;min-width:0"><b>${empCuando(v.dias)}</b> · ${esc(v.nombre)} <span class="nw">(${empF(v.fecha)})</span></span><button class="btn btn-sm" data-act="tab" data-id="miempresa" style="background:transparent;color:${t};border:1px solid ${t};flex:none">Ver</button></div>`}).join('')}</div>`}
 function miEmpCargar(ref){const X=S.emp||(S.emp={});X.cargando=true;X.error='';render();
   api('empresaPanel',S.token,!!ref).then(d=>{X.cargando=false;X.d=d;render()}).catch(e=>{X.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.error=msgErr(e);render()})}
 const empN=(n,m)=>(m==='UYU'?'$ ':m==='EUR'?'€ ':'US$ ')+Number(n||0).toLocaleString('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -5571,14 +5599,13 @@ function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.err
   const vForm=vf?`<div class="stack-sm" style="padding:12px;border:1px solid var(--div);border-radius:6px"><div class="grid2">
       <div class="field" style="grid-column:1/-1"><label for="ev_n">Qué vence</label><input id="ev_n" class="input" maxlength="120" value="${esc(vf.nombre||'')}"></div>
       <div class="field"><label for="ev_f">Fecha</label><input id="ev_f" class="input" type="date" value="${esc(vf.fecha||'')}"></div>
-      <div class="field"><label for="ev_r">Se repite</label><select id="ev_r" class="input"><option value="">No</option><option value="mensual" ${vf.repite==='mensual'?'selected':''}>Todos los meses</option><option value="anual" ${vf.repite==='anual'?'selected':''}>Todos los años</option></select></div>
-      <div class="field"><label for="ev_a">Avisar con (días)</label><input id="ev_a" class="input" type="number" min="0" max="120" value="${esc(String(vf.aviso!=null?vf.aviso:30))}"></div>
+      <div class="field"><label for="ev_r">Se repite</label><select id="ev_r" class="input"><option value="">No</option><option value="mensual" ${vf.repite==='mensual'?'selected':''}>Todos los meses</option><option value="semestral" ${vf.repite==='semestral'?'selected':''}>Cada 6 meses</option><option value="anual" ${vf.repite==='anual'?'selected':''}>Todos los años</option></select></div>
       <div class="field" style="grid-column:1/-1"><label for="ev_o">Nota</label><input id="ev_o" class="input" maxlength="400" value="${esc(vf.nota||'')}"></div></div>
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="empVencOk">Guardar</button><button class="btn btn-ghost" data-act="empVencX">Cancelar</button>${vf.id?`<button class="btn btn-ghost" style="color:var(--m700);margin-left:auto" data-act="empVencDel" data-id="${esc(vf.id)}">Borrar</button>`:''}</div></div>`:'';
-  const venc=`<section class="stack-sm"><div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">Vencimientos de la empresa</h2>${vf?'':'<button class="btn btn-secondary small" data-act="empVencNuevo">+ Agregar</button>'}</div>${vForm}
+  const venc=`<section class="stack-sm"><div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">Vencimientos de la empresa</h2>${vf?'':'<button class="btn btn-secondary small" data-act="empVencNuevo">+ Agregar</button>'}</div><p class="small muted">Te avisa en la página inicial en amarillo a 30 días, naranja a 15 y rojo a 10; y por WhatsApp, mail y al celular al llegar a cada uno y el día que vence. Lo mensual avisa desde los 15.</p>${vForm}
     <div class="scroll"><table class="table" style="min-width:640px"><thead><tr><th>Qué vence</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody>
-    ${(d.venc||[]).map(v=>`<tr><td><b>${esc(v.nombre)}</b>${v.repite?` <span class="tag">${v.repite==='anual'?'anual':'mensual'}</span>`:''}${v.nota?`<div class="sub">${esc(v.nota)}</div>`:''}</td><td>${empF(v.fecha)}</td>
-      <td><span style="color:${col[v.estado]};font-weight:700">${v.estado==='vencido'?'Vencido hace '+(-v.dias)+' d':v.estado==='hecho'?'Hecho '+empF(v.ultimoHecho):v.dias===0?'Hoy':v.estado==='pronto'?'En '+v.dias+' días':v.dias!=null?'En '+v.dias+' días':'—'}</span></td>
+    ${(d.venc||[]).map(v=>`<tr><td><b>${esc(v.nombre)}</b>${v.repite?` <span class="tag">${v.repite==='semestral'?'cada 6 meses':v.repite}</span>`:''}${v.nota?`<div class="sub">${esc(v.nota)}</div>`:''}</td><td>${empF(v.fecha)}</td>
+      <td><span style="${v.tramo?`background:${EMP_COL[v.tramo][0]};color:${EMP_COL[v.tramo][1]};padding:2px 8px;border-radius:3px`:`color:${col[v.estado]}`};font-weight:700">${v.estado==='vencido'?'Vencido hace '+(-v.dias)+' d':v.estado==='hecho'?'Hecho '+empF(v.ultimoHecho):v.dias===0?'Hoy':v.estado==='pronto'?'En '+v.dias+' días':v.dias!=null?'En '+v.dias+' días':'—'}</span></td>
       <td class="r" style="white-space:nowrap">${v.estado!=='hecho'?`<button class="btn btn-ghost small" data-act="empVencHecho" data-id="${esc(v.id)}">${v.repite?'Hecho → próximo':'Hecho'}</button>`:''}<button class="btn btn-ghost small" data-act="empVencEd" data-id="${esc(v.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>`;
   const pForm=pf?`<div class="stack-sm" style="padding:12px;border:1px solid var(--div);border-radius:6px"><div class="grid2">
       <div class="field"><label for="ep_f">Fecha</label><input id="ep_f" class="input" type="date" value="${esc(pf.fecha||hoyIso())}"></div>
@@ -5653,7 +5680,7 @@ const ACT_EMP={
   empVencNuevo:()=>{S.emp.vf={aviso:30};render();setTimeout(()=>{const e=document.getElementById('ev_n');e&&e.focus()},0)},
   empVencEd:id=>{const v=(S.emp.d.venc||[]).find(z=>z.id===id);if(v){S.emp.vf=Object.assign({},v);render()}},
   empVencX:()=>{S.emp.vf=null;render()},
-  empVencOk:()=>{const X=S.emp,v=X.vf;const d={id:v.id||'',nombre:val('ev_n'),fecha:val('ev_f'),repite:val('ev_r'),aviso:val('ev_a'),nota:val('ev_o')};
+  empVencOk:()=>{const X=S.emp,v=X.vf;const d={id:v.id||'',nombre:val('ev_n'),fecha:val('ev_f'),repite:val('ev_r'),aviso:v.aviso,nota:val('ev_o')};
     api('empresaVencGuardar',S.token,d).then(r=>{X.d=r;X.vf=null;X.aviso='Vencimiento guardado.';render()}).catch(e=>{X.error=msgErr(e);render()})},
   empVencDel:id=>{if(!confirm('¿Borrar este vencimiento?'))return;const X=S.emp;api('empresaVencBorrar',S.token,id).then(r=>{X.d=r;X.vf=null;render()}).catch(e=>{X.error=msgErr(e);render()})},
   empVencHecho:id=>{const X=S.emp;api('empresaVencHecho',S.token,id).then(r=>{X.d=r;X.aviso='Marcado como hecho.';render()}).catch(e=>{X.error=msgErr(e);render()})},
@@ -7334,7 +7361,10 @@ const ACT={
   tema:k=>{if(!S.yo||temaActual()===k)return;const ant=S.yo.tema;S.yo=Object.assign({},S.yo,{tema:k});ls.set(TK,k);render();
     api('guardarTema',S.token,k).then(()=>{S.sync='Tema guardado';pintarSync()}).catch(e=>{S.yo=Object.assign({},S.yo,{tema:ant});if(ant)ls.set(TK,ant);errorServidor(e);render()})},
   menuG:g=>{S.menuG=S.menuG===g?null:g;render()},
-  tab:v=>{S.vista=v;S.menuG=null;if(v==='cobrar'&&(!S.pc||S.pc.error))pcCargar(false);if(esSuper()&&v==='cotizacion'&&!S.movCot)cargarMovCot();if(esSuper()&&v==='edificios'&&!S.gruposEd)cargarGruposEd();if(v==='apartamentos'&&S.apSub==='comision'&&!S.com.lista&&!S.com.cargando)cargarComision();if(v==='asambleas'){S.asam.sel=null;if(!S.asam.lista&&!S.asam.cargando)cargarAsambleas()}if(v==='presupuestos'){S.pres.sel=null;if(!S.pres.lista&&!S.pres.cargando)cargarPresupuestos()}if(v==='personal'&&!S.per.d&&!S.per.cargando)cargarPersonal();if(v==='pendientes'&&!S.pend.lista&&!S.pend.cargando)cargarPendientes();if(v==='reparto'&&!S.rep.cargando&&!(S.rep.d&&S.rep.d.mes===S.mes))cargarReparto();if(v==='amenities')S.amForm=null;if(v==='planos'&&!S.pl.lista&&!S.pl.cargando)cargarPlanos();if(v==='gastos'){S.gc.imprimir=false;if(esLector()){if(!S.gc.d&&!S.gc.cargando)cargarGc()}else if(!S.gc.mia&&!S.gc.cargando)cargarMiGc()}if(v==='comunicados'){S.cm.abierto='';if(!S.cm.cargando)cargarCm()}if(v==='reclamos'&&!S.rc.cargando)cargarRc();if(v==='reservas'&&!S.rs.cargando)cargarRs();if(v==='totales'||v==='saldos'||v==='cotizacion')S.periodo={modo:'actual'};if(v==='auditoria')cargarAuditoria();else{if(v==='cierres'&&!S.cierres.lista&&!S.cierres.cargando)cargarCierres();render()}window.scrollTo(0,0)},
+  edVer:k=>{S.edVer=k;render()},
+  edVerAdm:u=>{S.edVer='adms';S.admQ='';render();const e=document.getElementById('adm_c_'+u);if(e)e.scrollIntoView({block:'start'})},
+  edFilLimpiar:()=>{Object.assign(S,{edPais:'',edFil:{},edQ:''});render()},
+  tab:v=>{if(v==='usuarios'){v='edificios';S.edVer='adms'}else if(v==='edificios')S.edVer='eds';S.vista=v;S.menuG=null;if(v==='cobrar'&&(!S.pc||S.pc.error))pcCargar(false);if(esSuper()&&v==='cotizacion'&&!S.movCot)cargarMovCot();if(esSuper()&&v==='edificios'&&!S.gruposEd)cargarGruposEd();if(v==='apartamentos'&&S.apSub==='comision'&&!S.com.lista&&!S.com.cargando)cargarComision();if(v==='asambleas'){S.asam.sel=null;if(!S.asam.lista&&!S.asam.cargando)cargarAsambleas()}if(v==='presupuestos'){S.pres.sel=null;if(!S.pres.lista&&!S.pres.cargando)cargarPresupuestos()}if(v==='personal'&&!S.per.d&&!S.per.cargando)cargarPersonal();if(v==='pendientes'&&!S.pend.lista&&!S.pend.cargando)cargarPendientes();if(v==='reparto'&&!S.rep.cargando&&!(S.rep.d&&S.rep.d.mes===S.mes))cargarReparto();if(v==='amenities')S.amForm=null;if(v==='planos'&&!S.pl.lista&&!S.pl.cargando)cargarPlanos();if(v==='gastos'){S.gc.imprimir=false;if(esLector()){if(!S.gc.d&&!S.gc.cargando)cargarGc()}else if(!S.gc.mia&&!S.gc.cargando)cargarMiGc()}if(v==='comunicados'){S.cm.abierto='';if(!S.cm.cargando)cargarCm()}if(v==='reclamos'&&!S.rc.cargando)cargarRc();if(v==='reservas'&&!S.rs.cargando)cargarRs();if(v==='totales'||v==='saldos'||v==='cotizacion')S.periodo={modo:'actual'};if(v==='auditoria')cargarAuditoria();else{if(v==='cierres'&&!S.cierres.lista&&!S.cierres.cargando)cargarCierres();render()}window.scrollTo(0,0)},
   periodo:k=>{S.periodo={modo:k};render()},
   tipoGasto:k=>{S.tipoGasto=k;render()},
   historial:id=>{const f=S.facturas.find(x=>x.id===id);if(f)verHistorial({rut:f.rut,nombre:f.proveedor,cat:f.categoria},'panel')},
@@ -7503,7 +7533,7 @@ const ACT={
     N.creando=true;render();
     api('crearEdificio',S.token,{id:N.id,nombre:N.nombre.trim(),ruts:N.ruts,unidades:u,pisos:N.pisos,por:N.por,desde:N.desde,linkCorto:esSuper()?N.linkCorto.trim():'',voto:N.voto||val('ne_voto'),direccion:String(N.direccion||'').trim(),pais:N.pais||'UY',depto:String(N.depto||'').trim(),barrio:String(N.barrio||'').trim(),municipio:N.municipio||'',ccz:N.ccz||''}).then(r=>{if(r.misEdificios)S.misEdificios=r.misEdificios;
       const b=N.linkCorto.trim().replace(/\/[^\/]*$/,'');if(b)ls.set(LCK,b);
-      S.edificios=r.edificios||S.edificios;S.admins=r.admins||S.admins;S.nuevoEd=nuevoEdVacio();S.sync='Edificio creado';cargar(S.token)})
+      S.edificios=r.edificios||S.edificios;S.admins=r.admins||S.admins;S.nuevoEd=nuevoEdVacio();S.edVer='eds';S.sync='Edificio creado';cargar(S.token)})
     .catch(e=>{N.creando=false;N.error=msgErr(e);render()})},
   admGenerar:u=>{const a=S.admins.find(x=>x.usuario===u);if(!a)return;
     if(a.tieneClave&&!confirm('¿Generar una clave nueva para '+u+'? La anterior deja de funcionar.'))return;
@@ -7754,7 +7784,8 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(k==='prov'&&esAdmin()){const p=S.proveedores.find(x=>x.clave===t.dataset.id);if(p){p.mensual=t.checked;render();guardarP()}}
   else if(k==='provTel'&&esAdmin()){const p=S.proveedores.find(x=>x.clave===t.dataset.id);if(p){p.telefono=t.value.trim();render();guardarP()}}
   else if(k==='anio'){if(t.value){S.periodo={modo:'anio',anio:+t.value};render()}}
-  else if(k==='edPais'){S.edPais=t.value;render();if(t.id==='edpick_pais')setTimeout(()=>{const i=document.getElementById('edpick_q');if(i)i.focus()},30)}
+  else if(k==='edFil'){(S.edFil=S.edFil||{})[t.dataset.k]=t.value;edFilAjustar(ED_FIL.indexOf(t.dataset.k));render();const f=document.getElementById(t.id);if(f)f.focus()}
+  else if(k==='edPais'){S.edPais=t.value;edFilAjustar(-1);render();if(t.id==='edpick_pais')setTimeout(()=>{const i=document.getElementById('edpick_q');if(i)i.focus()},30)}
   else if(k==='recMonto'&&esAdmin()){S.sync='Guardando...';pintarSync();api('recEditar',S.token,t.dataset.id,{monto:t.value}).then(r=>recAplicar(r)).catch(errorServidor)}
   else if(k==='carpeta'&&esAdmin()){S.carpetas=Object.assign({},S.carpetas,{[S.mes]:t.value.trim()});render();S.sync='Guardando...';pintarSync();api('guardarCarpetas',S.token,S.carpetas).then(()=>{S.sync='Guardado';pintarSync()}).catch(errorServidor)}
   else if(k==='u'&&puedeAptos()){let v=t.type==='checkbox'?t.checked:t.value.trim();if(t.dataset.k==='coef'||t.dataset.k==='m2'){const n=parseMonto(v);v=n==null?'':n}updU(t.dataset.id,{[t.dataset.k]:v})}
@@ -7816,7 +7847,8 @@ document.addEventListener('focusout',e=>{const t=e.target;if(t.classList&&t.clas
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='vc_q'){const n=filtrarLista(document.getElementById('vc_l'),t.value,'.vc-i'),c=document.getElementById('vc_n');if(c)c.textContent=t.value.trim()?n+' coinciden':'';if(S.modal&&S.modal.tipo==='vc')S.modal.q=t.value}
   if(t.id==='edpick_q'){const l=document.getElementById('edpick_l'),n=filtrarLista(l,t.value,'.edpick-i'),c=document.getElementById('edpick_n'),v=document.getElementById('edpick_v');if(c)c.textContent=n+' de '+l.children.length;if(v)v.hidden=n>0;return}
-  if(t.id==='edf_q'){const n=filtrarLista(document.getElementById('edf_l'),t.value,'.ed-card'),c=document.getElementById('edf_n');if(c)c.textContent=t.value.trim()?n+' de '+S.edificios.filter(edPaisOk).length:'';return}
+  if(t.id==='edf_q'){const n=filtrarLista(document.getElementById('edf_l'),t.value,'.ed-card'),c=document.getElementById('edf_n');S.edQ=t.value;if(c)c.textContent=edCuenta(n);return}
+  if(t.id==='adm_q'){S.admQ=t.value;filtrarLista(document.getElementById('adm_l'),t.value,'.adm-card');return}
   if(t.classList&&t.classList.contains('tel-n')){const w=t.closest('.telc');telSync(w);w.querySelector('.tel-m').innerHTML='';return}
   if(t.classList&&t.classList.contains('mail-n')){const w=t.closest('.mailc');if(w)w.querySelector('.tel-m').innerHTML='';}
   if(t.classList&&t.classList.contains('doc-n')){const w=t.closest('.docc');docSync(w,false);w.querySelector('.tel-m').innerHTML='';return}
