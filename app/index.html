@@ -542,7 +542,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=89; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=90; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -621,7 +621,7 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 // v83: en la ventana "Ver como" se apagan los botones que hacen algo (lista sacada del código: acciones que terminan llamando a
 // una función del servidor que escribe; la prueba sim/vc2 la vuelve a calcular y avisa si cambió) y los campos de los formularios.
 // Quedan activos la navegación, los filtros, los buscadores y los selectores de mes, para poder mirar todo.
-const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
+const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar empIaOk empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
 const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
@@ -5001,7 +5001,7 @@ const PROCESOS=[
   {id:'entra',q:'p',n:'Entra a Tu Edificio al Día',d:'En la app o en la web toca «Avisar que pagué». También puede mandarlo por WhatsApp al número de Tu Edificio al Día.',fn:['acc:pagoAvisar','waPagoArchivo_']},
   {id:'sube',q:'p',n:'Sube el comprobante',d:'Una foto o un PDF de hasta 8 MB. En la app es opcional: sin comprobante, completa los datos a mano.',fn:['gcAvArchivo','gcAvisoFormV']},
   {id:'lee',q:'s',n:'Lee la foto o el PDF',d:'Con inteligencia artificial busca importe, moneda, fecha, medio, número de operación y cuenta de destino. Lo que no se lee bien queda vacío: no lo adivina.',fn:['gcLeerComprobante','pgLeer_','pgCuenta_']},
-  {id:'pudo',t:'dec',q:'s',n:'¿Se pudo leer bien?',d:'Si no se pudo leer, o faltó algún dato, sigue por el ingreso manual. Si el archivo no parece un comprobante, avisa para que elija otro.'},
+  {id:'pudo',t:'dec',q:'s',n:'¿Se pudo leer bien?',d:'Si no se pudo leer, faltó algún dato o el edificio llegó a su tope de IA del mes, sigue por el ingreso manual. Si el archivo no parece un comprobante, avisa para que elija otro.'},
   {id:'carga',q:'s',x:-1,k:'6',n:'Carga los datos de la transferencia',d:'Completa el formulario. Avisa si la cuenta de destino no es del edificio o si ese pago ya estaba avisado (por WhatsApp, un pago repetido no se avisa de nuevo).',fn:['gcLeidoTxt','pgRepetido_']},
   {id:'mano',q:'p',x:1,k:'6',n:'Ingresa los datos a mano',s:'Adjunta igual la foto o el PDF',d:'Aunque el sistema no pueda leer el archivo, o lo lea mal, la foto o el PDF se adjunta igual al aviso y la administración lo ve. El propietario escribe la fecha, el importe y los demás datos. Por WhatsApp, el asistente le pregunta el importe y la fecha.',fn:['pgSeguir_']},
   {id:'revisa',q:'p',k:'7',n:'Revisa y corrige',d:'Cambia lo que haya quedado mal: fecha, importe, medio, cuenta o referencia. Por WhatsApp corrige el importe y la fecha.',fn:['pgResumen_','waPagoTexto_']},
@@ -5013,7 +5013,7 @@ const PROCESOS=[
   {id:'rech',q:'s',x:1,k:'11',n:'Avisa el rechazo y el motivo',d:'Por ejemplo: importe incorrecto, cuenta incorrecta o el dinero no llegó. El propietario puede avisar de nuevo, y ese aviso lleva otro número.',fn:['gcAvisoResolver']},
   {id:'ok',t:'ok',x:-1,n:'Pago confirmado'},{id:'mal',t:'mal',x:1,n:'Pago no confirmado'}],
  fl:['ini>banco','banco>dep','dep>entra','entra>sube','sube>lee','lee>pudo','pudo>carga|sí|si','pudo>mano|no|no','carga>revisa','mano>revisa','revisa>envia','envia>num','num>verif','verif>bien','bien>conf|sí|si','bien>rech|no|no','conf>ok','rech>mal','mal>entra|avisa de nuevo|vuelve'],
- hist:[['v88','23/12/2026','Primera versión del diagrama, con el número de trámite y la lectura del comprobante.']]},
+ hist:[['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama, con el número de trámite y la lectura del comprobante.']]},
 {id:'reserva',n:'Reserva de un espacio común',res:'Barbacoa, salón, cancha: desde que la unidad elige el día hasta que queda confirmada.',v:'reservas',mod:'reservas',para:'todos',req:'reservas',
  pasos:[
   {id:'elige',q:'p',n:'Elige espacio, día y horario',d:'En Comunidad → Reservas o por WhatsApp. Ve qué horarios ya están ocupados.',fn:['reservas']},
@@ -5056,7 +5056,7 @@ const PROCESOS=[
 {id:'factura',n:'Factura de un proveedor',res:'Desde que llega la factura hasta que queda pagada y con comprobante.',v:'panel',mod:'facturas',para:'lector',
  pasos:[
   {id:'sube',q:'a',n:'Sube la factura',d:'Panel → Nueva factura: el PDF o la foto.',fn:['analizarFactura']},
-  {id:'lee',q:'s',n:'Lee los datos',d:'Proveedor, RUT, número, importe, vencimiento, mes y rubro. Avisa si la factura ya estaba cargada.',fn:['analizarFactura','analizarConClaude_']},
+  {id:'lee',q:'s',n:'Lee los datos',d:'Proveedor, RUT, número, importe, vencimiento, mes y rubro. Avisa si la factura ya estaba cargada. Si el edificio llegó a su tope de IA del mes, usa la lectura simple de texto o se completa a mano.',fn:['analizarFactura','analizarConClaude_']},
   {id:'una',t:'dec',q:'s',n:'¿Hay una sola factura?',d:'Cada archivo tiene que traer una sola factura.',fn:['comprobantesDetectados_']},
   {id:'var',q:'s',x:2,k:'3',n:'Pide subirlas de a una',d:'Muestra cuáles encontró y no carga ninguna.',fn:['analizarFactura']},
   {id:'rev',q:'a',k:'3',n:'Revisa y guarda',s:'Queda por autorizar',d:'Corrige lo que haga falta. El archivo se guarda en la carpeta del mes y el proveedor nuevo se da de alta solo.',fn:['guardarFactura','registrarProveedor_']},
@@ -5065,7 +5065,7 @@ const PROCESOS=[
   {id:'comp',q:'a',k:'6',n:'Marca el comprobante',d:'Indica que el comprobante del pago ya está en la carpeta del mes.',fn:['acc:comprobante']},
   {id:'ok',t:'ok',n:'Factura completa'}],
  fl:['ini>sube','sube>lee','lee>una','una>rev|sí|si','una>var|no|no','var>sube|sube de nuevo|vuelve','rev>aut','aut>pag','pag>comp','comp>ok'],
- hist:[['v88','23/12/2026','Primera versión del diagrama.']]}
+ hist:[['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama.']]}
 ];
 // PROCESOS-FIN
 const PROC_Q={p:'Propietario',s:'Sistema',a:'Administración',g:'Portería',v:'Visita'};
@@ -5579,6 +5579,19 @@ function miEmpCargar(ref){const X=S.emp||(S.emp={});X.cargando=true;X.error='';r
   api('empresaPanel',S.token,!!ref).then(d=>{X.cargando=false;X.d=d;render()}).catch(e=>{X.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.error=msgErr(e);render()})}
 const empN=(n,m)=>(m==='UYU'?'$ ':m==='EUR'?'€ ':'US$ ')+Number(n||0).toLocaleString('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2});
 const empF=f=>f?f.split('-').reverse().join('/'):'—';
+// Uso de IA por edificio (UsoIA.gs, v90)
+function empIaV(ia){if(!ia)return'';const X=S.emp,m=ia.meses.includes(X.iaMes)?X.iaMes:ia.meses[0],act=m===ia.meses[0],us=n=>n>0&&n<.01?'menos de US$ 0,01':empN(n);
+  const l=ia.edificios.map(e=>{const f=Object.entries(e.uso[m]||{}).sort((a,b)=>b[1][3]-a[1][3]);return Object.assign({},e,{f,usos:f.reduce((s,x)=>s+x[1][0],0),usd:f.reduce((s,x)=>s+x[1][3],0)})}).sort((a,b)=>b.usd-a.usd||a.nombre.localeCompare(b.nombre)),T=l.reduce((s,e)=>s+e.usd,0);
+  return`<section class="stack-sm"><h2 style="margin:0">Uso de IA por edificio</h2>
+    <p class="small muted">Costo estimado con los precios de lista de Claude, desde el 23/12/2026. Al llegar al tope del mes, la IA queda en pausa en ese edificio hasta el día 1 y los datos se cargan a mano. Te aviso al 80 % y al llegar. Tope 0 = sin IA.</p>
+    <div class="row" style="gap:12px;align-items:flex-end;flex-wrap:wrap"><div class="seg" role="group" aria-label="Mes">${ia.meses.map(k=>`<button class="${k===m?'on':''}" data-act="empIaMes" data-id="${k}" aria-pressed="${k===m}">${esc(mesLabel(k))}</button>`).join('')}</div>
+      <div class="field" style="max-width:190px"><label for="ia_t_def">Tope general (US$ por mes)</label><input id="ia_t_def" class="input num" inputmode="decimal" value="${esc(String(ia.def).replace('.',','))}"></div><button class="btn btn-secondary" data-act="empIaOk" data-id="def">Guardar</button></div>
+    <div class="scroll"><table class="table" style="min-width:720px"><thead><tr><th>Edificio</th><th class="r">Usos</th><th class="r">Costo</th><th style="min-width:150px">${act?'Del tope':''}</th><th>Tope propio (US$)</th></tr></thead><tbody>
+    ${l.map(e=>{const pc=e.tope?Math.min(100,Math.round(e.usd/e.tope*100)):0,ab=X.iaAb===e.id;return`<tr><td>${e.f.length?`<button class="btn btn-ghost small" style="padding-left:0" data-act="empIaVer" data-id="${esc(e.id)}" aria-expanded="${ab}">${ab?'&#9662;':'&#9656;'} ${esc(e.nombre)}</button>`:esc(e.nombre)}</td><td class="r num">${e.usos}</td><td class="r num">${us(e.usd)}</td>
+      <td>${!act||e.id==='-'?'':!e.tope?'<span class="tag tag-outline">Sin IA</span>':`<div class="small nw">${pc} % de ${empN(e.tope)}</div><div style="height:8px;background:var(--div);border-radius:2px;overflow:hidden"><div style="height:100%;width:${pc}%;background:${pc>=100?'#c62828':pc>=80?'#f5923e':'var(--accent)'}"></div></div>`}</td>
+      <td class="nw">${e.id==='-'?'':`<input id="ia_t_${esc(e.id)}" class="input num" style="width:80px;display:inline-block" inputmode="decimal" value="${e.propio?esc(String(e.tope).replace('.',',')):''}" placeholder="${esc(String(ia.def).replace('.',','))}" aria-label="Tope de ${esc(e.nombre)}"><button class="btn btn-ghost small" data-act="empIaOk" data-id="${esc(e.id)}">Guardar</button>`}</td></tr>
+      ${ab?e.f.map(([k,v])=>`<tr class="small"><td style="padding-left:28px" class="muted">${esc(ia.fn[k]||k)}</td><td class="r num">${v[0]}</td><td class="r num">${us(v[3])}</td><td colspan="2" class="muted">${us(v[3]/v[0])} por uso</td></tr>`).join(''):''}`}).join('')}
+    <tr><td style="font-weight:600">Total</td><td class="r num" style="font-weight:600">${l.reduce((s,e)=>s+e.usos,0)}</td><td class="r num" style="font-weight:600">${us(T)}</td><td></td><td></td></tr></tbody></table></div></section>`}
 function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(()=>miEmpCargar(false),0);
   const cab=`<header class="stack-sm"><div class="kicker">Sistema · solo superusuario</div><h1>Mi empresa</h1>
     <p class="muted small" style="margin:0">${d?'Actualizado '+esc(d.actualizado)+(d.semanal?' · resumen por mail y al celular los lunes a las 8':''):'Cargando...'}
@@ -5592,8 +5605,8 @@ function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.err
     ${(t.items||[]).length?`<table class="table small" style="margin-top:6px"><tbody>${t.items.map(x=>`<tr><td>${esc(x.desc)}</td><td class="r">${esc(String(x.cant))}</td><td class="r">${empN(x.usd)}</td></tr>`).join('')}</tbody></table>`:''}`;
   const cl=c.fuente==='anthropic'?`<div style="font-size:28px;font-weight:800">${empN(c.saldo)}</div><div class="muted small">saldo estimado de ${empN(c.credito)} cargados el ${empF(c.desde)}</div>
     <p style="margin:6px 0 0">Esta semana: <b>${empN(c.semana)}</b> · este mes: <b>${empN(c.mes)}</b></p>`
-    :`<div style="font-size:28px;font-weight:800">${empN(c.asistente?c.asistente.usd:0)}</div><div class="muted small">asistente este mes (estimado) · ${c.asistente?c.asistente.preguntas:0} preguntas</div>
-    <p class="small" style="margin:6px 0 0">${c.error?`<span class="err">${esc(c.error)}</span><br>`:''}Es solo el asistente: no incluye la lectura de facturas y documentos. Para ver el gasto real y el saldo, creá una <b>clave de administración</b> en la consola de Claude (Settings → Admin keys) y cargala en Propiedades del script como <code>ANTHROPIC_ADMIN_KEY</code>.</p>`;
+    :`<div style="font-size:28px;font-weight:800">${empN(c.asistente?c.asistente.usd:0)}</div><div class="muted small">este mes, estimado · ${pl(c.asistente?c.asistente.usos:0,'uso','usos')}</div>
+    <p class="small" style="margin:6px 0 0">${c.error?`<span class="err">${esc(c.error)}</span><br>`:''}El detalle por edificio está más abajo. Para ver el gasto real y el saldo, creá una <b>clave de administración</b> en la consola de Claude (Settings → Admin keys) y cargala en Propiedades del script como <code>ANTHROPIC_ADMIN_KEY</code>.</p>`;
   const col={vencido:'#c0392b',pronto:'#d98c00',ok:'#229a48',hecho:'#8a8f98','sin fecha':'#8a8f98'};
   const vf=X.vf,pf=X.pf;
   const vForm=vf?`<div class="stack-sm" style="padding:12px;border:1px solid var(--div);border-radius:6px"><div class="grid2">
@@ -5621,7 +5634,7 @@ function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.err
     <div class="scroll"><table class="table" style="min-width:640px"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Concepto</th><th class="r">Monto</th><th></th></tr></thead><tbody>
     ${(d.pagos||[]).length?d.pagos.map(p=>`<tr><td>${empF(p.fecha)}</td><td>${esc(p.proveedor)}</td><td>${esc(p.concepto)}${p.comprobante?` · <a href="${esc(p.comprobante)}" target="_blank" rel="noopener">comprobante</a>`:''}${p.nota?`<div class="sub">${esc(p.nota)}</div>`:''}</td><td class="r">${empN(p.monto,p.moneda)}</td>
       <td class="r"><button class="btn btn-ghost small" data-act="empPagoEd" data-id="${esc(p.id)}">Editar</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">Todavía no hay pagos cargados.</td></tr>'}</tbody></table></div></section>`;
-  return cab+`<div class="row" style="gap:14px;flex-wrap:wrap;align-items:stretch">${tarj('Twilio · WhatsApp',tw,'#25d366')}${tarj('Claude · IA',cl,'#d97757')}</div>`+venc+pagos}
+  return cab+`<div class="row" style="gap:14px;flex-wrap:wrap;align-items:stretch">${tarj('Twilio · WhatsApp',tw,'#25d366')}${tarj('Claude · IA',cl,'#d97757')}</div>`+venc+empIaV(d.ia)+pagos}
 // ---------- Ver como (v82): soporte del superusuario, solo lectura ----------
 // El superusuario elige una copropiedad y a quién mirar; se abre una ventana aparte con una sesión de solo lectura (30 min).
 // El servidor rechaza todo lo que cambia datos (VerComo.gs); acá además se cortan esas llamadas antes de salir.
@@ -5677,6 +5690,9 @@ const ACT_VC={
 };
 const ACT_EMP={
   empRef:()=>miEmpCargar(true),
+  empIaMes:m=>{S.emp.iaMes=m;render()},
+  empIaVer:id=>{const X=S.emp;X.iaAb=X.iaAb===id?'':id;render()},
+  empIaOk:id=>{const X=S.emp,v=val('ia_t_'+(id||'def'));X.error='';X.aviso='';api('empresaIaTope',S.token,id==='def'?'':id,v).then(r=>{X.d=r;X.aviso='Tope guardado.';render()}).catch(e=>{X.error=msgErr(e);render()})},
   empVencNuevo:()=>{S.emp.vf={aviso:30};render();setTimeout(()=>{const e=document.getElementById('ev_n');e&&e.focus()},0)},
   empVencEd:id=>{const v=(S.emp.d.venc||[]).find(z=>z.id===id);if(v){S.emp.vf=Object.assign({},v);render()}},
   empVencX:()=>{S.emp.vf=null;render()},
