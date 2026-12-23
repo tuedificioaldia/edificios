@@ -517,13 +517,30 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 .prog-b{height:4px;background:rgba(255,255,255,.12)}.prog-b>i{display:block;height:100%;width:0;background:#2da44e;transition:width .35s ease-out}.prog.err .prog-b>i{background:#d1242f}
 @keyframes progGira{to{transform:rotate(360deg)}}@keyframes progIn{from{opacity:0;transform:translateY(-6px)}}
 @media print{.prog-wrap{display:none}}
+/* Procesos con diagrama (v88) */
+.pr-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.pr-lista button{font:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:left;color:var(--text);background:var(--surface);border:1px solid var(--div);border-radius:3px;padding:11px 13px;cursor:pointer}.pr-lista button:hover{border-color:var(--accent)}.pr-lista button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.pr-g{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}@media (max-width:980px){.pr-g{grid-template-columns:minmax(0,1fr)}}
+.pr-marco{border:1px solid var(--div);border-radius:4px;background:var(--bg);position:relative;min-width:0}.pr-marco.full{position:fixed;inset:0;z-index:70;border:0;border-radius:0;display:flex;flex-direction:column}
+.pr-barra{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--div)}.pr-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.pr-ley span{display:inline-flex;align-items:center;gap:6px}.pr-ley i{width:12px;height:12px;border-radius:2px;background:var(--q);display:block}
+.pr-scroll{overflow:auto;padding:18px 12px}.pr-marco.full .pr-scroll{flex:1}
+.pr-caja{margin:0 auto;overflow:hidden}.pr-dib{position:relative;transform-origin:0 0}.pr-dib svg{position:absolute;inset:0;overflow:visible}
+.q-p{--q:var(--accent)}.q-s{--q:#7a5cc4}.q-a{--q:var(--verde)}.q-g{--q:var(--m700)}.q-v{--q:#7d7774}.pr-g .dec{--q:var(--naranja)}html[data-theme="dark"] .q-s{--q:#a78bfa}
+.pr-n{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;font-family:inherit;color:var(--text);text-align:left;padding:4px 10px 4px 13px;border:1px solid var(--q,var(--div));border-left-width:4px;border-radius:4px;background:color-mix(in srgb,var(--q) 9%,var(--bg));cursor:pointer;line-height:1.2}
+.pr-n b{font-size:14px;font-weight:600}.pr-n span{font-size:12px;color:var(--muted)}.pr-n:hover{background:color-mix(in srgb,var(--q) 17%,var(--bg))}.pr-n.on{box-shadow:0 0 0 2px var(--q)}
+.pr-n.dec{border-left-width:1px;border-radius:24px;text-align:center;align-items:center;padding:4px 12px}
+.pr-n.fin{border:1px solid var(--q);border-radius:20px;align-items:center;text-align:center;padding:2px 10px;cursor:default;--q:var(--n800)}.pr-n.fin.ok{--q:var(--verde)}.pr-n.fin.mal{--q:var(--rojo)}
+.pr-l{fill:none;stroke:var(--c);stroke-width:1.5}.pr-f{fill:var(--c)}.pr-l.nr,.pr-f.nr{--c:color-mix(in srgb,var(--text) 55%,var(--bg))}.pr-l.si,.pr-f.si,.pr-e.si{--c:var(--verde)}.pr-l.no,.pr-f.no,.pr-e.no{--c:var(--rojo)}.pr-l.vu,.pr-f.vu,.pr-e.vu{--c:var(--naranja)}.pr-l.no,.pr-l.vu{stroke-dasharray:5 4}
+.pr-e{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;line-height:1.2;color:var(--c,var(--text));background:var(--bg);padding:1px 6px;white-space:nowrap}.pr-e.vu{writing-mode:vertical-rl;transform:translate(-50%,-50%) rotate(180deg);padding:6px 1px}
+.pr-det{position:sticky;bottom:0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--div);background:var(--surface)}.pr-det[hidden]{display:none}.pr-det p{margin-top:4px;max-width:68ch}
+.pr-pasos{display:flex;flex-direction:column}.pr-p{display:grid;grid-template-columns:28px 1fr;gap:12px;text-align:left;font:inherit;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--div);padding:11px 6px;cursor:pointer}.pr-p:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}.pr-p.on{background:var(--a100)}.pr-p .k{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--bg);background:var(--q)}.pr-p .d{display:block;font-size:14px;line-height:1.45;margin-top:4px}
+@media print{.pr-g{display:block}.pr-marco{border:0}.pr-det{display:none}}
 </style>
 </head>
 <body>
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=86; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=88; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -606,7 +623,7 @@ const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar ap
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
 const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais'.split(' '));
-const VC_LEER_CLI={};('datos cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios informeComision informeComisionPdf encuestas encuestaFilas encuestaLote').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
+const VC_LEER_CLI={};('datos cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf gcConstanciaPdf gcBuscarNumero googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios informeComision informeComisionPdf encuestas encuestaFilas encuestaLote').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
 // Tema: el del usuario (guardado en la planilla); antes de ingresar, el último usado en este navegador.
 const TK='cuentas-edificio-tema',TEMAS=[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']];
 const mqDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
@@ -824,6 +841,7 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   if(esSuper())t.push(['facturacion','Facturación']);
   if(esSuper())t.push(['idioma','Idioma del sistema']);
   if(S.op&&S.op.dev)t.push(['opiniones','Opiniones y comentarios']);
+  if(S.yo&&S.ed)t.push(['procesos','Procesos']);
   t.push(['ayuda','Ayuda']);
   return t.filter(([k])=>permMod(TAB_MOD[k])!=='n')}
 // Pantalla de inicio: el Panel; si la persona del equipo no tiene acceso a facturas (ej. portería), la primera sección que sí tiene.
@@ -1087,7 +1105,7 @@ function navV(c){
   </div></nav>`}
 // Menú: Panel a la vista y el resto en grupos desplegables (un grupo con una sola sección se muestra como botón directo).
 const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','encuestas','reclamos','reservas','paquetes','visitas','porteria','contactos']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['miplata','cobrar','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
-  ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','miempresa','facturacion','referidos','importar','auditoria','idioma','opiniones','ayuda']]];
+  ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','miempresa','facturacion','referidos','importar','auditoria','idioma','opiniones','procesos','ayuda']]];
 function menuV(tabs){const lab={};tabs.forEach(([k,l])=>lab[k]=l);const usados={};
   const btn=k=>{usados[k]=1;return`<button class="${S.vista===k?'on':''}" data-act="tab" data-id="${k}">${esc(lab[k])}</button>`};
   let h=(lab.panel?btn('panel'):'')+(lab.general?btn('general'):'');
@@ -1113,7 +1131,7 @@ function usuarioMenuV(){const y=S.yo,nom=y.nombre||(esUnidad(y.usuario)?'Apto '+
 // ---------- opiniones (me gusta / no me gusta) y comentarios al desarrollador ----------
 // Cada usuario marca si la página le sirve; solo el desarrollador (propiedad DESARROLLADOR del script) ve los resultados.
 const PAG_OP={panel:'Panel del mes',informe:'Informe del mes',totales:'Totales',asambleas:'Asambleas',presupuestos:'Presupuestos',saldos:'Saldos BROU',cotizacion:'Cotización del dólar',
-  proveedores:'Proveedores',cierres:'Cierres',personal:'Personal',pendientes:'Pendientes',apartamentos:'Apartamentos',amenities:'Amenities',reparto:'Reparto por apartamento',planos:'Planos',gastos:'Gastos comunes',comunicados:'Comunicados',encuestas:'Encuestas',reclamos:'Reclamos',reservas:'Reservas',importar:'Importar datos',auditoria:'Auditoría',edificios:'Copropiedades',ayuda:'Ayuda'};
+  proveedores:'Proveedores',cierres:'Cierres',personal:'Personal',pendientes:'Pendientes',apartamentos:'Apartamentos',amenities:'Amenities',reparto:'Reparto por apartamento',planos:'Planos',gastos:'Gastos comunes',comunicados:'Comunicados',encuestas:'Encuestas',reclamos:'Reclamos',reservas:'Reservas',importar:'Importar datos',auditoria:'Auditoría',edificios:'Copropiedades',procesos:'Procesos',ayuda:'Ayuda'};
 function cargarOpinion(){if(S.op&&S.op.cargado)return;S.op=Object.assign({votos:{}},S.op||{},{cargado:true});
   api('miOpinion',S.token).then(r=>{S.op=Object.assign({cargado:true},r||{});if(!S.modal)render()}).catch(()=>{})}
 function opinionV(v){if(!PAG_OP[v]||!S.op)return '';const o=S.op.votos[v]||{},F=S.opForm&&S.opForm.pag===v?S.opForm:null;
@@ -2995,7 +3013,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   else if(VCW&&!S.yo)h=vcFinV();
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
-    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='encuestas'?encuestasV():S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?'<main class="wrap">'+contactosV()+'</main>':S.vista==='miplata'?'<main class="wrap">'+miPlataV()+'</main>':S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
+    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='informe'?informeV(c):S.vista==='encuestas'?encuestasV():S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='procesos'?procesosV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?'<main class="wrap">'+contactosV()+'</main>':S.vista==='miplata'?'<main class="wrap">'+miPlataV()+'</main>':S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?miEmpresaV():S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoCmV()+avisoEncV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   if(VCW&&S.yo&&!S.cargando)h=vcBarraV()+h;
   const foco=focoActual();
@@ -3399,7 +3417,7 @@ function ayudaV(){
     ['¿Tengo que poner la clave cada vez?','No: al ingresar dejá marcado “Recordar este dispositivo” y en ese celular o computadora entrás directo durante 30 días. Para olvidarlo, usá Cerrar sesión. Si cambiás la clave, hay que volver a ingresarla.'],
     ['¿Desde dónde entro?','Desde el link de tu edificio que te mandó el administrador. Guardalo en favoritos o en la pantalla de inicio del celular.'],
     ['No veo alguna sección','Cada usuario ve lo que le corresponde. Si sos de la comisión y no ves Saldos o Cierres, pedile al administrador que te sume a la comisión.'],
-    ['¿Cómo pago los gastos comunes?','En Finanzas → Mis gastos comunes está “Cómo pagar”: el link de pago en línea (si la administración lo configuró) o la cuenta para transferir. Poné la referencia GC y tu número de unidad en el concepto. Después tocá “Avisar que pagué” y adjuntá el comprobante; cuando la administración lo confirma, te llega un mail y podés descargar el recibo.'],
+    ['¿Cómo pago los gastos comunes?','En Finanzas → Mis gastos comunes está “Cómo pagar”: el link de pago en línea (si la administración lo configuró) o la cuenta para transferir. Poné la referencia GC y tu número de unidad en el concepto. Después tocá “Avisar que pagué” y elegí la foto o el PDF del comprobante: el sistema lo lee y completa los datos. Te da un número de referencia (por ejemplo 20263012) por si tenés que reclamar; cuando la administración lo confirma, te llega un mail y podés descargar el recibo con el mismo número.'],
     ['¿Cómo hago un reclamo?','Comunidad → Reclamos → Nuevo reclamo. Contá qué pasa y, si querés, agregá una foto. La administración te responde ahí mismo y te avisa por mail.'],
     ['¿Cómo reservo la barbacoa o el salón?','Comunidad → Reservas. Elegí el espacio, el día y el horario: ves qué horarios ya están ocupados. Si el espacio tiene costo, se suma a los gastos comunes de ese mes. Podés cancelar tu reserva desde la misma lista.'],
     ['¿Se puede instalar como app?','Sí. Abrí el link corto de tu edificio y, en Android, tocá “Instalar aplicación” (o menú ⋮ → Agregar a la pantalla principal); en iPhone, Compartir → Agregar a inicio. El ícono abre directo tu edificio.']];
@@ -4618,6 +4636,7 @@ function gcCobV(d,adm){const U=!!d.usd,l=d.saldos.filter(s=>s.activa||Math.abs(s
   return`<section class="stats"><div class="stat"><div class="muted small">Deuda total</div><div class="v">${money(deuda)}</div><div class="muted small">${pl(deben,UN().s+' debe',UN().p+' deben')}</div></div>
     ${U?`<div class="stat"><div class="muted small">Deuda en dólares</div><div class="v">${money(deudaU,'USD')}</div><div class="muted small">${pl(debenU,UN().s+' debe',UN().p+' deben')}</div></div>`:''}
     <div class="stat"><div class="muted small">Cobrado (total)</div><div class="v">${money(pU.reduce((a,p)=>a+p.monto,0))}</div><div class="muted small">${pl(pU.length,'pago','pagos')}${pD.length?' · '+money(pD.reduce((a,p)=>a+p.monto,0),'USD')+' en '+pl(pD.length,'pago','pagos'):''}</div></div></section>
+  ${gcBuscarV(d)}
   ${gcAvisosPendV(d,adm)}
   <section class="stack-sm"><div class="row" style="gap:8px"><h3 style="margin-right:auto">Saldo por ${UN().s}</h3>${adm?'<button class="btn btn-primary" data-act="gcPagoNuevo">Registrar pago</button>':''}</div>
     <div class="scroll"><table class="table" style="min-width:620px"><thead><tr><th>${esc(UN().S)}</th><th class="r">Cuotas emitidas</th><th class="r">Pagos</th><th class="r">Saldo</th>${U?'<th class="r">Saldo en US$</th>':''}<th></th></tr></thead><tbody>
@@ -4625,7 +4644,7 @@ function gcCobV(d,adm){const U=!!d.usd,l=d.saldos.filter(s=>s.activa||Math.abs(s
       <td class="r nw">${adm?`<button class="btn btn-ghost small" data-act="gcPagoNuevo" data-id="${esc(s.unidad)}">Pago</button>`:''}<button class="btn btn-ghost small" data-act="gcVerCuenta" data-id="${esc(s.unidad)}">Cuenta</button></td></tr>`).join('')}
     </tbody></table></div></section>
   <section class="stack-sm"><h3>Pagos registrados</h3>${d.pagos.length?`<div class="scroll"><table class="table" style="min-width:680px"><thead><tr><th>Fecha</th><th>${esc(UN().S)}</th><th>Medio</th><th class="r">Monto</th><th></th></tr></thead><tbody>
-    ${d.pagos.map(p=>`<tr><td class="nw">${fUy(p.fecha)}</td><td style="font-weight:600">${esc(p.unidad)}</td><td class="small">${esc([p.medio,p.referencia].filter(Boolean).join(' · '))}${gcOrigenTag(p)}${p.nota?`<div class="sub">${esc(p.nota)}</div>`:''}</td><td class="r num">${money(p.monto,p.moneda)}</td>
+    ${d.pagos.map(p=>`<tr><td class="nw">${fUy(p.fecha)}</td><td style="font-weight:600">${esc(p.unidad)}</td><td class="small">${esc([p.medio,p.referencia].filter(Boolean).join(' · '))}${gcOrigenTag(p)}${gcNroSub(p)}${p.nota?`<div class="sub">${esc(p.nota)}</div>`:''}</td><td class="r num">${money(p.monto,p.moneda)}</td>
       <td class="r nw"><button class="btn btn-ghost small" data-act="gcRecibo" data-id="${esc(p.id)}">Recibo</button>${adm?`<button class="btn btn-ghost small" data-act="gcPagoEditar" data-id="${esc(p.id)}">Editar</button><button class="btn btn-ghost small" data-act="gcPagoElim" data-id="${esc(p.id)}" style="color:var(--m700)">Eliminar</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Todavía no hay pagos registrados.</p>'}</section>`}
 function gcPagoV(d){const F=S.gc.pago;
   return`<div class="backdrop"><div class="dialog" style="width:min(560px,100%)">
@@ -4643,13 +4662,13 @@ function gcCuentaTablaV(c){return`<section class="stats"><div class="stat"><div 
     ${c.m2?`<div class="stat"><div class="muted small">Metros cuadrados</div><div class="v">${String(c.m2).replace('.',',')} m²</div></div>`:''}${c.coef!==''&&c.coef!=null?`<div class="stat"><div class="muted small">Porcentaje</div><div class="v">${String(c.coef).replace('.',',')} %</div></div>`:''}</section>
   <section class="stack-sm"><h3>Cuotas</h3>${c.cuotas.length?c.cuotas.map(q=>`<details class="gc-q"><summary><span style="font-weight:600">${q.mes==='0000-00'?'Saldo inicial':'Gastos de '+esc(mesLabel(q.mes).toLowerCase())}</span><span class="muted small">${q.mes==='0000-00'?'al '+fUy(q.vence):'vence el '+fUy(q.vence)}</span><span class="num" style="margin-left:auto;font-weight:600">${money(q.total)}</span></summary>
     <table class="table"><tbody>${q.partes.map(p=>`<tr><td class="small">${esc(p.concepto)}</td><td class="r num small">${money(p.monto)}</td></tr>`).join('')}</tbody></table></details>`).join(''):'<p class="muted">Todavía no hay cuotas emitidas.</p>'}</section>
-  <section class="stack-sm"><h3>Pagos</h3>${c.pagos.length?`<table class="table"><tbody>${c.pagos.map(p=>`<tr><td class="nw">${fUy(p.fecha)}</td><td class="small">${esc([p.medio,p.referencia].filter(Boolean).join(' · '))}</td><td class="r num">${money(p.monto)}</td><td class="r noprint"><button class="btn btn-ghost small" data-act="gcRecibo" data-id="${esc(p.id)}">Recibo</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Sin pagos registrados.</p>'}</section>${gcCuentaUsdV(c)}`}
+  <section class="stack-sm"><h3>Pagos</h3>${c.pagos.length?`<table class="table"><tbody>${c.pagos.map(p=>`<tr><td class="nw">${fUy(p.fecha)}</td><td class="small">${esc([p.medio,p.referencia].filter(Boolean).join(' · '))}${gcNroSub(p)}</td><td class="r num">${money(p.monto)}</td><td class="r noprint"><button class="btn btn-ghost small" data-act="gcRecibo" data-id="${esc(p.id)}">Recibo</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Sin pagos registrados.</p>'}</section>${gcCuentaUsdV(c)}`}
 // Cuenta en dólares de la unidad (fondos en US$, reservas en dólares): cuotas, pagos y saldo aparte. v51.
 function gcCuentaUsdV(c){const u=c.usd;if(!u)return'';
   return`<section class="stack-sm"><h3>En dólares</h3><div class="row" style="gap:10px;align-items:center"><span class="muted small">Saldo en US$</span>${gcSaldoTag(u.saldo,'USD')}</div>
   ${u.cuotas.length?u.cuotas.map(q=>`<details class="gc-q"><summary><span style="font-weight:600">${q.mes==='0000-00'?'Saldo inicial':'Gastos de '+esc(mesLabel(q.mes).toLowerCase())}</span><span class="muted small">vence el ${fUy(q.vence)}</span><span class="num" style="margin-left:auto;font-weight:600">${money(q.total,'USD')}</span></summary>
     <table class="table"><tbody>${q.partes.map(p=>`<tr><td class="small">${esc(p.concepto)}</td><td class="r num small">${money(p.monto,'USD')}</td></tr>`).join('')}</tbody></table></details>`).join(''):''}
-  ${u.pagos.length?`<table class="table"><tbody>${u.pagos.map(p=>`<tr><td class="nw">${fUy(p.fecha)}</td><td class="small">${esc([p.medio,p.referencia].filter(Boolean).join(' · '))}</td><td class="r num">${money(p.monto,'USD')}</td><td class="r noprint"><button class="btn btn-ghost small" data-act="gcRecibo" data-id="${esc(p.id)}">Recibo</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted small">Sin pagos en dólares.</p>'}</section>`}
+  ${u.pagos.length?`<table class="table"><tbody>${u.pagos.map(p=>`<tr><td class="nw">${fUy(p.fecha)}</td><td class="small">${esc([p.medio,p.referencia].filter(Boolean).join(' · '))}${gcNroSub(p)}</td><td class="r num">${money(p.monto,'USD')}</td><td class="r noprint"><button class="btn btn-ghost small" data-act="gcRecibo" data-id="${esc(p.id)}">Recibo</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted small">Sin pagos en dólares.</p>'}</section>`}
 function gcCtaV(d){const G=S.gc,c=G.cuenta&&G.cuenta.unidad===G.cuentaU?G.cuenta:null;
   return`<section class="stack-sm noprint"><div class="row" style="gap:8px"><select class="input" style="width:auto;min-width:240px" data-chg="gcCuentaU" aria-label="${esc(UN().S)}"><option value="">Elegí ${UN().s==='casa'?'una casa':'un apartamento'}…</option>${d.saldos.map(s=>`<option value="${esc(s.unidad)}" ${G.cuentaU===s.unidad?'selected':''}>${esc(s.unidad)}${s.nombre?' · '+esc(s.nombre):''}</option>`).join('')}</select>${c?'<button class="btn btn-ghost" data-act="imprimir">Imprimir</button>':''}</div></section>
   ${G.cargandoCuenta?'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>':c?`<h2>${esc(UN().S)} ${esc(c.unidad)}${c.nombre?' · '+esc(c.nombre):''}</h2>${gcCuentaTablaV(c)}`:''}`}
@@ -4721,12 +4740,19 @@ function misGastosV(){const G=S.gc,c=G.mia;if(!c&&!G.cargando&&!G.error)setTimeo
 const GC_MEDIOS_AV=['Transferencia','Depósito','Pago en línea','Efectivo','Otro'];
 const gcOrigenTag=p=>/^banco:/.test(p.origen||'')?' <span class="tag tag-outline" title="Registrado desde el extracto del banco">Banco</span>':/^aviso:/.test(p.origen||'')?' <span class="tag tag-outline" title="Lo avisó la unidad y lo confirmó la administración">Aviso</span>':'';
 const gcAvTag=a=>a.estado==='pendiente'?'<span class="tag tag-accent-2">Pendiente de confirmar</span>':a.estado==='confirmado'?'<span class="tag tag-verde">Confirmado</span>':'<span class="tag tag-outline" style="color:var(--m700)">No confirmado</span>';
+const gcNroSub=x=>x.numero?`<div class="sub">Nº ${esc(x.numero)}</div>`:'';
+function gcBuscarV(d){const B=S.gc.bn||{},r=B.r,a=r&&r.aviso,p=r&&r.pago,x=p||a;
+  return`<section class="stack-sm noprint"><div class="row" style="gap:8px;align-items:flex-end"><div class="field" style="max-width:240px"><label for="gc_bn">Buscar un pago por número</label><input id="gc_bn" class="input" type="search" inputmode="numeric" placeholder="ej. ${hoyIso().slice(0,4)}3012" value="${esc(B.n||'')}"></div><button class="btn btn-secondary" data-act="gcBuscarNum" ${B.cargando?'disabled':''}>${B.cargando?'Buscando…':'Buscar'}</button></div>
+    ${B.error?`<p class="err" role="alert">${esc(B.error)}</p>`:''}
+    ${r?(x?`<div class="link-box" style="align-items:flex-start"><div style="margin-right:auto;min-width:0"><b>Nº ${esc(r.numero)}</b> · ${esc(UN().s)} ${esc(x.unidad)} · ${money(x.monto,x.moneda)}<div class="sub">Pagado el ${fUy(x.fecha)} · ${esc([x.medio,x.referencia].filter(Boolean).join(' · '))}</div>
+      ${a?`<div class="sub">Avisó ${esc(a.por)} el ${esc(fechaHora(a.creado))} ${gcAvTag(a)}${a.resuelto?' '+esc(a.resuelto):''}${a.motivo?' · '+esc(a.motivo):''}</div>`:''}${p?`<div class="sub">Registrado por ${esc(p.por)} el ${esc(fechaHora(p.creado))}</div>`:a.estado==='confirmado'?'<div class="sub">El pago se confirmó y después se eliminó. El detalle está en la auditoría.</div>':''}</div>
+      <span class="nw">${a&&a.comprobanteId?'<button class="btn btn-ghost small" data-act="gcBnComp">Comprobante</button>':''}${p?`<button class="btn btn-ghost small" data-act="gcRecibo" data-id="${esc(p.id)}">Recibo</button>`:''}</span></div>`:`<p class="muted">No hay ningún pago con el número ${esc(r.numero)}.</p>`):''}</section>`}
 function gcAvisosPendV(d,adm){const l=d.avisos||[];if(!l.length)return '';
   return`<section class="stack-sm"><h3>Avisos de pago para confirmar <span class="tag tag-accent-2">${l.length}</span></h3>
     <p class="small muted">Las unidades avisaron que pagaron. Revisá el comprobante (o el extracto del banco) y confirmá: al confirmar queda registrado el pago y la unidad recibe un mail.</p>
     <div class="scroll"><table class="table" style="min-width:720px"><thead><tr><th>${esc(UN().S)}</th><th>Fecha</th><th>Medio</th><th class="r">Monto</th><th></th></tr></thead><tbody>
     ${l.map(a=>`<tr><td style="font-weight:600">${esc(a.unidad)}<div class="sub">${esc(a.por||'')} · ${esc(a.creado)}</div></td><td class="nw">${fUy(a.fecha)}</td>
-      <td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${a.cuenta?`<div class="sub">A la cuenta ${esc(a.cuenta)}</div>`:''}${a.nota?`<div class="sub">${esc(a.nota)}</div>`:''}</td><td class="r num">${money(a.monto,a.moneda)}</td>
+      <td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${gcNroSub(a)}${a.cuenta?`<div class="sub">A la cuenta ${esc(a.cuenta)}</div>`:''}${a.nota?`<div class="sub">${esc(a.nota)}</div>`:''}</td><td class="r num">${money(a.monto,a.moneda)}</td>
       <td class="r nw">${a.comprobanteId?`<button class="btn btn-ghost small" data-act="gcAvComp" data-id="${esc(a.id)}">Comprobante</button>`:'<span class="small muted">Sin comprobante</span>'}
       ${adm?`<button class="btn btn-primary btn-sm" data-act="gcAvOk" data-id="${esc(a.id)}">Confirmar</button><button class="btn btn-ghost small" data-act="gcAvNo" data-id="${esc(a.id)}" style="color:var(--m700)">Rechazar</button>`:''}</td></tr>`).join('')}
     </tbody></table></div></section>`}
@@ -4805,7 +4831,7 @@ function reciboV(m){const p=m.p;
   return`<div class="backdrop"><div class="dialog" style="width:min(640px,100%)">
     <div class="row noprint" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">Recibo de pago</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar">&#10005;</button></div>
     <div id="recibo_box" class="recibo"><div class="row" style="align-items:center;gap:12px">${logoSvg(36)}<div style="margin-right:auto"><div style="font-size:20px;font-weight:600">${esc(m.edificio||nomEd())}</div><div class="small muted">Recibo de gastos comunes</div></div>
-      <div class="r"><div class="small muted">Nº de recibo</div><div class="hash">${esc(String(p.id||'').toUpperCase())}</div></div></div>
+      <div class="r"><div class="small muted">Nº de recibo</div><div class="hash">${esc(p.numero||String(p.id||'').toUpperCase())}</div></div></div>
       <table class="table" style="margin-top:14px"><tbody>
         <tr><td class="muted">${esc(UN().S)}</td><td style="font-weight:600">${esc(m.unidad)}${m.nombre?' · '+esc(m.nombre):''}</td></tr>
         <tr><td class="muted">Fecha del pago</td><td>${fUy(p.fecha)}</td></tr>
@@ -4836,6 +4862,7 @@ function pagarV(m){const c=S.gc.mia||{},k=c.cobro||{},debe=c.saldo>0.004,debeU=!
   const env=m.aviso&&!F&&(c.avisos||[])[0]&&c.avisos[0].id!==m.av0;
   if(env)return`<div class="backdrop"><div class="dialog stack" style="width:min(560px,100%)">${cab('Aviso enviado')}
     <p>&#10003; La administración recibió tu aviso de pago${c.avisos[0].monto?' por <b>'+money(c.avisos[0].monto,c.avisos[0].moneda)+'</b>':''}. Cuando lo confirme, vas a poder descargar el recibo en <b>Mis gastos comunes</b>.</p>
+    ${c.avisos[0].numero?`<div class="link-box"><div style="margin-right:auto"><div class="small muted">Número de referencia</div><div class="hash" style="font-size:22px">${esc(c.avisos[0].numero)}</div></div><button class="btn btn-secondary btn-sm" data-act="gcConst" data-id="${esc(c.avisos[0].id)}">Descargar constancia</button></div><p class="small muted">Usalo si tenés que consultar o reclamar por este pago. El recibo va a llevar el mismo número.</p>`:''}
     <div class="row"><button class="btn btn-primary" data-act="cerrar">Listo</button></div></div></div>`;
   if(m.aviso)return`<div class="backdrop"><div class="dialog stack" style="width:min(760px,100%)">${cab('Avisar que pagué')}${F?gcAvisoFormV(c):''}</div></div>`;
   const ctas=gcCtasDe(k),hay=ctas.length||k.link;
@@ -4869,21 +4896,39 @@ function gcCobroV(c){const k=c.cobro||{},hay=k.link||k.cuenta||(k.cuentas&&k.cue
     <div class="link-box"><span class="small muted" style="width:120px">Referencia</span><span class="hash">${esc(k.referencia)}</span><button class="btn btn-ghost small" data-act="gcCopiar" data-id="ref">Copiar</button></div>
     <p class="small muted">Poné la referencia <b>${esc(k.referencia)}</b> en el concepto de la transferencia: así la administración identifica tu pago al conciliar el banco.</p>
     ${k.instrucciones?`<div class="aviso small">${esc(k.instrucciones).replace(/\n/g,'<br>')}</div>`:''}</section>`}
+const gcLeidoTxt=r=>!r.ok?r.motivo:['Completé los datos con lo que dice el comprobante'+(r.moneda==='USD'?' (en dólares)':'')+'. Revisalos antes de enviar.',!r.monto?'No pude leer el importe.':'',!r.fecha?'No pude leer la fecha.':'',r.otra?'Ojo: la cuenta de destino (termina en '+r.otra+') no coincide con las del edificio.':'',r.repetido?r.repetido+' Si es otro pago, envialo igual.':''].filter(Boolean).join(' ');
+const gcMontoNum=t=>String(t||'').trim().replace(/\./g,'').replace(',','.');
+// Lo que está escrito en el formulario
+const gcAvDom=()=>document.getElementById('av_f')?{fecha:val('av_f'),monto:gcMontoNum(val('av_m')),medio:val('av_me'),referencia:val('av_r').trim(),nota:val('av_n').trim(),cuenta:val('av_cta')}:null;
+// Para leerla, la foto se manda achicada (la original va con el aviso)
+function gcFotoChica(f){return new Promise(res=>{const u=URL.createObjectURL(f),i=new Image(),fin=x=>{URL.revokeObjectURL(u);res(x)};i.onload=()=>{try{const e=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*e);c.height=Math.round(i.naturalHeight*e);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);fin({mime:'image/jpeg',b64:c.toDataURL('image/jpeg',.85).split(',')[1]})}catch(e){fin(null)}};i.onerror=()=>fin(null);i.src=u})}
+function gcAvArchivo(f){const F=S.gc.avForm;if(!F||!f)return;Object.assign(F,gcAvDom()||{},{error:'',leido:null});
+  if(f.size>8*1024*1024){F.error='El comprobante pesa más de 8 MB.';render();return}
+  const tipo=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':'');if(!/^image\/|^application\/pdf$/.test(tipo)){F.error='El comprobante tiene que ser una foto o un PDF.';render();return}
+  const A=F.arch={nombre:f.name,mime:tipo,b64:''};F.leyendo=true;const mio=()=>S.gc.avForm===F&&F.arch===A;render();
+  leerArchivo(f).then(b=>{A.b64=b;return tipo==='application/pdf'?{mime:tipo,b64:b}:gcFotoChica(f)}).then(x=>x?api('gcLeerComprobante',S.token,{nombre:f.name,mime:x.mime,b64:x.b64}):{ok:false,motivo:'No pude leer la foto. Completá los datos a mano: el archivo va igual.'})
+  .then(r=>{if(!mio()||F.enviando)return;const antes={fecha:F.fecha||hoyIso(),monto:String(F.monto==null?'':F.monto),medio:F.medio,referencia:F.referencia||'',cuenta:F.cuenta||''},d=gcAvDom()||{};Object.assign(F,d);
+    if(r.ok)['fecha','monto','medio','referencia','cuenta'].forEach(k=>{if(r[k]&&(d[k]==null||String(d[k])===antes[k]))F[k]=r[k]}); // lo que la persona cambió mientras leía no se pisa
+    F.leido=r;F.leyendo=false;render()})
+  .catch(e=>{if(!mio())return;if(/SESION/.test(msgErr(e)))return errorServidor(e);Object.assign(F,gcAvDom()||{});F.leyendo=false;F.leido={ok:false,motivo:'No pude leer el comprobante. Completá los datos a mano: el archivo va igual.'};if(!A.b64){F.arch=null;F.leido=null;F.error='No pude abrir el archivo. Elegilo de nuevo.'}render()})}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='av_c'&&e.target.files&&e.target.files[0])gcAvArchivo(e.target.files[0])});
+function bajarPdf(r,def){const bin=atob(r.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const u=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=r.nombre||def;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
 function gcAvisoFormV(c){const F=S.gc.avForm;
   if(!F)return`<div class="row noprint" style="gap:8px"><button class="btn btn-secondary" data-act="gcAvNuevo">Avisar que pagué</button><button class="btn btn-ghost" data-act="imprimir">Imprimir</button></div>`;
   return`<section class="stack" style="gap:12px;max-width:760px;padding:16px;border:1px solid var(--div);border-radius:4px;background:var(--surface)"><h3>Avisar que pagué</h3>
-    <p class="small muted">La administración lo revisa y lo confirma. Adjuntá el comprobante (foto o PDF) para que sea más rápido.</p>
+    <p class="small muted">La administración lo revisa y lo confirma. Primero elegí el comprobante: el sistema lo lee y completa los datos.</p>
+    <div class="field"><label for="av_c">Comprobante (foto o PDF)</label>${F.arch?`<div class="link-box"><span style="margin-right:auto;min-width:0;overflow-wrap:anywhere">&#128206; ${esc(F.arch.nombre)}</span><button class="btn btn-ghost small" data-act="gcAvQuitar" ${F.enviando?'disabled':''}>Cambiar</button></div>`:`<input id="av_c" class="input" type="file" accept="image/&#42;,application/pdf"><span class="small muted">Es opcional, pero ayuda a que lo confirmen más rápido.</span>`}</div>
+    ${F.leyendo?'<p class="muted" role="status"><span class="spin"></span>&nbsp; Leyendo el comprobante…</p>':F.leido?`<div class="aviso${F.leido.ok&&!F.leido.repetido&&!F.leido.otra?'':' warn'} small" role="status">${esc(gcLeidoTxt(F.leido))}</div>`:''}
     <div class="grid2"><div class="field"><label for="av_f">Fecha del pago</label><input id="av_f" class="input" type="date" max="${hoyIso()}" value="${esc(F.fecha||hoyIso())}"></div>
       <div class="field"><label for="av_m">Monto ${gcCtasDe((c&&c.cobro)||{}).some(x=>x.moneda==='USD')?'(en la moneda de la cuenta)':'$'}</label><input id="av_m" class="input num" inputmode="decimal" value="${esc(F.monto==null?'':String(F.monto).replace('.',','))}"></div>
       <div class="field"><label for="av_me">Medio</label><select id="av_me" class="input">${GC_MEDIOS_AV.map(x=>`<option ${F.medio===x?'selected':''}>${x}</option>`).join('')}</select></div>
       ${(()=>{const L=gcCtasDe((c&&c.cobro)||{});return L.length>1?`<div class="field"><label for="av_cta">¿A qué cuenta depositaste?</label><select id="av_cta" class="input"><option value="">Elegir…</option>${L.map(x=>`<option value="${esc(x.id)}" ${F.cuenta===x.id?'selected':''}>${esc(x.banco)} · ${x.moneda==='USD'?'US$':'$'} · ${esc(x.numero)}</option>`).join('')}</select></div>`:''})()}
       <div class="field"><label for="av_r">Referencia o Nº de operación</label><input id="av_r" class="input" value="${esc(F.referencia||'')}"></div>
-      <div class="field"><label for="av_c">Comprobante (opcional)</label><input id="av_c" class="input" type="file" accept="image/&#42;,application/pdf"></div>
       <div class="field"><label for="av_n">Nota (opcional)</label><input id="av_n" class="input" value="${esc(F.nota||'')}"></div></div>
     <p class="err">${esc(F.error||'')}</p>
     <div class="row" style="gap:8px"><button class="btn btn-primary" data-act="gcAvEnviar" ${F.enviando?'disabled':''}>${F.enviando?'Enviando...':'Enviar aviso'}</button><button class="btn btn-ghost" data-act="gcAvCancelar">Cancelar</button></div></section>`}
 function gcMisAvisosV(c){const l=c.avisos||[];if(!l.length)return '';
-  return`<section class="stack-sm"><h3>Mis avisos de pago</h3><table class="table"><tbody>${l.map(a=>`<tr><td class="nw">${fUy(a.fecha)}</td><td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${a.cuenta?`<div class="sub">${esc(a.cuenta)}</div>`:''}${a.estado==='rechazado'&&a.motivo?`<div class="sub">Motivo: ${esc(a.motivo)}</div>`:''}</td><td class="r num">${money(a.monto,a.moneda)}</td><td class="r">${gcAvTag(a)}</td></tr>`).join('')}</tbody></table></section>`}
+  return`<section class="stack-sm"><h3>Mis avisos de pago</h3><table class="table"><tbody>${l.map(a=>`<tr><td class="nw">${fUy(a.fecha)}</td><td class="small">${esc([a.medio,a.referencia].filter(Boolean).join(' · '))}${gcNroSub(a)}${a.cuenta?`<div class="sub">${esc(a.cuenta)}</div>`:''}${a.estado==='rechazado'&&a.motivo?`<div class="sub">Motivo: ${esc(a.motivo)}</div>`:''}</td><td class="r num">${money(a.monto,a.moneda)}</td><td class="r">${gcAvTag(a)}${a.numero?`<div class="noprint"><button class="btn btn-ghost small" data-act="gcConst" data-id="${esc(a.id)}">Constancia</button></div>`:''}</td></tr>`).join('')}</tbody></table></section>`}
 
 // ---------- comunicados con confirmación de lectura ----------
 const txtHtml=s=>esc(s).replace(/\n/g,'<br>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
@@ -4919,6 +4964,140 @@ function comunicadosV(){const X=S.cm,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeo
         ${ab&&c.lecturas?`<details><summary style="cursor:pointer">Quién lo leyó</summary><div class="small">${Object.keys(c.lecturas).sort().map(u=>`${esc(u)} <span class="muted">(${esc(fechaHora(c.lecturas[u]))})</span>`).join(' · ')||'Nadie todavía.'}</div></details>`:''}
         <span style="margin-left:auto"></span><button class="btn btn-ghost small" data-act="cmEditar" data-id="${esc(c.id)}">Editar</button><button class="btn btn-ghost small" data-act="cmElim" data-id="${esc(c.id)}" style="color:var(--m700)">Eliminar</button></div>`:''}
     </article>`}).join(''):'<p class="muted">Todavía no hay comunicados.</p>'}</section></main>`}
+
+// ---------- procesos: cómo funciona cada trámite, con su diagrama (v88, pedido de Pablo 23/12/2026) ----------
+// Cada proceso es una lista de pasos y de flechas: el dibujo se arma solo (niveles, líneas y tamaño) a partir de esta lista.
+// fn: funciones del código que hacen ese paso (acc:xxx = botón de la app). tools/procesos.js guarda la huella de esas funciones y
+// NO DEJA PUBLICAR si alguna cambió y el diagrama no se revisó. Al cambiar un proceso: actualizar pasos + hist, y marcarlo revisado.
+// q: quién (p propietario, s sistema, a administración, g portería, v visita). t: dec = pregunta, ok / mal = final. x: columna (1 = 120 px).
+// Flechas: 'origen>destino|texto|tipo' (tipo: si, no, vuelve).
+// PROCESOS-INI
+const PROCESOS=[
+{id:'pago',n:'Pago de gastos comunes por transferencia bancaria',res:'Desde que el propietario paga en el banco hasta que la administración lo aprueba.',v:'gastos',mod:'gastoscomunes',para:'todos',req:'gc',
+ pasos:[
+  {id:'banco',q:'p',n:'Va al banco',d:'En persona o desde la app del banco. El número de cuenta del edificio está en Gastos comunes → Cómo pagar.'},
+  {id:'dep',q:'p',n:'Deposita o transfiere',d:'En la cuenta del edificio en pesos o en dólares, con la referencia GC y el número de la unidad en el concepto. Guarda el comprobante.'},
+  {id:'entra',q:'p',n:'Entra a Tu Edificio al Día',d:'En la app o en la web toca «Avisar que pagué». También puede mandarlo por WhatsApp al número de Tu Edificio al Día.',fn:['acc:pagoAvisar','waPagoArchivo_']},
+  {id:'sube',q:'p',n:'Sube el comprobante',d:'Una foto o un PDF de hasta 8 MB. En la app es opcional: sin comprobante, completa los datos a mano.',fn:['gcAvArchivo','gcAvisoFormV']},
+  {id:'lee',q:'s',n:'Lee la foto o el PDF',d:'Con inteligencia artificial busca importe, moneda, fecha, medio, número de operación y cuenta de destino. Lo que no se lee bien queda vacío: no lo adivina.',fn:['gcLeerComprobante','pgLeer_','pgCuenta_']},
+  {id:'pudo',t:'dec',q:'s',n:'¿Se pudo leer bien?',d:'Si no se pudo leer, o faltó algún dato, sigue por el ingreso manual. Si el archivo no parece un comprobante, avisa para que elija otro.'},
+  {id:'carga',q:'s',x:-1,k:'6',n:'Carga los datos de la transferencia',d:'Completa el formulario. Avisa si la cuenta de destino no es del edificio o si ese pago ya estaba avisado (por WhatsApp, un pago repetido no se avisa de nuevo).',fn:['gcLeidoTxt','pgRepetido_']},
+  {id:'mano',q:'p',x:1,k:'6',n:'Ingresa los datos a mano',s:'Adjunta igual la foto o el PDF',d:'Aunque el sistema no pueda leer el archivo, o lo lea mal, la foto o el PDF se adjunta igual al aviso y la administración lo ve. El propietario escribe la fecha, el importe y los demás datos. Por WhatsApp, el asistente le pregunta el importe y la fecha.',fn:['pgSeguir_']},
+  {id:'revisa',q:'p',k:'7',n:'Revisa y corrige',d:'Cambia lo que haya quedado mal: fecha, importe, medio, cuenta o referencia. Por WhatsApp corrige el importe y la fecha.',fn:['pgResumen_','waPagoTexto_']},
+  {id:'envia',q:'p',k:'8',n:'Envía el aviso',d:'Recién acá se guarda el comprobante y le llega a la administración.',fn:['acc:gcAvEnviar']},
+  {id:'num',q:'s',k:'9',n:'Da el número de trámite',s:'Queda pendiente de confirmar',d:'Formato AAAAXXXX, por ejemplo 20263012. Queda «Pendiente de confirmar» y avisa a la administración al celular y por mail. El propietario puede descargar la constancia en PDF.',fn:['gcAvisarPago','gcNumerador_','gcConstanciaPdf','gcAvTag']},
+  {id:'verif',q:'a',k:'10',n:'Verifica el pago',d:'En Gastos comunes → Cobranza compara el aviso con el comprobante o con el extracto del banco. Puede buscarlo por número.',fn:['gcAvisosPendV','gcBuscarNumero']},
+  {id:'bien',t:'dec',q:'a',n:'¿El pago está correcto?',d:'La administración confirma o rechaza. Si rechaza, tiene que escribir el motivo.',fn:['acc:gcAvOk','acc:gcAvNo']},
+  {id:'conf',q:'s',x:-1,k:'11',n:'Avisa que el pago está correcto',d:'Registra el pago en la cuenta de la unidad y avisa al celular y por mail (y por WhatsApp a quien pidió avisos). Ya se puede descargar el recibo, con el mismo número.',fn:['gcAvisoResolver','gcReciboPdf']},
+  {id:'rech',q:'s',x:1,k:'11',n:'Avisa el rechazo y el motivo',d:'Por ejemplo: importe incorrecto, cuenta incorrecta o el dinero no llegó. El propietario puede avisar de nuevo, y ese aviso lleva otro número.',fn:['gcAvisoResolver']},
+  {id:'ok',t:'ok',x:-1,n:'Pago confirmado'},{id:'mal',t:'mal',x:1,n:'Pago no confirmado'}],
+ fl:['ini>banco','banco>dep','dep>entra','entra>sube','sube>lee','lee>pudo','pudo>carga|sí|si','pudo>mano|no|no','carga>revisa','mano>revisa','revisa>envia','envia>num','num>verif','verif>bien','bien>conf|sí|si','bien>rech|no|no','conf>ok','rech>mal','mal>entra|avisa de nuevo|vuelve'],
+ hist:[['v88','23/12/2026','Primera versión del diagrama, con el número de trámite y la lectura del comprobante.']]},
+{id:'reserva',n:'Reserva de un espacio común',res:'Barbacoa, salón, cancha: desde que la unidad elige el día hasta que queda confirmada.',v:'reservas',mod:'reservas',para:'todos',req:'reservas',
+ pasos:[
+  {id:'elige',q:'p',n:'Elige espacio, día y horario',d:'En Comunidad → Reservas o por WhatsApp. Ve qué horarios ya están ocupados.',fn:['reservas']},
+  {id:'ctrl',q:'s',n:'Controla las reglas',d:'Que esté libre y habilitado ese día, la anticipación, el máximo por unidad y la cantidad de personas. Si el espacio lo exige, también que no deba gastos comunes vencidos.',fn:['reservaNueva','rsDeudaVencida_']},
+  {id:'puede',t:'dec',q:'s',n:'¿Se puede reservar?'},
+  {id:'no',q:'s',x:2,k:'3',n:'Explica por qué no se puede',d:'La reserva no queda hecha. Puede elegir otro día u horario.',fn:['reservaNueva']},
+  {id:'apr',t:'dec',q:'s',n:'¿Necesita aprobación?',d:'Lo decide la administración para cada espacio, en Amenities.'},
+  {id:'pend',q:'s',x:1,k:'3',n:'Queda pendiente de aprobación',d:'El horario queda ocupado mientras tanto. Avisa por mail a la unidad y a la administración.',fn:['rsAvisarAprobadores_']},
+  {id:'adm',q:'a',x:1,k:'4',n:'Revisa el pedido',d:'En Comunidad → Reservas → Agenda. Si lo cargó alguien de la administración, lo tiene que aprobar otra persona (doble firma).',fn:['reservaAprobar']},
+  {id:'dec',t:'dec',q:'a',x:1,n:'¿La aprueba?'},
+  {id:'conf',q:'s',x:-1,k:'5',n:'Confirma la reserva',d:'Avisa por mail a la unidad (y al celular si hubo que aprobarla). Si tiene costo, se suma a los gastos comunes. La unidad la puede cancelar desde la misma lista.',fn:['reservaNueva','reservaAprobar','reservaCancelar']},
+  {id:'rech',q:'s',x:1,k:'5',n:'Avisa el rechazo y el motivo',d:'Al celular y por mail. El horario vuelve a quedar libre.',fn:['reservaAprobar']},
+  {id:'ok',t:'ok',x:-1,n:'Reserva confirmada'},{id:'mal',t:'mal',x:1,n:'Reserva no aprobada'}],
+ fl:['ini>elige','elige>ctrl','ctrl>puede','puede>apr|sí|si','puede>no|no|no','no>elige|elige de nuevo|vuelve','apr>conf|no necesita|si','apr>pend|sí','pend>adm','adm>dec','dec>conf|sí|si','dec>rech|no|no','conf>ok','rech>mal'],
+ hist:[['v88','23/12/2026','Primera versión del diagrama.']]},
+{id:'reclamo',n:'Reclamo de una unidad',res:'Desde que un vecino cuenta un problema hasta que queda resuelto.',v:'reclamos',mod:'comunidad',para:'todos',
+ pasos:[
+  {id:'carga',q:'p',n:'Carga el reclamo',d:'Título, detalle, categoría y una foto si quiere, en Comunidad → Reclamos. También puede escribirlo al asistente, en la app o por WhatsApp (sin foto).',fn:['reclamoNuevo']},
+  {id:'num',q:'s',n:'Le da un número',s:'Queda abierto',d:'Avisa a la administración al celular y por mail.',fn:['reclamoNuevo']},
+  {id:'resp',q:'a',n:'Lo atiende y responde',d:'Escribe la respuesta y cambia el estado. Si hay que hacer un trabajo, lo pasa a Pendientes. Las notas internas no las ve la unidad.',fn:['reclamoResponder','reclamoAPendiente']},
+  {id:'avisa',q:'s',n:'Avisa a la unidad',d:'Al celular y por mail (y por WhatsApp a quien pidió avisos). La unidad puede contestar en el mismo reclamo.',fn:['reclamoResponder']},
+  {id:'fin',t:'dec',q:'a',n:'¿Cómo queda?'},
+  {id:'ok',t:'ok',x:-1,n:'Resuelto'},{id:'mal',t:'mal',x:1,n:'No corresponde'}],
+ fl:['ini>carga','carga>num','num>resp','resp>avisa','avisa>fin','fin>ok|resuelto|si','fin>mal|no corresponde|no','fin>resp|sigue en curso|vuelve'],
+ hist:[['v88','23/12/2026','Primera versión del diagrama.']]},
+{id:'visita',n:'Ingreso de una visita con QR',res:'Desde que la unidad invita hasta que la portería registra el ingreso.',v:'visitas',va:'porteria',mod:'visitas',para:'todos',req:'visitas',
+ pasos:[
+  {id:'inv',q:'p',n:'Crea la invitación',d:'Visita, proveedor, delivery o alguien que viene siempre, con día y horario. En Comunidad → Visitas o por WhatsApp.',fn:['visitaNueva']},
+  {id:'pase',q:'s',n:'Arma el pase con QR',d:'Si es para hoy, avisa a la portería en el momento. Si es para otro día, va en el resumen de esa mañana.',fn:['visitaNueva','porteriaResumenDiario']},
+  {id:'comp',q:'p',n:'Le manda el pase a la visita',d:'Por WhatsApp o copiando el link.',fn:['visTextoWa_']},
+  {id:'llega',q:'v',n:'Llega y muestra el QR',d:'Desde el celular, abriendo el link. No necesita instalar nada.',fn:['visitaPase']},
+  {id:'esc',q:'g',n:'Escanea el QR',d:'Con la cámara, desde Comunidad → Portería.',fn:['visitaValidar']},
+  {id:'vale',t:'dec',q:'s',n:'¿El pase vale?',d:'Controla que sea auténtico, de este edificio, del día y el horario, y que no esté usado ni cancelado.',fn:['visMotivo_']},
+  {id:'reg',q:'g',x:-1,k:'6',n:'Registra el ingreso',d:'Queda la hora y quién lo registró. También puede anotar la salida.',fn:['visitaIngreso','visitaSalida']},
+  {id:'mot',q:'s',x:1,k:'6',n:'Muestra el motivo',d:'Por ejemplo: venció, ya se usó o todavía no es el horario.',fn:['visitaValidar']},
+  {id:'avisa',q:'s',x:-1,k:'7',n:'Avisa a la unidad que entró',d:'Al celular, y por WhatsApp a quien pidió avisos. La administración puede apagar este aviso.',fn:['visAvisar_']},
+  {id:'ok',t:'ok',x:-1,n:'Ingresó'},{id:'mal',t:'mal',x:1,n:'Pase rechazado'}],
+ fl:['ini>inv','inv>pase','pase>comp','comp>llega','llega>esc','esc>vale','vale>reg|sí|si','vale>mot|no|no','reg>avisa','avisa>ok','mot>mal'],
+ hist:[['v88','23/12/2026','Primera versión del diagrama.']]},
+{id:'factura',n:'Factura de un proveedor',res:'Desde que llega la factura hasta que queda pagada y con comprobante.',v:'panel',mod:'facturas',para:'lector',
+ pasos:[
+  {id:'sube',q:'a',n:'Sube la factura',d:'Panel → Nueva factura: el PDF o la foto.',fn:['analizarFactura']},
+  {id:'lee',q:'s',n:'Lee los datos',d:'Proveedor, RUT, número, importe, vencimiento, mes y rubro. Avisa si la factura ya estaba cargada.',fn:['analizarFactura','analizarConClaude_']},
+  {id:'una',t:'dec',q:'s',n:'¿Hay una sola factura?',d:'Cada archivo tiene que traer una sola factura.',fn:['comprobantesDetectados_']},
+  {id:'var',q:'s',x:2,k:'3',n:'Pide subirlas de a una',d:'Muestra cuáles encontró y no carga ninguna.',fn:['analizarFactura']},
+  {id:'rev',q:'a',k:'3',n:'Revisa y guarda',s:'Queda por autorizar',d:'Corrige lo que haga falta. El archivo se guarda en la carpeta del mes y el proveedor nuevo se da de alta solo.',fn:['guardarFactura','registrarProveedor_']},
+  {id:'aut',q:'a',k:'4',n:'Autoriza el pago',s:'Queda por pagar',d:'Queda registrado quién autorizó y cuándo.',fn:['acc:autorizar']},
+  {id:'pag',q:'a',k:'5',n:'Paga y registra el pago',d:'Hace la transferencia en el banco y anota quién la hizo y la fecha.',fn:['acc:pagar','acc:guardarPago']},
+  {id:'comp',q:'a',k:'6',n:'Marca el comprobante',d:'Indica que el comprobante del pago ya está en la carpeta del mes.',fn:['acc:comprobante']},
+  {id:'ok',t:'ok',n:'Factura completa'}],
+ fl:['ini>sube','sube>lee','lee>una','una>rev|sí|si','una>var|no|no','var>sube|sube de nuevo|vuelve','rev>aut','aut>pag','pag>comp','comp>ok'],
+ hist:[['v88','23/12/2026','Primera versión del diagrama.']]}
+];
+// PROCESOS-FIN
+const PROC_Q={p:'Propietario',s:'Sistema',a:'Administración',g:'Portería',v:'Visita'};
+const PROC_W=216,PROC_H=66,PROC_G=46;
+const procSt=()=>S.proc||(S.proc={id:'',z:0,sel:'',full:false});
+const procHay=p=>!p.req||!!(S.ed&&S.ed[p.req]);
+// Cada persona ve los procesos que le tocan: la unidad, los de los módulos que su edificio usa; la comisión y la administración, todos.
+function procLista(){return PROCESOS.filter(p=>permMod(p.mod)!=='n'&&(esLector()||(p.para==='todos'&&procHay(p))))}
+// Ubica los pasos: cada uno un nivel más abajo que el más lejano de los que le llegan (las flechas que vuelven no cuentan).
+function procArmar(p){const N=[{id:'ini',t:'ini',n:'Inicio'}].concat(p.pasos).map(x=>Object.assign({x:0},x)),por={};N.forEach(x=>por[x.id]=x);
+  const E=p.fl.map(f=>{const[r,txt,t]=f.split('|'),[a,b]=r.split('>');return{a:por[a],b:por[b],txt:txt||'',t:t||''}});
+  N.forEach(x=>x.r=0);for(let i=0;i<N.length;i++)E.forEach(e=>{if(e.t!=='vuelve')e.b.r=Math.max(e.b.r,e.a.r+1)});
+  let k=0;N.forEach(x=>{if(!x.t){k=x.k?+x.k:k+1;x.num=k}});
+  const x0=Math.min(...N.map(x=>x.x)),x1=Math.max(...N.map(x=>x.x)),vu=E.some(e=>e.t==='vuelve');
+  N.forEach(x=>{x.w=x.t==='ini'||x.t==='ok'||x.t==='mal'?170:PROC_W;x.h=x.t==='ini'||x.t==='ok'||x.t==='mal'?38:x.t==='dec'?48:PROC_H;x.cx=PROC_W/2+6+(x.x-x0)*120;x.y=6+x.r*(PROC_H+PROC_G)+(PROC_H-x.h)/2});
+  return{N,E,w:PROC_W+12+(x1-x0)*120+(vu?34:0),h:Math.max(...N.map(x=>x.y+x.h))+8}}
+function procDibujoV(p){const D=procArmar(p),bor=D.w-14;let li='',et='';
+  D.E.forEach(e=>{const{a,b}=e,c=e.t==='no'?'no':e.t==='vuelve'?'vu':e.t==='si'?'si':'nr';let d,tx,ty;
+    if(e.t==='vuelve'){const ya=a.y+a.h/2,yb=b.y+b.h/2;d=`M${a.cx+a.w/2} ${ya}H${bor}V${yb}H${b.cx+b.w/2+2}`;tx=bor;ty=(ya+yb)/2}
+    else{const y0=a.y+a.h,y1=b.y-2,m=y0+Math.min(20,(y1-y0)/2);d=a.cx===b.cx?`M${a.cx} ${y0}V${y1}`:`M${a.cx} ${y0}V${m}H${b.cx}V${y1}`;tx=a.cx===b.cx?a.cx:b.cx;ty=m+11}
+    li+=`<path d="${d}" class="pr-l ${c}" marker-end="url(#pr-${c})"/>`;
+    if(e.txt)et+=`<span class="pr-e ${c}" style="left:${tx}px;top:${ty}px">${esc(e.txt)}</span>`});
+  const mk=['nr','si','no','vu'].map(c=>`<marker id="pr-${c}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="pr-f ${c}"/></marker>`).join('');
+  return`<div class="pr-caja" id="pr_caja" data-w="${D.w}" data-h="${D.h}"><div class="pr-dib" id="pr_dib" style="width:${D.w}px;height:${D.h}px"><svg width="${D.w}" height="${D.h}" aria-hidden="true"><defs>${mk}</defs>${li}</svg>
+    ${D.N.map(x=>{const st=`left:${x.cx-x.w/2}px;top:${x.y}px;width:${x.w}px;height:${x.h}px`;
+      if(x.t==='ini'||x.t==='ok'||x.t==='mal')return`<div class="pr-n fin ${x.t}" style="${st}"><b>${x.t==='ok'?'&#10003; ':x.t==='mal'?'&#10005; ':''}${esc(x.n)}</b></div>`;
+      return`<button class="pr-n ${x.t==='dec'?'dec':'q-'+x.q}" style="${st}" data-act="procPaso" data-id="${x.id}" aria-pressed="false"><b>${x.num?x.num+'. ':''}${esc(x.n)}</b>${x.t==='dec'?'':`<span>${esc(x.s||PROC_Q[x.q])}</span>`}</button>`}).join('')}${et}</div></div>`}
+function procesosV(){const X=procSt(),l=procLista(),p=l.find(x=>x.id===X.id)||l[0];
+  const cab='<header class="stack-sm"><div class="kicker">Cómo funciona</div><h1>Procesos</h1><p class="muted lead">Cada trámite paso a paso, con su diagrama.</p></header>';
+  if(!p)return`<main class="wrap">${cab}<p class="muted">Tu edificio todavía no usa ninguno de los trámites que se muestran acá.</p></main>`;
+  X.id=p.id;const D=procArmar(p),ir=[p.v,p.va].map(k=>k&&tabsPermitidas().find(t=>t[0]===k)).find(Boolean),h=p.hist[p.hist.length-1],qs=[...new Set(p.pasos.filter(x=>!x.t).map(x=>x.q))];
+  setTimeout(procAjustar,0);
+  return`<main class="wrap" style="gap:28px">${cab}
+  <nav class="pr-lista noprint" aria-label="Procesos">${l.map(x=>`<button class="${x.id===p.id?'on':''}" data-act="procVer" data-id="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.n)}</button>`).join('')}</nav>
+  <section class="stack" style="gap:14px"><div class="stack-sm"><h2>${esc(p.n)}</h2><p class="muted">${esc(p.res)}</p>
+    ${procHay(p)?'':'<div class="aviso small">Este edificio todavía no tiene activado este módulo: las unidades no ven este proceso.</div>'}
+    <div class="row small"><span class="muted">Actualizado el ${esc(h[1])} (${esc(h[0])})</span>${ir?`<button class="btn btn-ghost small noprint" data-act="tab" data-id="${ir[0]}">Ir a ${esc(ir[1].replace(/ \(.*/,''))} &#8594;</button>`:''}</div></div>
+   <div class="pr-g"><div class="pr-marco${X.full?' full':''}" id="pr_marco">
+     <div class="pr-barra"><div class="pr-ley">${qs.map(q=>`<span><i class="q-${q}"></i>${PROC_Q[q]}</span>`).join('')}<span><i class="dec"></i>Decisión</span></div>
+       <div class="seg noprint" role="group" aria-label="Tamaño del diagrama"><button data-act="procZoom" data-id="-" aria-label="Achicar" title="Achicar">&#8722;</button><button data-act="procZoom" data-id="+" aria-label="Agrandar" title="Agrandar">+</button><button data-act="procZoom" data-id="0">Ajustar</button><button data-act="procFull" id="pr_full">${X.full?'Cerrar':'Pantalla completa'}</button></div></div>
+     <div class="pr-scroll" id="pr_scroll">${procDibujoV(p)}</div>
+     <div class="pr-det" id="pr_det" aria-live="polite" hidden></div></div>
+   <div><h3 style="margin-bottom:12px">Los pasos</h3><div class="pr-pasos">${D.N.filter(x=>x.t!=='ini'&&x.t!=='ok'&&x.t!=='mal').map(x=>`<button class="pr-p" data-act="procPaso" data-id="${x.id}" aria-pressed="false"><span class="k ${x.t==='dec'?'dec':'q-'+x.q}">${x.num||'?'}</span><span><b>${esc(x.n)}</b><span class="sub" style="display:block">${PROC_Q[x.q]}${x.s?' · '+esc(x.s):''}</span>${x.d?`<span class="d">${esc(x.d)}</span>`:''}</span></button>`).join('')}</div>
+     <details class="small" style="margin-top:16px"><summary>Cambios de este proceso (${p.hist.length})</summary>${p.hist.slice().reverse().map(c=>`<p style="margin-top:8px"><b>${esc(c[1])} · ${esc(c[0])}</b><br>${esc(c[2])}</p>`).join('')}</details></div></div></section></main>`}
+// Tamaño: por defecto entra a lo ancho; con + y − se cambia y se puede desplazar.
+function procAjustar(){const c=document.getElementById('pr_caja'),d=document.getElementById('pr_dib'),s=document.getElementById('pr_scroll');if(!c||!s)return;const X=procSt(),W=+c.dataset.w,H=+c.dataset.h,e=getComputedStyle(s),an=s.clientWidth-parseFloat(e.paddingLeft)-parseFloat(e.paddingRight);
+  const z=X.z||Math.min(X.full?1.3:1,an/W);X.zv=z;d.style.transform='scale('+z+')';c.style.width=W*z+'px';c.style.height=H*z+'px';procMarcar()}
+function procMarcar(){const X=procSt(),p=PROCESOS.find(x=>x.id===X.id),x=p&&p.pasos.find(y=>y.id===X.sel),o=document.getElementById('pr_det');if(!o)return;
+  document.querySelectorAll('[data-act="procPaso"]').forEach(b=>{const on=b.dataset.id===X.sel;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  o.hidden=!x;if(x){o.innerHTML=`<div><b>${esc(x.n)}</b> <span class="muted small">${PROC_Q[x.q]}</span>${x.d?`<p class="small">${esc(x.d)}</p>`:''}</div><button class="btn-x" data-act="procPaso" data-id="${x.id}" aria-label="Cerrar el detalle">&#10005;</button>`;traducirDom(o)}}
+function procFull(si){const X=procSt(),m=document.getElementById('pr_marco');X.full=si;X.z=0;if(!m)return;m.classList.toggle('full',si);document.getElementById('pr_full').textContent=trTxt(si?'Cerrar':'Pantalla completa');procAjustar()}
+addEventListener('resize',()=>{if(S.vista==='procesos')procAjustar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.vista==='procesos'&&S.proc&&S.proc.full)procFull(false)});
 
 // ---------- encuestas (Encuestas.gs, v86) ----------
 const ENC_TIPO=[['una','Una opción'],['varias','Varias opciones'],['sino','Sí o no'],['puntaje','Puntaje de 1 a 5'],['texto','Texto libre']];
@@ -6106,12 +6285,16 @@ const ACT_V11={
   gcAvNo:id=>{const G=S.gc,mot=prompt('¿Por qué no lo confirmás? (le llega a la unidad por mail)');if(mot==null)return;if(!mot.trim()){alert('Escribí el motivo.');return}
     api('gcAvisoResolver',S.token,id,false,mot.trim(),G.mes).then(r=>{G.d=r;S.sync='Aviso rechazado';render()}).catch(e=>{errorServidor(e);render()})},
   gcAvNuevo:()=>{const c=S.gc.mia;S.gc.avForm={fecha:hoyIso(),monto:c&&c.saldo>0?c.saldo:'',medio:'Transferencia'};render()},
+  gcAvQuitar:()=>{const F=S.gc.avForm;if(!F)return;Object.assign(F,gcAvDom()||{},{arch:null,leido:null,leyendo:false});render()},
+  gcConst:(id,b)=>{if(b&&b.dataset.oc)return;if(b){b.dataset.oc='1';b.textContent='Armando el PDF…'}api('gcConstanciaPdf',S.token,id).then(r=>{bajarPdf(r,'Constancia.pdf');render()}).catch(e=>{errorServidor(e);render()})},
+  gcBuscarNum:()=>{const G=S.gc,B=G.bn={n:val('gc_bn').trim(),cargando:true};if(!B.n){B.cargando=false;B.error='Escribí el número.';render();return}render();api('gcBuscarNumero',S.token,B.n).then(r=>{B.cargando=false;B.r=r;render()}).catch(e=>{B.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);B.error=msgErr(e);render()})},
+  gcBnComp:()=>{const a=((S.gc.bn||{}).r||{}).aviso;if(a)verArchivoApp(a.comprobanteId,'Comprobante Nº '+(a.numero||''))},
   gcAvCancelar:()=>{S.gc.avForm=null;if(S.modal&&S.modal.tipo==='pagar')return cerrarModal();render()},
-  gcAvEnviar:()=>{const G=S.gc,F=G.avForm;if(!F)return;Object.assign(F,{fecha:val('av_f'),monto:val('av_m').trim().replace(/\./g,'').replace(',','.'),medio:val('av_me'),referencia:val('av_r').trim(),nota:val('av_n').trim(),cuenta:val('av_cta'),error:''});
+  gcAvEnviar:()=>{const G=S.gc,F=G.avForm;if(!F)return;if(F.leyendo&&F.arch&&!F.arch.b64)return;Object.assign(F,gcAvDom()||{},{error:''});
     if(!(+F.monto>0)){F.error='Poné el monto que pagaste.';render();return}
     if(document.getElementById('av_cta')&&!F.cuenta&&/Transfer|Dep/.test(F.medio)){F.error='Elegí a qué cuenta del edificio depositaste.';render();return}
-    F.enviando=true;const adj=leerAdjunto('av_c',8);render();
-    adj.then(f=>api('gcAvisarPago',S.token,{fecha:F.fecha,monto:F.monto,medio:F.medio,referencia:F.referencia,nota:F.nota,cuenta:F.cuenta||''},f)).then(r=>{G.mia=r;G.avForm=null;S.sync='Aviso enviado a la administración';render()})
+    F.enviando=true;F.leyendo=false;render();const L=F.leido||{},ojo=L.otra?'OJO: la cuenta de destino del comprobante (termina en '+L.otra+') no coincide con las del edificio':'';
+    api('gcAvisarPago',S.token,{fecha:F.fecha,monto:F.monto,medio:F.medio,referencia:F.referencia,nota:[F.nota,ojo].filter(Boolean).join('. '),cuenta:F.cuenta||'',moneda:!F.cuenta&&L.ok&&L.moneda==='USD'?'USD':''},F.arch).then(r=>{G.mia=r;G.avForm=null;S.sync='Aviso enviado a la administración';if(!S.modal)S.modal={tipo:'pagar',aviso:true,av0:''};render()})
     .catch(e=>{F.enviando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);F.error=msgErr(e);render()})},
   gcCopiar:(k,btn)=>{const m=S.gc.mia,c=m&&m.cobro;if(!c)return;let t=k==='ref'?c.referencia:k==='monto'?montoCopia(m.saldo):k==='montoUSD'?montoCopia(m.usd?m.usd.saldo:0):c.cuenta;
     if(/^cta:/.test(k)){const x=gcCtasDe(c).find(y=>y.id===k.slice(4));if(!x)return;t=x.numero}copiarTxt(t,btn,btn.textContent)},
@@ -6215,6 +6398,11 @@ const ACT_V11={
     if(!c.leido&&X.abierto){c.leido=true;S.cmSinLeer=Math.max(0,(S.cmSinLeer||0)-1);api('comunicadoLeer',S.token,id).catch(()=>{})}render()},
   cmElim:id=>{const c=S.cm.d&&S.cm.d.comunicados.find(x=>x.id===id);if(!c)return;
     abrirElim({titulo:'Eliminar el comunicado',fn:'comunicadoEliminar',args:[id],cuerpo:`<p>¿Seguro que querés eliminar <strong>${esc(c.titulo)}</strong>? Las unidades dejan de verlo.</p>`,ok:r=>{S.cm.d=r}})},
+  // procesos
+  procVer:id=>{const X=procSt();Object.assign(X,{id,z:0,sel:''});render()},
+  procPaso:id=>{const X=procSt();X.sel=X.sel===id?'':id;procMarcar()},
+  procZoom:k=>{const X=procSt();X.z=k==='0'?0:Math.min(2,Math.max(.3,(X.zv||1)*(k==='+'?1.2:1/1.2)));procAjustar()},
+  procFull:()=>procFull(!procSt().full),
   // encuestas
   encRef:()=>encCargar(),
   encAbrir:id=>{const X=encX();X.ab=X.ab===id?'':id;X.errR='';render()},
@@ -7381,7 +7569,7 @@ function contadorLibro(X,d){const wb=X.utils.book_new(),si=b=>b?'Sí':'No';
     [9,11,11,28,14,12,22,30,8,12,10,24,11,18,11,18,12]),'Gastos');
   if(d.cuotas.length)X.utils.book_append_sheet(wb,ctHoja(X,d.cuotas.map(c=>({'Mes':c.mes,'Unidad':c.unidad,'Nombre':c.nombre,'Moneda':c.moneda,'Ordinarios':c.ordinarios,'Específicos':c.especificos,'Fondo de reserva':c.fondo,'Extras':c.extras,'Recargo':c.recargo,'Total':c.total,'Vence':ctFecha(c.vence)})),
     [9,9,24,8,12,12,14,10,10,12,11]),'Cuotas GC');
-  if(d.pagos.length)X.utils.book_append_sheet(wb,ctHoja(X,d.pagos.map(p=>({'Fecha':ctFecha(p.fecha),'Unidad':p.unidad,'Moneda':p.moneda,'Monto':p.monto,'Medio':p.medio,'Referencia':p.referencia})),[11,9,8,12,20,28]),'Cobros GC');
+  if(d.pagos.length)X.utils.book_append_sheet(wb,ctHoja(X,d.pagos.map(p=>({'Fecha':ctFecha(p.fecha),'Unidad':p.unidad,'Moneda':p.moneda,'Monto':p.monto,'Medio':p.medio,'Referencia':p.referencia,'Número':p.numero||''})),[11,9,8,12,20,28,12]),'Cobros GC');
   if(d.saldos.length)X.utils.book_append_sheet(wb,ctHoja(X,d.saldos.map(s=>({'Mes':s.mes,'Saldo al día 1 ($)':s.saldoUYU,'Saldo al día 1 (US$)':s.saldoUSD,'Ingresos ($)':s.ingresosUYU,'Ingresos (US$)':s.ingresosUSD,'Nota':s.nota})),[9,18,18,14,14,30]),'Saldos BROU');
   if(d.proveedores.length)X.utils.book_append_sheet(wb,ctHoja(X,d.proveedores.map(p=>({'Proveedor':p.proveedor,'RUT':p.rut,'Rubro':p.categoria,'Email':p.email,'Teléfono':p.telefono})),[30,14,22,28,14]),'Proveedores');
   return wb}
