@@ -57,7 +57,13 @@ nav.p a:not(.btn):hover{color:var(--petroleo)}
 .oscuro .izq{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .oscuro .kick{color:var(--verde-cl)}
 .oscuro .izq p{font-size:18px;color:var(--claro)}
-.oscuro .der{flex:1 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.oscuro .acceso{flex:1.3 1 480px;min-width:0;background:var(--noche2);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.oscuro .acceso h3{font-size:22px}
+.oscuro .acceso p{font-size:17px;color:var(--claro)}
+.oscuro .acceso ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 28px}
+.oscuro .acceso li{font-size:15px;color:var(--claro);line-height:1.5}
+.oscuro .acceso b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.oscuro .der{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:-36px}
 .oscuro .der div{background:var(--noche2);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .oscuro h3{font-size:18px;font-weight:600}
 .oscuro .der p{font-size:15px;color:var(--claro)}
