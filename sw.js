@@ -32,8 +32,9 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Páginas: primero la red (así siempre se ve la versión actual); si no hay red, la copia guardada o el aviso.
+  // 'no-cache': pregunta siempre si cambió; si no, el navegador puede mostrar hasta 10 minutos la copia de antes de publicar.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; })
       .catch(() => caches.match(req).then(r => r || new Response(SIN_RED, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))));
     return;
   }
