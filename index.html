@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilos.css?v=5">
+<link rel="stylesheet" href="/estilos.css?v=6">
 </head>
 <body>
 
@@ -199,7 +199,30 @@
 <div class="copy"><p class="c">© 2026 CyberTec SAS. Todos los derechos reservados.</p></div>
 </footer>
 
+<dialog id="dlg-ingresar" aria-labelledby="dlg-t">
+<div class="cab"><h2 id="dlg-t">Ingresar</h2><button type="button" class="cerrar" aria-label="Cerrar">&#10005;</button></div>
+<a class="op" href="/admin/"><b>Soy administrador</b><span>Entrar a la administración</span></a>
+<a class="op" id="op-edif" href="#" hidden><b>Soy propietario o inquilino</b><span>Entrar a mi edificio</span></a>
+<div class="op nota" id="op-link"><b>Soy propietario o inquilino</b><span>Entrá con el link de tu edificio. Si no lo tenés, pedíselo a tu administración.</span></div>
+</dialog>
+
 <script>
+// Ingresar: ventana con las dos entradas. Sin JavaScript, el link sigue bajando al pie de la página.
+(function () {
+  var d = document.getElementById('dlg-ingresar');
+  if (!d || !d.showModal) return;
+  function abrir() {
+    // Si en este dispositivo ya se entró con el link de un edificio, la app lo dejó guardado: se ofrece entrar directo.
+    var t = ''; try { t = localStorage.getItem('cuentas-edificio-link') || ''; } catch (x) {}
+    var hay = /^[A-Za-z0-9]{16,40}$/.test(t), a = document.getElementById('op-edif');
+    a.hidden = !hay; if (hay) a.href = '/app/?e=' + t;
+    document.getElementById('op-link').hidden = hay;
+    if (!d.open) d.showModal();
+  }
+  document.querySelectorAll('a[href="#ingresar"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); abrir(); }); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.cerrar')) d.close(); });
+  if (location.hash === '#ingresar') { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); abrir(); }
+})();
 // Programa de referidos: ?ref=CODIGO se guarda 90 días en este navegador; la primera visita por cada código se avisa
 // a la aplicación, y la consulta del formulario va con el código de quien recomendó.
 var EDA_APP = 'https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
