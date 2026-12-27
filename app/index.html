@@ -240,6 +240,7 @@ details.ayuda ol{margin:8px 0 0;padding-left:20px}
 .tel-ok,.tel-mal{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;line-height:1;cursor:help}
 .tel-ok{background:var(--verde)}.tel-mal{background:var(--rojo)}.tel-ok.tel-pend{opacity:.55}
 .mailc .mail-n{flex:1 1 180px;min-width:0}
+.tag-naranja{color:var(--naranja);background:color-mix(in srgb,var(--naranja) 13%,transparent);border:1px solid color-mix(in srgb,var(--naranja) 55%,transparent);font-weight:600}
 .tag-verde{color:var(--verde);background:color-mix(in srgb,var(--verde) 13%,transparent);border:1px solid color-mix(in srgb,var(--verde) 55%,transparent);font-weight:600}
 .as-cuenta{font-weight:700;line-height:1.15;white-space:nowrap}.as-verde{color:var(--verde)}.as-amarillo{color:var(--amarillo)}.as-naranja{color:var(--naranja)}.as-rojo{color:var(--rojo)}
 .antig{font-size:12px;color:var(--verde);font-weight:600}
@@ -544,7 +545,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=94; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=95; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -623,7 +624,7 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 // v83: en la ventana "Ver como" se apagan los botones que hacen algo (lista sacada del código: acciones que terminan llamando a
 // una función del servidor que escribe; la prueba sim/vc2 la vuelve a calcular y avisa si cambió) y los campos de los formularios.
 // Quedan activos la navegación, los filtros, los buscadores y los selectores de mes, para poder mirar todo.
-const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
+const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
 const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
@@ -653,9 +654,16 @@ const PROG_TXT={datos:'Cargando el edificio',reingresar:'Entrando',ingresar:'Ent
   compararOfertas:'Comparando ofertas con IA',resumirOferta:'Resumiendo la oferta con IA',resumenMesIA:'Escribiendo el resumen con IA',resumenAnioIA:'Escribiendo el resumen del año con IA',
   enviarMailsAsamblea:'Enviando los mails',crearEdificio:'Creando el edificio',redactarActa:'Redactando el acta',informeComisionPdf:'Armando el PDF',informeComisionEnviar:'Enviando el informe'};
 const PROG_YA={datos:1,reingresar:1,ingresar:1,googleFin:1,oidcFin:1,googleElegir:1,cambiarEdificio:1,cambiarApto:1};
-const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1,infoEdificio:1,contactoClave:1,idiomaInfo:1,diccionario:1,miOpinion:1,clima:1};
-// Sin etiqueta propia, el aviso sale solo si la llamada viene de algo que la persona acaba de hacer (clic o tecla en el último segundo), no de cargas de fondo.
-let progUlt=0;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{progUlt=Date.now()},true));
+const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1,infoEdificio:1,contactoClave:1,idiomaInfo:1,diccionario:1,miOpinion:1};
+// Texto propio de lo que más tarda (sale solo si lo pidió la persona). El resto: "Cargando" si es una consulta, "Procesando" si guarda algo.
+const PROG_NOM={miPlata:'Cargando los gastos del mes',miPlataFuturo:'Calculando lo que viene',informeComision:'Armando el informe',panelGeneral:'Revisando todos los edificios',pendienteCobrar:'Calculando lo pendiente de cobrar',
+  gcEstado:'Cargando los gastos comunes',gcEmitir:'Emitiendo la liquidación',cerrarMes:'Cerrando el mes',exportContador:'Armando el Excel',analizarFactura:'Leyendo la factura con IA',gcLeerComprobante:'Leyendo el comprobante con IA',
+  certAnalizar:'Leyendo el certificado con IA',docAnalizar:'Leyendo el documento con IA',impPrevia:'Leyendo el archivo',impAplicar:'Importando los datos',importarMarcas:'Importando las marcas',bcImportar:'Leyendo el extracto',
+  auditoria:'Cargando la auditoría',auditoriaSuper:'Cargando la auditoría',verArchivo:'Abriendo el archivo',gcReciboPdf:'Armando el recibo',gcConstanciaPdf:'Armando la constancia',generarActaPdf:'Armando el acta en PDF',
+  enviarWaAsamblea:'Enviando por WhatsApp',crearMeet:'Creando la reunión de Meet',empresaPanel:'Cargando Mi empresa',clima:'Cargando el pronóstico',personal:'Cargando el personal',demoRestablecer:'Copiando la demo'};
+// Fuera de PROG_TXT, el aviso sale solo si la llamada viene de algo que la persona acaba de hacer (en el último segundo), no de cargas de fondo.
+// "change" cuenta aparte: en una lista desplegable pasan varios segundos entre que se abre y se elige.
+let progUlt=0,progGr=null;const progToque=()=>{progUlt=Date.now()};['pointerdown','click','keydown','change','drop'].forEach(t=>addEventListener(t,progToque,true));
 function progIni(txt){let w=document.getElementById('prog_wrap');if(!w){w=document.createElement('div');w.id='prog_wrap';w.className='prog-wrap';w.setAttribute('aria-live','polite');document.body.appendChild(w)}
   const e=document.createElement('div');e.className='prog';e.innerHTML='<div class="prog-c"><span class="prog-i run"></span><span class="prog-t"></span><button type="button" class="prog-x">Cerrar</button></div><div class="prog-b"><i></i></div>';
   e.querySelector('.prog-t').textContent=trTxt(txt)+'...';e.querySelector('.prog-x').onclick=()=>e.remove();w.appendChild(e);
@@ -663,10 +671,14 @@ function progIni(txt){let w=document.getElementById('prog_wrap');if(!w){w=docume
 function progFin(e,ok,txt){if(!e)return;clearInterval(e._t);const b=e.querySelector('.prog-b>i'),i=e.querySelector('.prog-i');b.style.width='100%';
   i.className='prog-i '+(ok?'ok':'err');i.textContent=ok?'✓':'!';if(!ok)e.classList.add('err');e.querySelector('.prog-t').textContent=trTxt(txt);
   setTimeout(()=>{e.style.transition='opacity .3s';e.style.opacity='0';setTimeout(()=>e.remove(),320)},ok?2600:7000)}
-function progEnvolver(fn,pr){if(PROG_NO[fn]||(!PROG_TXT[fn]&&Date.now()-progUlt>1000))return pr;const txt=PROG_TXT[fn]||'Procesando';let e=null;
-  const t=setTimeout(()=>{e=progIni(txt)},PROG_YA[fn]?0:700);
-  return pr.then(r=>{clearTimeout(t);const err=r&&r.error;if(e)progFin(e,!err,err?'No se pudo completar':'Listo');return r},
-    x=>{clearTimeout(t);if(e)progFin(e,false,'No se pudo completar');throw x})}
+function progEnvolver(fn,pr){const fijo=PROG_TXT[fn],suyo=Date.now()-progUlt<=1000;if(PROG_NO[fn]||(!fijo&&!suyo))return pr;let e=null,g=null;
+  const txt=fijo||PROG_NOM[fn]||(VC_LEER_CLI[fn]?'Cargando':'Procesando');
+  const t=setTimeout(()=>{if(fijo){e=progIni(txt);return}
+    // Varias llamadas a la vez comparten un solo cuadro; termina cuando terminan todas.
+    if(progGr&&progGr.n>0)g=progGr;else{if(progGr&&progGr.e)progGr.e.remove();g=progGr={n:0,mal:false,e:progIni(txt)}}g.n++},PROG_YA[fn]?0:700);
+  const fin=ok=>{clearTimeout(t);if(suyo)progToque(); // lo que se recarga después de guardar también avisa
+    const m=ok?'Listo':'No se pudo completar';if(e)progFin(e,ok,m);if(g){if(!ok)g.mal=true;if(--g.n<=0)progFin(g.e,!g.mal,g.mal?'No se pudo completar':m)}};
+  return pr.then(r=>{fin(!(r&&r.error));return r},x=>{fin(false);throw x})}
 function api(fn,...a){
   if(VCW&&VC_NOOP[fn])return Promise.resolve({});
   if(VCW&&!VC_LEER_CLI[fn])return Promise.reject(new Error(VC_MSG));
@@ -1864,8 +1876,22 @@ function mpFuturoV(X,head,tabs){const f=X.f;
       <div class="small muted">Reparto según el ${esc(f.criterio==='m2'?'metraje':f.criterio==='igual'?'reparto en partes iguales':'coeficiente')} de cada unidad, sin intereses ni recargos. Si la obra se paga con el fondo de reserva, lo que sale de cada unidad puede ser menos.</div>`}
   const simC=`<div class="pr-card stack-sm"><div style="font-weight:700;font-size:17px">Simulador de obras y presupuestos</div><div class="small muted">Cuánto le toca a cada unidad si se aprueba una oferta, en un pago o en cuotas.</div>${sim}</div>`;
   return`<section class="stack" style="gap:14px">${head}${tabs}${uSel?`<div class="row" style="gap:8px">${uSel}${X.fCargando?'<span class="small muted">Actualizando…</span>':''}</div>`:''}${simC}${proy}</section>`}
-function mpVar(a,b){if(b==null||!(b>0))return'';const p=Math.round((a-b)/b*100);if(Math.abs(p)<3)return'<span class="small muted">igual</span>';
-  return`<span class="small" style="color:${p>0?MP_COLOR.rojo:MP_COLOR.verde};font-weight:600">${p>0?'▲':'▼'} ${Math.abs(p)} %</span>`}
+function mpVar(a,b){if(b==null||!(b>0))return'';if(Math.abs(a-b)<.5)return'<span class="small muted">igual</span>';const x=Math.abs((a-b)/b*100),p=a>b?1:-1,n=x<10?Math.max(.1,Math.round(x*10)/10):Math.round(x);
+  return`<span class="small${x<3?' muted':''}" style="${x<3?'':'color:'+(p>0?MP_COLOR.rojo:MP_COLOR.verde)+';font-weight:600'}">${p>0?'▲':'▼'} ${String(n).replace('.',',')} %</span>`}
+// Ayuda "¿Cómo se calculan estos números?": la cuenta escrita con los números de cada rubro y los meses que entran, para rehacerla.
+function mpComoV(rubros,meses,total,prom){if(!meses||!meses.length||prom==null)return'';
+  const n=meses.length,ult=meses[n-1],nm=m=>MESES[+m.slice(5)-1].slice(0,3)+' '+m.slice(2,4),ej=rubros.filter(r=>r.promedio>0&&r.total>0).sort((a,b)=>Math.abs(b.total/b.promedio-1)-Math.abs(a.total/a.promedio-1))[0];
+  const pc=(a,b)=>(a<b?'−':'+')+String(Math.round(Math.abs((a-b)/b*100)*10)/10).replace('.',',')+' %';
+  return`<details class="ayuda"><summary>¿Cómo se calculan estos números?</summary><div class="stack-sm small" style="margin-top:8px">
+    <div><strong>Gasto:</strong> la suma de las facturas y los gastos sin factura cargados en ese mes, según el mes al que corresponden y no la fecha de pago. Los que están en dólares se pasan a pesos.</div>
+    <div><strong>Mes anterior:</strong> el mismo rubro un mes antes.</div>
+    <div><strong>Promedio:</strong> lo gastado en ${n===1?'el mes anterior':'los '+n+' meses anteriores'} con gastos cargados (hasta 12), dividido ${n}. Un mes sin gastos en ese rubro cuenta como $ 0. El mes que estás mirando no entra.</div>
+    <div><strong>Porcentaje:</strong> (gasto del mes − valor con el que se compara) ÷ ese valor × 100. ▲ se gastó más, ▼ se gastó menos.</div>
+    ${ej?`<div class="aviso" style="margin:0"><strong>Ejemplo, ${esc(ej.rubro)}:</strong><br>Promedio: (${ej.meses.map(x=>money(x.total)).join(' + ')}) ÷ ${n} = <strong>${money(ej.promedio)}</strong><br>Porcentaje: (${money(ej.total)} − ${money(ej.promedio)}) ÷ ${money(ej.promedio)} × 100 = <strong>${pc(ej.total,ej.promedio)}</strong></div>`:''}
+    <div class="scroll"><table class="table small"><thead><tr><th>Rubro</th>${meses.map(x=>`<th class="r nw">${nm(x.mes)}</th>`).join('')}<th class="r">Promedio</th></tr></thead><tbody>
+      ${rubros.map(r=>`<tr><td>${esc(r.rubro)}</td>${r.meses.map(x=>`<td class="r nw">${money(x.total)}</td>`).join('')}<td class="r nw"><strong>${money(r.promedio)}</strong></td></tr>`).join('')}
+      <tr><td><strong>Total</strong></td>${meses.map(x=>`<td class="r nw"><strong>${money(x.total)}</strong></td>`).join('')}<td class="r nw"><strong>${money(prom)}</strong></td></tr></tbody></table></div>
+    <div class="muted">Para revisar un mes gasto por gasto: pestaña “Este mes”, elegí el mes y tocá cada rubro.</div></div></details>`}
 // "Para la comisión" (v84): informe del mes con el control automático, los fondos y lo pendiente (informeComision en InformeComision.gs).
 function icCargar(){const X=S.mp||(S.mp={}),n=X.icN=(X.icN||0)+1;X.icCarg=true;X.icErr='';X.icMsg='';render();
   api('informeComision',S.token,X.icMes||'').then(r=>{if(X.icN!==n)return;X.icCarg=false;X.ic=r;X.icMes=r.mes;render()}).catch(e=>{if(X.icN!==n)return;X.icCarg=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.icErr=msgErr(e);render()})}
@@ -1891,8 +1917,8 @@ function icV(X,head,tabs){const d=X.ic;if(!d&&!X.icCarg&&!X.icErr)setTimeout(icC
   const dec=d.decidir.length?`<div class="pr-card stack-sm" style="border-left:6px solid ${MP_COLOR.ambar}"><div style="font-weight:700;font-size:16px">Esperan una respuesta de la comisión</div>${d.decidir.map(x=>`<div><div style="font-weight:600">${esc(x.titulo)}</div><div class="small muted">${esc(x.detalle)}</div></div>`).join('')}</div>`:'';
   const aud=`<div class="pr-card stack-sm" style="border-left:6px solid ${col}"><div style="font-weight:700;font-size:16px">Control del mes: ${A.nivel==='verde'?'sin observaciones':[nR?nR+(nR===1?' alerta':' alertas'):'',nA?nA+(nA===1?' cosa para mirar':' cosas para mirar'):''].filter(Boolean).join(' y ')}</div>
     <div class="small muted">${A.revisados} ${A.revisados===1?'gasto revisado':'gastos revisados'}.</div>${tope(A.senales,s=>lin(`<div style="font-weight:600">${esc(s.titulo)}</div><div class="small muted">${esc(s.detalle)}</div>`,s.nivel==='rojo'?'Alerta':'Mirar',s.nivel==='rojo'))}</div>`;
-  const g=d.gasto,gas=card('Gastos de '+mesLabel(d.mes).toLowerCase()+': '+money(g.total),`<div class="small">${g.anterior!=null?`Mes anterior ${money(g.anterior)} ${mpVar(g.total,g.anterior)}`:''}${g.promedio!=null?` · Promedio ${money(g.promedio)} ${mpVar(g.total,g.promedio)}`:''}</div>
-    ${g.rubros.length?`<div class="scroll"><table class="table small"><thead><tr><th>Rubro</th><th class="r">Gasto</th><th class="r">Mes anterior</th><th class="r">Promedio</th></tr></thead><tbody>${g.rubros.map(r=>`<tr><td>${esc(r.rubro)}</td><td class="r nw">${money(r.total)}</td><td class="r nw">${mpVar(r.total,r.anterior)||'—'}</td><td class="r nw">${mpVar(r.total,r.promedio)||'—'}</td></tr>`).join('')}</tbody></table></div>`:nada('No hay gastos cargados en este mes.')}
+  const g=d.gasto,gas=card('Gastos de '+mesLabel(d.mes).toLowerCase()+': '+money(g.total),`<div class="small">${g.anterior!=null?`Mes anterior ${money(g.anterior)} ${mpVar(g.total,g.anterior)}`:''}${g.promedio!=null?` · Promedio de ${g.mesesPromedio} ${g.mesesPromedio===1?'mes':'meses'} ${money(g.promedio)} ${mpVar(g.total,g.promedio)}`:''}</div>
+    ${g.rubros.length?`<div class="scroll"><table class="table small"><thead><tr><th>Rubro</th><th class="r">Gasto</th><th class="r">Mes anterior</th><th class="r">Promedio</th></tr></thead><tbody>${g.rubros.map(r=>`<tr><td>${esc(r.rubro)}</td><td class="r nw">${money(r.total)}</td>${[r.anterior,r.promedio].map(v=>`<td class="r nw">${v==null?'—':money(v)+'<div>'+mpVar(r.total,v)+'</div>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${g.rubros.filter(r=>r.nota).map(r=>`<div class="small muted"><strong>${esc(r.rubro)}:</strong> ${esc(r.nota)}</div>`).join('')}${mpComoV(g.rubros,g.mesesAnteriores,g.total,g.promedio)}`:nada('No hay gastos cargados en este mes.')}
     ${d.comentario?`<div class="small"><strong>Comentario de la administración:</strong> <span style="white-space:pre-line">${esc(d.comentario.texto)}</span></div>`:''}`);
   const fon=d.fondos?card('Fondos al cierre del mes',`<div class="scroll"><table class="table small"><thead><tr><th>Fondo</th><th class="r">Saldo anterior</th><th class="r">Cobranza</th><th class="r">Gastos</th><th class="r">Otros movimientos</th><th class="r">Saldo</th></tr></thead><tbody>${d.fondos.map(f=>`<tr><td>${esc(f.nombre)}</td>${[f.anterior,f.cobranza,f.gastos,f.creditos-f.debitos].map(v=>`<td class="r nw">${money(v,f.moneda)}</td>`).join('')}<td class="r nw" style="font-weight:700;${f.actual<0?'color:'+MP_COLOR.rojo:''}">${money(f.actual,f.moneda)}</td></tr>`).join('')}</tbody></table></div>`):'';
   const D=d.deuda,plata=(u,s)=>[u?money(u):'',s?money(s,'USD'):''].filter(Boolean).join(' y ');
@@ -1929,6 +1955,7 @@ function miPlataV(){const X=S.mp||(S.mp={abiertos:{}});X.abiertos=X.abiertos||{}
     <div class="small">${d.totalAnterior!=null?`Mes anterior ${money(d.totalAnterior)} ${mpVar(d.total,d.totalAnterior)}`:''}${d.totalPromedio!=null?` · Promedio de ${d.mesesPromedio} ${d.mesesPromedio===1?'mes':'meses'} ${money(d.totalPromedio)} ${mpVar(d.total,d.totalPromedio)}`:''}</div>
     ${un?`<div style="font-size:18px;margin-top:4px">Tu parte (${esc(d.base)}): <strong>${money(d.tuParte)}</strong></div>`:''}
     ${cuo.length?`<div class="small" style="margin-top:4px">${cuo.map(c=>`Te liquidaron ${c.cuenta!==un?'(inquilino) ':''}<strong>${money(c.total,c.moneda)}</strong>${c.partes.length?': '+c.partes.map(p=>esc(p.concepto)+' <span class="nw">'+money(p.monto,c.moneda)+'</span>').join(' · '):''}`).join('<br>')}</div>`:''}
+    ${mpComoV(d.rubros,d.mesesAnteriores,d.total,d.totalPromedio)}
     ${d.cobroFijo&&un?`<div class="small muted">Desde que la asamblea aprobó un cobro fijo por mes, lo que pagás no cambia con el gasto de cada mes: la diferencia sale de los fondos o queda en ellos.</div>`:''}
     ${un?`<div class="small muted">Tu parte es una estimación: el gasto de cada rubro por tu ${esc(d.criterio==='m2'?'superficie':d.criterio==='igual'?'parte':'coeficiente')}.</div>`:''}</div>`;
   const max=Math.max(1,...d.rubros.map(r=>r.total));
@@ -1936,7 +1963,7 @@ function miPlataV(){const X=S.mp||(S.mp={abiertos:{}});X.abiertos=X.abiertos||{}
       <button class="row" style="all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap" data-act="mpRub" data-id="${esc(r.rubro)}" aria-expanded="${ab?'true':'false'}">
         <span style="font-weight:700;flex:1;min-width:140px">${ab?'▾':'▸'} ${esc(r.rubro)}</span>
         <span>${money(r.total)}</span>${un?`<span class="small muted">tu parte ${money(r.tuParte)}</span>`:''}
-        ${r.anterior!=null?`<span class="small muted">vs. mes anterior</span>${mpVar(r.total,r.anterior)}`:''}${r.promedio!=null?`<span class="small muted">vs. promedio</span>${mpVar(r.total,r.promedio)}`:''}</button>
+        ${r.anterior!=null?`<span class="small muted">vs. mes anterior</span>${mpVar(r.total,r.anterior)}`:''}${r.promedio!=null?`<span class="small muted">vs. promedio</span>${mpVar(r.total,r.promedio)}`:''}</button>${r.nota?`<div class="sub">${esc(r.nota)}</div>`:''}
       <div style="height:8px;border-radius:4px;background:var(--div)"><div style="height:8px;border-radius:4px;width:${Math.round(r.total/max*100)}%;background:var(--acc,#1a73e8)"></div></div>
       ${ab?`<div class="scroll"><table class="table small"><thead><tr><th>Gasto</th><th class="r">Edificio</th>${un?'<th class="r">Tu parte</th>':''}<th></th></tr></thead><tbody>
         ${r.items.map(i=>`<tr><td><strong>${esc(i.proveedor)}</strong>${i.numero?' · Nº '+esc(i.numero):''}${i.detalle?`<div class="muted">${esc(i.detalle)}</div>`:''}${i.usd?`<div class="muted">US$ ${fmtNum(i.usd)}</div>`:''}</td>
@@ -2179,6 +2206,11 @@ function jornadas(marcas){const g={};
     const p=k.split('|');return{key:p[0],fecha:p[1],marcas:l,tramos:tr,min,inc:tr.some(t=>t.inc)}})}
 const hm=min=>Math.floor(min/60)+' h '+String(min%60).padStart(2,'0');
 
+// Estado de cada persona: lo calcula el servidor (perEstado_ en Personal.gs) con las certificaciones, las licencias y lo que puso la administración.
+const PE_ESTADOS=[['','Automático (según licencias y certificados)'],['medica','Con licencia médica'],['licencia','De licencia'],['suspendido','Suspendido'],['ausente','Ausente']];
+const PE_EST_CLS={activo:'tag-verde',medica:'tag-naranja',licencia:'tag-accent',suspendido:'tag-accent-2',ausente:'tag-naranja',baja:'tag-neutral'};
+function empEstadoV(e){const x=e.est||{k:e.activo?'activo':'baja',t:e.activo?'Activo':'Baja'};
+  return`<span class="tag ${PE_EST_CLS[x.k]||'tag-neutral'}">${esc(x.t)}</span>${x.desde||x.hasta?`<div class="sub">${x.hasta?'hasta el '+fechaUy(x.hasta):'desde el '+fechaUy(x.desde)}</div>`:''}${x.nota?`<div class="sub">${esc(x.nota)}</div>`:''}`}
 function personalV(){const P=S.per,adm=esAdmin(),ed=S.ed||{};
   const cab=`<header class="stack-sm"><div class="kicker">${kicker()}</div><h1>Personal del edificio</h1>
     <p class="muted lead">Quién trabaja en el edificio y sus entradas y salidas. Las marcas del reloj de huella (Cloudtimes) se importan del reporte que se descarga de cloudtimes.com.uy; si el reloj falla, el administrador las carga a mano con el motivo.</p>
@@ -2190,14 +2222,15 @@ function personalV(){const P=S.per,adm=esAdmin(),ed=S.ed||{};
   if(P.sub==='licencias'||P.sub==='certificados')cuerpo=licCuerpoV(P.sub);
   else if(P.sub==='personal'){
     const fila=e=>`<tr><td><div style="font-weight:600">${esc(nomEmp(e))}</div><div class="sub">${esc(e.cargo||'')}${e.horario?' · '+esc(horarioTxt(e.horario)):''}</div></td>
-      ${adm?`<td class="num nw">${esc(ciFmt(e.cedula))}${e.cedula&&!ciValida(e.cedula)?' <span class="tag tag-accent-2" title="El dígito verificador no coincide">revisar</span>':''}</td>`:''}
+      <td class="nw">${empEstadoV(e)}</td>
+      ${adm?`<td class="num nw">${e.cedula?esc(ciFmt(e.cedula)):'<span class="muted">falta</span>'}${e.cedula&&!ciValida(e.cedula)?' <span class="tag tag-accent-2" title="El dígito verificador no coincide">revisar</span>':''}</td>`:''}
       <td class="nw">${e.celular?esc(e.celular)+' '+waBtn(e.celular):'<span class="muted">—</span>'}</td>
       ${adm?`<td>${e.direccion?esc(e.direccion):'<span class="muted">—</span>'}${e.omnibus?`<div class="sub">Ómnibus: ${esc(e.omnibus)}</div>`:''}</td>`:''}
       <td class="nw">${e.alta?fechaUy(e.alta)+`<div class="antig" title="${e.baja?'Tiempo que trabajó':'Tiempo que lleva trabajando'}">${esc(antiguedad(e.alta,e.baja))}</div>`:'—'}${e.baja?`<div class="sub">baja ${fechaUy(e.baja)}</div>`:''}</td>
       <td class="nw r"><button class="btn btn-ghost small" data-act="empVer" data-id="${esc(e.id)}">${adm?'Ver / editar':'Ver'}</button></td></tr>`;
     cuerpo=`${adm?'<div class="noprint"><button class="btn btn-primary" data-act="empNuevo">Alta de personal</button></div>':''}
-    <section class="scroll">${d.personal.length?`<table class="table" style="min-width:${adm?980:620}px"><thead><tr><th>Persona</th>${adm?'<th>Cédula</th>':''}<th>Celular</th>${adm?'<th>Dirección</th>':''}<th>Alta</th><th></th></tr></thead><tbody>
-      ${act.map(fila).join('')}${bajas.length?`<tr><td colspan="${adm?6:4}" class="sub" style="padding-top:18px">Dados de baja</td></tr>${bajas.map(fila).join('')}`:''}</tbody></table>`:'<p class="muted">Todavía no hay personal cargado.</p>'}</section>`}
+    <section class="scroll">${d.personal.length?`<table class="table" style="min-width:${adm?1080:720}px"><thead><tr><th>Persona</th><th>Estado</th>${adm?'<th>Cédula</th>':''}<th>Celular</th>${adm?'<th>Dirección</th>':''}<th>Alta</th><th></th></tr></thead><tbody>
+      ${act.map(fila).join('')}${bajas.length?`<tr><td colspan="${adm?7:5}" class="sub" style="padding-top:18px">Dados de baja</td></tr>${bajas.map(fila).join('')}`:''}</tbody></table>`:'<p class="muted">Todavía no hay personal cargado.</p>'}</section>`}
   else{
     const meses=[...new Set(d.mesesConMarcas.concat([hoyIso().slice(0,7),P.mes]))].sort().reverse();
     const selMes=`<select class="input" style="width:auto;min-width:170px" data-chg="perMes" aria-label="Mes">${meses.map(k=>`<option value="${k}" ${k===P.mes?'selected':''}>${mesLabel(k)}</option>`).join('')}</select>`;
@@ -2282,7 +2315,7 @@ function ceFormV(m){const L=S.per.lic,ps=L.personas.filter(p=>p.activo||p.id===m
       <div class="field"><label for="cf_m">Médico</label><input id="cf_m" class="input" maxlength="100" value="${esc(m.medico||'')}"></div><div class="field"><label for="cf_s">Institución (mutualista, BPS…)</label><input id="cf_s" class="input" maxlength="100" value="${esc(m.sociedad||'')}"></div>
       <div class="field"><label for="cf_t">Tipo</label><select id="cf_t" class="input">${(L.tipos||[]).map(t=>`<option ${t===m.ct?'selected':''}>${esc(t)}</option>`).join('')}</select></div><div class="field"><label for="cf_n">Nota</label><input id="cf_n" class="input" maxlength="500" value="${esc(m.nota||'')}"></div></div>
     <p class="err">${esc(m.error||'')}</p>
-    <div class="dialog-actions"><button class="btn btn-secondary" data-act="ceCancelar">Cancelar</button><button class="btn btn-primary" data-act="ceGuardar" ${m.guardando||m.subiendo?'disabled':''}>${m.guardando?'Guardando...':'Guardar'}</button></div></div></div>`}
+    <div class="dialog-actions"><button class="btn btn-secondary" data-act="certCancelar">Cancelar</button><button class="btn btn-primary" data-act="ceGuardar" ${m.guardando||m.subiendo?'disabled':''}>${m.guardando?'Guardando...':'Guardar'}</button></div></div></div>`}
 function ceLeer(m){const e=document.getElementById('cf_emp');if(e&&!e.disabled)m.empleado=e.value;m.desde=val('cf_d');m.hasta=val('cf_h');m.medico=val('cf_m');m.sociedad=val('cf_s');m.ct=val('cf_t');m.nota=val('cf_n');return m}
 async function ceArchivo(file){const m=S.modal;if(!m||m.tipo!=='ceForm'||!file)return;ceLeer(m);if(file.size>15*1024*1024){m.error='El archivo pesa más de 15 MB.';render();return}
   m.subiendo=true;m.error='';render();
@@ -2324,6 +2357,8 @@ function empleadoV(m){const e=m.e,adm=esAdmin()&&m.editable,ed=(S.ed&&S.ed.direc
       ${campo('em_omn','Ómnibus que toma para llegar',e.omnibus,{full:true,attr:'placeholder="ej. 121 o D10 (se puede consultar con Cómo llega)"'})}
       <div class="field"><label for="em_alta">Fecha de alta${e.alta?` <span class="antig">· ${esc(antiguedad(e.alta,e.baja))}</span>`:''}</label><input id="em_alta" class="input" type="date" value="${esc(e.alta||'')}"></div>
       <div class="field"><label>&nbsp;</label><label class="row small" style="cursor:pointer;min-height:36px"><input id="em_act" type="checkbox" ${e.activo!==false?'checked':''}> Activo (destildá para darlo de baja)</label></div>
+      <div class="field"><label for="em_est">Estado</label><select id="em_est" class="input">${PE_ESTADOS.map(([k,t])=>`<option value="${k}" ${k===(e.estado||'')?'selected':''}>${t}</option>`).join('')}</select><div class="sub">En automático pasa solo a licencia médica o de licencia según lo cargado en Certificaciones y Licencias. Elegí otro para ponerlo a mano.</div></div>
+      <div class="field"><label for="em_esth">Hasta (opcional)</label><input id="em_esth" class="input" type="date" value="${esc(e.estadoHasta||'')}"><div class="sub">Solo para el estado puesto a mano: pasada esa fecha vuelve a automático.</div></div>
       <div class="field"><label for="em_lic">Días de licencia por año</label><input id="em_lic" class="input" type="number" min="1" max="60" value="${esc(e.licBase||'')}" placeholder="20"><div class="sub">Vacío = 20 (Ley 12.590). Se suma 1 día cada 4 años de antigüedad desde el 5.º año.</div></div>
       <div class="field full"><label for="em_not">Notas</label><textarea id="em_not" class="input" rows="2" maxlength="1000" style="resize:vertical">${esc(e.notas||'')}</textarea></div>
     </div>
@@ -2338,7 +2373,7 @@ function empleadoV(m){const e=m.e,adm=esAdmin()&&m.editable,ed=(S.ed&&S.ed.direc
     <p class="err">${esc(m.error||'')}</p>${m.aviso?`<div class="aviso warn">${esc(m.aviso)}</div>`:''}
     <div class="dialog-actions">${adm&&e.id?'<button class="btn btn-ghost" data-act="empEliminar" style="margin-right:auto">Eliminar</button>':''}<button class="btn btn-secondary" data-act="cerrar">${adm?'Cancelar':'Cerrar'}</button>${adm?`<button class="btn btn-primary" data-act="empGuardar" ${m.guardando?'disabled':''}>${m.guardando?'Guardando...':'Guardar'}</button>`:''}</div></div></div>`}
 function leerEmp(m){return Object.assign({},m.e,{nombre:val('em_nom').trim(),apellido:val('em_ape').trim(),cedula:val('em_ci').replace(/\D/g,''),celular:val('em_cel').trim(),cargo:val('em_cargo').trim(),horario:horarioDe(m),
-  direccion:val('em_dir').trim(),omnibus:val('em_omn').trim(),alta:val('em_alta'),activo:document.getElementById('em_act').checked,notas:val('em_not'),licBase:val('em_lic')})}
+  direccion:val('em_dir').trim(),omnibus:val('em_omn').trim(),alta:val('em_alta'),activo:document.getElementById('em_act').checked,notas:val('em_not'),licBase:val('em_lic'),estado:val('em_est'),estadoHasta:val('em_est')?val('em_esth'):''})}
 
 function marcaV(m){const l=(S.per.d?S.per.d.personal:[]).filter(e=>e.activo&&e.cedula);
   return`<div class="backdrop"><div class="dialog" style="width:min(520px,100%)">
@@ -2386,7 +2421,7 @@ function leerReporte(file){if(!file)return;const m={tipo:'importar',nombre:file.
     Object.assign(m,{hojas,hoja:0,cargando:false});prepImp(m);render()}))
   .catch(e=>{m.cargando=false;m.error=msgErr(e);render()})}
 function prepImp(m){const h=m.hojas[m.hoja];m.aoa=h.aoa;m.hi=filaHeader(h.aoa);m.head=(h.aoa[m.hi]||[]).map((c,i)=>String(c||'').trim()||'Columna '+(i+1));m.map=adivinarCols(m.head);m.res=interpretar(m)}
-function importarV(m){
+function ctImportarV(m){
   const sel=(k,lab)=>`<div class="field"><label>${lab}</label><select class="input" data-imp="${k}"><option value="">—</option>${(m.head||[]).map((h,i)=>`<option value="${i}" ${m.map&&m.map[k]===i?'selected':''}>${esc(h)}</option>`).join('')}</select></div>`;
   const r=m.res||{filas:[],errs:[]},cis={};(S.per.d?S.per.d.personal:[]).forEach(e=>cis[e.cedula]=nomEmp(e));
   const sin=[...new Set(r.filas.filter(f=>!cis[f.cedula]).map(f=>f.cedula))];
@@ -2466,7 +2501,7 @@ function modalV(){
   if(m.tipo==='visor')return visorV(m);
   if(m.tipo==='edpick')return edPickV();
   if(m.tipo==='vc')return vcV(m);
-  if(m.tipo==='prResumen')return resumenV(m);
+  if(m.tipo==='prResumen')return prResumenV(m);
   if(m.tipo==='prElim')return eliminarPrV(m);
   if(m.tipo==='confElim')return confElimV(m);
   if(m.tipo==='inq')return inqV(m);
@@ -2504,7 +2539,7 @@ function modalV(){
   if(m.tipo==='ceForm')return ceFormV(m);
   if(m.tipo==='pendiente')return pendienteV(m);
   if(m.tipo==='marca')return marcaV(m);
-  if(m.tipo==='importar')return importarV(m);
+  if(m.tipo==='importar')return ctImportarV(m);
   if(m.tipo==='personas')return personasV(m);
   if(m.tipo==='archivos')return archivosV(m);
   if(m.tipo==='contador')return contadorV(m);
@@ -4168,7 +4203,7 @@ async function analizarPr(id,soloOf,comparar,forzar){const P=S.pres;let p=(P.lis
     P.analizando='';P.msgErr=false;const r=pend.length===1&&p.analisis.resumenes[pend[0].id];
     P.msg=(P.msg?P.msg+' ':'')+(comparar&&p.ofertas.length>1?'Comparación lista.':pend.length?'Resumen listo.':'');if(r&&r.aviso){P.msg+=' '+r.aviso;P.msgErr=true}render();return p}
   catch(e){P.analizando='';if(/SESION/.test(msgErr(e)))return errorServidor(e);P.msg='No se pudo terminar: '+msgErr(e);P.msgErr=true;render()}}
-function resumenV(m){const p=selP(),o=p&&p.ofertas.find(x=>x.id===m.of),r=p&&o&&resDe(p,o);if(!r)return '';const d=r.d;
+function prResumenV(m){const p=selP(),o=p&&p.ofertas.find(x=>x.id===m.of),r=p&&o&&resDe(p,o);if(!r)return '';const d=r.d;
   const filas=PR_CAMPOS.map(([k,n])=>{const v=valorPr(p,o,k);return(Array.isArray(v)?v.length:v)?`<div class="k">${esc(n)}</div><div>${Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':esc(v)}</div>`:''}).join('');
   return`<div class="backdrop"><div class="dialog" style="width:min(760px,100%)">
     <div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">${esc(nomOf(o))} · ${money(o.monto,o.moneda)}</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>
@@ -5895,7 +5930,7 @@ function empCtasFormV(l){return`<div class="stack-sm">${l.map((c,i)=>`<div class
 function empLeerCtas(){const X=S.fac,l=(X.empCtas||[]);return l.map((c,i)=>{const o={id:c.id||''};EMP_CTA.forEach(([k])=>o[k]=val('emp_c'+i+'_'+k).trim());return o})}
 function empresaV(){const X=S.fac,d=X.emp;if(!d&&!X.empCargando&&!X.empErrorCarga){X.empCargando=true;api('empresaVer',S.token).then(r=>{X.emp=r;X.empCargando=false;render()}).catch(e=>{X.empCargando=false;X.empErrorCarga=msgErr(e);render()})}
   const caja=(t,cuerpo,sec)=>`<section class="stack-sm" style="max-width:880px;padding:16px;border:1px solid var(--div);border-radius:4px;background:var(--surface)"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3>${t}</h3>${d&&X.empEdit!==sec?`<button class="btn btn-ghost small" data-act="empEditar" data-id="${sec}" ${X.empEdit?'disabled':''}>Editar</button>`:''}</div>${cuerpo}</section>`;
-  const botones=sec=>`<p class="err">${esc(X.empError||'')}</p><div class="row" style="gap:8px"><button class="btn btn-primary small" data-act="empGuardar" data-id="${sec}" ${X.empOcupado?'disabled':''}>${X.empOcupado?'Guardando...':'Guardar'}</button><button class="btn btn-ghost small" data-act="empCancelar">Cancelar</button></div>`;
+  const botones=sec=>`<p class="err">${esc(X.empError||'')}</p><div class="row" style="gap:8px"><button class="btn btn-primary small" data-act="facEmpGuardar" data-id="${sec}" ${X.empOcupado?'disabled':''}>${X.empOcupado?'Guardando...':'Guardar'}</button><button class="btn btn-ghost small" data-act="empCancelar">Cancelar</button></div>`;
   const head=`<h2>Empresa que factura</h2><p class="muted small">Solo lo ve el superusuario. Sirve para el alta en Mercado Pago, la e-Factura y lo que pida el contador.</p>`;
   if(!d)return head+(X.empErrorCarga?`<p class="err">${esc(X.empErrorCarga)}</p>`:'<p class="muted">Cargando...</p>');
   const e=d.empresa,c=d.contador,ctas=d.cuentas||[];
@@ -6411,7 +6446,7 @@ const ACT_V11={
   empCancelar:()=>{const X=S.fac;X.empEdit=null;X.empError='';X.empCtas=null;render()},
   empCtaAgregar:()=>{const X=S.fac;X.empCtas=empLeerCtas();X.empCtas.push({banco:'Itaú',moneda:'UYU',tipo:'',numero:'',sucursal:'',titular:(X.emp.empresa||{}).razonSocial||'',nota:''});render()},
   empCtaQuitar:i=>{const X=S.fac;X.empCtas=empLeerCtas();X.empCtas.splice(+i,1);render()},
-  empGuardar:sec=>{const X=S.fac;if(X.empOcupado)return;const d={};
+  facEmpGuardar:sec=>{const X=S.fac;if(X.empOcupado)return;const d={};
     if(sec==='cuentas')d.cuentas=X.empCtas=empLeerCtas();
     else{const o={};EMP_F[sec].forEach(([k])=>o[k]=val('emp_'+sec+'_'+k).trim());d[sec]=o}
     X.empOcupado=true;X.empError='';render();
@@ -7099,7 +7134,7 @@ const ACT={
   ceNuevo:id=>{S.modal={tipo:'ceForm',empleado:id,ct:'enfermedad',desde:'',hasta:'',medico:'',sociedad:'',nota:''};render()},
   ceEditar:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(!x)return;S.modal={tipo:'ceForm',id:x.id,empleado:x.empleado,ct:x.tipo,desde:x.desde,hasta:x.hasta,medico:x.medico,sociedad:x.sociedad,nota:x.nota};render()},
   ceVer:id=>{const x=S.per.lic.certificaciones.find(z=>z.id===id);if(x&&x.archivoId)verArchivoApp(x.archivoId,x.archivo)},
-  ceCancelar:()=>{const m=S.modal;S.modal=null;if(m&&!m.id&&m.fileId)api('certDescartar',S.token,m.fileId).catch(()=>{});render()},
+  certCancelar:()=>{const m=S.modal;S.modal=null;if(m&&!m.id&&m.fileId)api('certDescartar',S.token,m.fileId).catch(()=>{});render()},
   ceGuardar:()=>{const m=S.modal;if(!m||m.tipo!=='ceForm')return;ceLeer(m);
     if(!m.desde||!m.hasta){m.error='Completá desde y hasta.';render();return}m.guardando=true;m.error='';render();
     api('certGuardar',S.token,{id:m.id||'',empleado:m.empleado,fileId:m.fileId||'',archivo:m.archivo||'',desde:m.desde,hasta:m.hasta,medico:m.medico,sociedad:m.sociedad,tipo:m.ct,nota:m.nota}).then(r=>{S.per.lic=r;S.modal=null;S.sync='Certificación guardada';render()}).catch(e=>{m.guardando=false;m.error=msgErr(e);render()})},
@@ -7113,11 +7148,12 @@ const ACT={
     m.hor[k]=m.hor[k]?null:(['ma','mi','ju','vi'].indexOf(k)>=0&&lu&&lu[0]?lu.slice():['','']);render()},
   empGuardar:()=>{const m=S.modal;if(!m)return;const e=leerEmp(m);m.e=e;
     if(e.nombre.length<2||e.apellido.length<2){m.error='Poné nombre y apellido.';render();return}
-    if(e.cedula.length<6){m.error='Poné la cédula (solo números).';render();return}
+    const sinCi=!e.cedula&&e.id&&S.per.d&&S.per.d.personal.some(x=>x.id===e.id&&!x.cedula); // ya estaba cargada sin cédula: se puede guardar igual
+    if(!sinCi&&e.cedula.length<6){m.error='Poné la cédula (solo números).';render();return}
     const he=horarioError(m);if(he){m.error=he;render();return}
-    if(!ciValida(e.cedula)&&!m.ciOk){m.ciOk=true;m.aviso='El dígito verificador de la cédula no coincide. Revisala; si es correcta (por ejemplo, un documento extranjero), tocá Guardar de nuevo.';render();return}
+    if(!sinCi&&!ciValida(e.cedula)&&!m.ciOk){m.ciOk=true;m.aviso='El dígito verificador de la cédula no coincide. Revisala; si es correcta (por ejemplo, un documento extranjero), tocá Guardar de nuevo.';render();return}
     m.guardando=true;m.error='';render();
-    api('guardarEmpleado',S.token,e).then(()=>{S.modal=null;S.per.msg='Guardado: '+nomEmp(e)+'.';S.per.msgErr=false;cargarPersonal()}).catch(err=>{m.guardando=false;m.error=msgErr(err);render()})},
+    api('guardarEmpleado',S.token,e).then(()=>{S.modal=null;S.per.msg='Guardado: '+nomEmp(e)+'.'+(sinCi?' Falta la cédula: sin ella no se le asignan las marcas del reloj.':'');S.per.lic=null;S.per.msgErr=false;cargarPersonal()}).catch(err=>{m.guardando=false;m.error=msgErr(err);render()})},
   empEliminar:()=>{const m=S.modal;if(!m||!m.e.id)return;if(!confirm('¿Eliminar a '+nomEmp(m.e)+'? Si tiene marcas, conviene darlo de baja (destildar Activo).'))return;
     api('eliminarEmpleado',S.token,m.e.id).then(()=>{S.modal=null;cargarPersonal()}).catch(err=>{m.error=msgErr(err);render()})},
   ctImportar:()=>{const e=document.getElementById('fileup_ct');e.value='';e.click()},
@@ -7687,25 +7723,25 @@ function resumenV(){const r=(S.resumenes||{})[S.mes],E=S.resEd&&S.resEd.mes===S.
     <p class="muted small">${E.ia?'Borrador escrito por Claude con los datos del mes. Revisalo y cambiá lo que quieras antes de guardarlo: lo van a leer todos los propietarios.':'Escribí un comentario para los propietarios sobre este mes.'}</p>
     ${E.cargando?'<p><span class="spin"></span>&nbsp; Claude está leyendo los gastos del mes y escribiendo el borrador...</p>':`<textarea id="res_txt" class="input" rows="9" maxlength="3000" data-chg="resTxt" aria-label="Comentario de la administración">${esc(E.texto||'')}</textarea>`}
     ${E.err?`<div class="aviso warn">${esc(E.err)}</div>`:''}
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-primary" data-act="resGuardar" ${E.cargando||E.guardando?'disabled':''}>${E.guardando?'Guardando...':'Guardar en el informe'}</button>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-primary" data-act="rmGuardar" ${E.cargando||E.guardando?'disabled':''}>${E.guardando?'Guardando...':'Guardar en el informe'}</button>
     ${S.ia==='claude'?`<button class="btn btn-secondary" data-act="resIA" ${E.cargando||E.guardando?'disabled':''}>${E.texto?'Volver a redactar con IA':'Redactar con IA'}</button>`:''}
-    <button class="btn btn-ghost" data-act="resCancelar" ${E.guardando?'disabled':''}>Cancelar</button></div></section>`;
+    <button class="btn btn-ghost" data-act="rmCancelar" ${E.guardando?'disabled':''}>Cancelar</button></div></section>`;
   if(r)return`<section class="stack res-com" style="gap:10px"><h3>Comentario de la administración</h3>${resParrafos(r.texto)}
     <div class="muted small">${esc(r.por)}${r.fecha?' · '+esc(fechaHora(r.fecha)):''}</div>
-    ${adm?`<div class="row noprint" style="gap:8px"><button class="btn btn-ghost small" data-act="resEditar">Editar</button><button class="btn btn-ghost small" data-act="resQuitar">Quitar</button></div>`:''}</section>`;
+    ${adm?`<div class="row noprint" style="gap:8px"><button class="btn btn-ghost small" data-act="rmEditar">Editar</button><button class="btn btn-ghost small" data-act="resQuitar">Quitar</button></div>`:''}</section>`;
   if(!adm)return'';
   return`<section class="noprint res-vacio"><div class="aviso"><b>Comentario del mes.</b> Sumale al informe unas líneas para los propietarios: qué pasó con los gastos, qué subió y qué viene.
-    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.ia==='claude'?'<button class="btn btn-primary small" data-act="resIA">&#10024; Redactar con IA</button>':''}<button class="btn btn-secondary small" data-act="resEditar">Escribir a mano</button></div></div></section>`}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${S.ia==='claude'?'<button class="btn btn-primary small" data-act="resIA">&#10024; Redactar con IA</button>':''}<button class="btn btn-secondary small" data-act="rmEditar">Escribir a mano</button></div></div></section>`}
 function resLeerTxt(){const t=document.getElementById('res_txt');if(t&&S.resEd)S.resEd.texto=t.value}
 Object.assign(ACT,{
-  resEditar:()=>{const r=(S.resumenes||{})[S.mes];S.resEd={mes:S.mes,texto:r?r.texto:'',ia:false};render();setTimeout(()=>{const t=document.getElementById('res_txt');if(t)t.focus()},0)},
-  resCancelar:()=>{S.resEd=null;render()},
+  rmEditar:()=>{const r=(S.resumenes||{})[S.mes];S.resEd={mes:S.mes,texto:r?r.texto:'',ia:false};render();setTimeout(()=>{const t=document.getElementById('res_txt');if(t)t.focus()},0)},
+  rmCancelar:()=>{S.resEd=null;render()},
   resIA:()=>{resLeerTxt();const E=S.resEd&&S.resEd.mes===S.mes?S.resEd:(S.resEd={mes:S.mes,texto:'',ia:true});
     if(E.texto&&E.ia===false&&!confirm('Vas a reemplazar el texto por un borrador nuevo de la IA. ¿Seguimos?'))return;
     E.cargando=true;E.err='';E.ia=true;const mes=S.mes;render();
     apiLargo('resumenMesIA',S.token,mes).then(r=>{if(S.resEd!==E)return;E.cargando=false;E.texto=r.texto||'';render()})
     .catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);if(S.resEd!==E)return;E.cargando=false;E.err=msgErr(e);render()})},
-  resGuardar:()=>{resLeerTxt();const E=S.resEd;if(!E)return;const t=String(E.texto||'').trim();if(!t){E.err='Escribí el comentario o tocá Cancelar.';render();return}
+  rmGuardar:()=>{resLeerTxt();const E=S.resEd;if(!E)return;const t=String(E.texto||'').trim();if(!t){E.err='Escribí el comentario o tocá Cancelar.';render();return}
     E.guardando=true;E.err='';render();
     api('resumenMesGuardar',S.token,E.mes,t,E.ia).then(m=>{S.resumenes=m||{};S.resEd=null;render()})
     .catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);E.guardando=false;E.err=msgErr(e);render()})},
