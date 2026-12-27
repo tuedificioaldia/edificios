@@ -527,25 +527,28 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 .pr-g{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}@media (max-width:980px){.pr-g{grid-template-columns:minmax(0,1fr)}}
 .pr-marco{border:1px solid var(--div);border-radius:4px;background:var(--bg);position:relative;min-width:0}.pr-marco.full{position:fixed;inset:0;z-index:70;border:0;border-radius:0;display:flex;flex-direction:column}
 .pr-barra{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--div)}.pr-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.pr-ley span{display:inline-flex;align-items:center;gap:6px}.pr-ley i{width:12px;height:12px;border-radius:2px;background:var(--q);display:block}
-.pr-scroll{overflow:auto;padding:18px 12px}.pr-marco.full .pr-scroll{flex:1}
+.pr-scroll{overflow:auto;padding:18px 12px;max-height:78vh;cursor:grab;touch-action:pan-x pan-y}.pr-scroll:focus-visible{outline-offset:-2px}.pr-scroll.mueve,.pr-scroll.mueve *{cursor:grabbing!important;user-select:none}.pr-marco.full .pr-scroll{flex:1;max-height:none}
+.pr-pct{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:0 10px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}.pr-ayu{padding:7px 12px;border-top:1px solid var(--div)}
+.pr-zoom{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#1b1a19e6;color:#fff;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;padding:10px 24px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}.pr-zoom.on{opacity:1;transition:none}
 .pr-caja{margin:0 auto;overflow:hidden}.pr-dib{position:relative;transform-origin:0 0}.pr-dib svg{position:absolute;inset:0;overflow:visible}
 .q-p{--q:var(--accent)}.q-s{--q:#7a5cc4}.q-a{--q:var(--verde)}.q-g{--q:var(--m700)}.q-v{--q:#7d7774}.pr-g .dec{--q:var(--naranja)}html[data-theme="dark"] .q-s{--q:#a78bfa}
 .pr-n{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;font-family:inherit;color:var(--text);text-align:left;padding:4px 10px 4px 13px;border:1px solid var(--q,var(--div));border-left-width:4px;border-radius:4px;background:color-mix(in srgb,var(--q) 9%,var(--bg));cursor:pointer;line-height:1.2}
 .pr-n b{font-size:14px;font-weight:600}.pr-n span{font-size:12px;color:var(--muted)}.pr-n:hover{background:color-mix(in srgb,var(--q) 17%,var(--bg))}.pr-n.on{box-shadow:0 0 0 2px var(--q)}
+.pr-n.prox{border-style:dashed;background:var(--bg)}.pr-n.prox span{color:var(--naranja);font-weight:600}
 .pr-n.dec{border-left-width:1px;border-radius:24px;text-align:center;align-items:center;padding:4px 12px}
 .pr-n.fin{border:1px solid var(--q);border-radius:20px;align-items:center;text-align:center;padding:2px 10px;cursor:default;--q:var(--n800)}.pr-n.fin.ok{--q:var(--verde)}.pr-n.fin.mal{--q:var(--rojo)}
 .pr-l{fill:none;stroke:var(--c);stroke-width:1.5}.pr-f{fill:var(--c)}.pr-l.nr,.pr-f.nr{--c:color-mix(in srgb,var(--text) 55%,var(--bg))}.pr-l.si,.pr-f.si,.pr-e.si{--c:var(--verde)}.pr-l.no,.pr-f.no,.pr-e.no{--c:var(--rojo)}.pr-l.vu,.pr-f.vu,.pr-e.vu{--c:var(--naranja)}.pr-l.no,.pr-l.vu{stroke-dasharray:5 4}
 .pr-e{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;line-height:1.2;color:var(--c,var(--text));background:var(--bg);padding:1px 6px;white-space:nowrap}.pr-e.vu{writing-mode:vertical-rl;transform:translate(-50%,-50%) rotate(180deg);padding:6px 1px}
 .pr-det{position:sticky;bottom:0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--div);background:var(--surface)}.pr-det[hidden]{display:none}.pr-det p{margin-top:4px;max-width:68ch}
 .pr-pasos{display:flex;flex-direction:column}.pr-p{display:grid;grid-template-columns:28px 1fr;gap:12px;text-align:left;font:inherit;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--div);padding:11px 6px;cursor:pointer}.pr-p:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}.pr-p.on{background:var(--a100)}.pr-p .k{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--bg);background:var(--q)}.pr-p .d{display:block;font-size:14px;line-height:1.45;margin-top:4px}
-@media print{.pr-g{display:block}.pr-marco{border:0}.pr-det{display:none}}
+@media print{.pr-g{display:block}.pr-marco{border:0}.pr-det,.pr-zoom{display:none}.pr-scroll{max-height:none}}
 </style>
 </head>
 <body>
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=95; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=96; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -1526,7 +1529,7 @@ function panelV(c){
   </section>`:hay&&esLector()?`<p class="small noprint"><button class="btn btn-secondary" data-act="verArchivosMes" data-id="${esc(S.mes)}">Ver las facturas y comprobantes de ${esc(mesLabel(S.mes).toLowerCase())}</button></p>`:''}
   <section class="stack">
     <div class="row" style="align-items:flex-end;gap:20px"><h2 style="margin-right:auto">Facturas</h2>
-      <div class="row noprint">${esLector()&&S.proveedores.some(p=>p.reparto)?'<button class="btn btn-ghost" data-act="tab" data-id="reparto">Reparto por apartamento</button>':''}${adm&&S.sheetUrl?`<a class="btn btn-secondary" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">Abrir planilla &#8599;</a>`:''}
+      <div class="row noprint">${esLector()&&((S.ed&&S.ed.gc)||S.proveedores.some(p=>p.reparto))?'<button class="btn btn-ghost" data-act="tab" data-id="reparto">Reparto por apartamento</button>':''}${adm&&S.sheetUrl?`<a class="btn btn-secondary" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">Abrir planilla &#8599;</a>`:''}
       ${adm?'<button class="btn btn-secondary" data-act="nuevoSF" title="Solo para casos excepcionales">Gasto sin factura</button><button class="btn btn-primary" data-act="nueva">Nueva factura</button>':''}</div></div>
     <div class="seg" style="align-self:flex-start">${filtros.map(([k,l])=>`<button class="${S.filtro===k?'on':''}" data-act="filtro" data-id="${k}">${l} <span class="muted small">${c.delMes.filter(r=>c.match(r,k)).length}</span></button>`).join('')}</div>
     <div class="scroll"><table class="table tfact" style="min-width:860px">
@@ -2449,9 +2452,9 @@ function proveedoresV(){
       return`<tr><td style="font-weight:600">${esc(p.proveedor)}${p.servicio?`<div><span class="tag ${p.servicio==='vigilancia'?'tag-vig':'tag-outline'}">${p.servicio==='vigilancia'?'&#128737; ':''}${esc(servNom(p.servicio))}</span></div>`:''}</td>${esLector()?`<td class="num">${esc(p.rut||'—')}</td>`:''}<td>${esc(p.categoria||'')}</td>
       ${!(adm||esLector())?`<td>${p.reclamos?`<a class="nw" href="${esc(telHref(p.reclamos))}">${esc(p.reclamos)}</a>`:'<span class="muted">—</span>'}</td>`:''}${adm||esLector()?`<td>${contactoResumen(p)}<div class="row" style="gap:4px;margin-top:4px">${adm?`<button class="btn btn-ghost small" data-act="provContacto" data-id="${id}">${tieneContacto(p)?'Editar contacto':'Agregar contacto'}</button>`:''}${p.direccion?`<button class="btn btn-ghost small" data-act="provMapa" data-id="${id}">Ver mapa</button>`:''}</div></td>`:''}
       <td>${adm?`<label class="row small" style="cursor:pointer;gap:8px;flex-wrap:nowrap"><input type="checkbox" ${m?'checked':''} data-chg="prov" data-id="${id}" aria-label="Mantenimiento mensual"> ${m?'Sí':'No, puntual'}</label>`:(m?'Sí':'No, puntual')}</td>
-      ${esLector()?`<td>${adm?`<select class="input small" style="width:auto" data-chg="provRep" data-id="${id}" aria-label="Reparto de ${esc(p.proveedor)}">${REP_OPC.map(([k,l])=>`<option value="${k}" ${(p.reparto||'')===k?'selected':''}>${l}</option>`).join('')}</select>
+      ${esLector()?`<td>${adm?`<select class="input small" style="width:auto" data-chg="provRep" data-id="${id}" aria-label="Reparto de ${esc(p.proveedor)}">${repOpc().map(([k,l])=>`<option value="${k}" ${(p.reparto||'')===k?'selected':''}>${l}</option>`).join('')}</select>
         ${p.reparto&&variasTorres()?`<select class="input small" style="width:auto;margin-top:4px" data-chg="provRepT" data-id="${id}" aria-label="Torre del reparto"><option value="">Todo el complejo</option>${torresEd().map(t=>`<option value="${esc(t.id)}" ${p.repartoTorre===t.id?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select>`:''}`
-        :`<span class="small">${esc(repLab(p.reparto))}${p.reparto&&p.repartoTorre?' · '+esc(nomTorre(p.repartoTorre)):''}</span>`}${lqCompleto()?lqProvV(p,id,adm):''}</td>`:''}
+        :`<span class="small">${esc(repOpc().find(x=>x[0]===(p.reparto||''))[1])}${p.reparto&&p.repartoTorre?' · '+esc(nomTorre(p.repartoTorre)):''}</span>`}${lqCompleto()?lqProvV(p,id,adm):''}</td>`:''}
       <td class="r num">${fs.length}</td><td class="nw">${ult?mesLabel(ult):'—'}</td>
       <td class="nw r"><button class="btn btn-ghost small" data-act="histProv" data-id="${id}">Historial</button></td></tr>`}).join('')}
   </tbody></table>${l.length?'':'<p class="muted" style="padding:20px 0">Todavía no hay proveedores.</p>'}</section>
@@ -2613,6 +2616,11 @@ function rangoPeriodo(){const y=anioHoy(),p=S.periodo;
   if(p.modo==='anio')return{desde:p.anio,hasta:p.anio,titulo:String(p.anio)};
   return{desde:y,hasta:y,titulo:'Año '+y}}
 function mesesRango(r){const out=[],hm=hoyIso().slice(0,7);for(let y=r.desde;y<=r.hasta;y++)for(let m=1;m<=12;m++)out.push(y+'-'+('0'+m).slice(-2));return S.periodo.modo==='cinco'?out.filter(k=>k<=hm):out}
+// Período sin datos: dice desde y hasta qué mes hay y ofrece ir al último año con datos, en lugar de dejar el lugar del gráfico vacío.
+function sinDatosV(que,meses){const l=[...new Set(meses)].sort(),r=rangoPeriodo();
+  if(!l.length)return`<p class="muted">Todavía no hay ${que}.</p>`;
+  const a=l[0],b=l[l.length-1],m=k=>mesLabel(k).toLowerCase();
+  return`<div class="aviso">No hay ${que} en ${esc(String(r.titulo).toLowerCase())}, por eso no hay gráfico. ${a===b?'Hay solo de '+m(a)+'.':'Hay desde '+m(a)+' hasta '+m(b)+'.'} <button class="btn btn-ghost small" data-act="periodoAnio" data-id="${b.slice(0,4)}">Ver ${b.slice(0,4)}</button></div>`}
 function periodoV(){const y=anioHoy(),p=S.periodo,anios=Array.from({length:10},(_,i)=>y-i);
   return`<div class="row noprint"><div class="seg">${[['actual','Año actual'],['anterior','Año anterior'],['cinco','Últimos 5 años']].map(([k,l])=>`<button class="${p.modo===k?'on':''}" data-act="periodo" data-id="${k}">${l}</button>`).join('')}</div>
   <select class="input" style="width:auto;min-width:150px" data-chg="anio" aria-label="Elegir año"><option value="">Elegir año...</option>${anios.map(a=>`<option value="${a}" ${p.modo==='anio'&&p.anio===a?'selected':''}>${a}</option>`).join('')}</select></div>`}
@@ -2816,7 +2824,7 @@ function cuentaV(mon,meses){
   const nombre=mon==='USD'?'dólares':'pesos';
   return`<section class="stack" style="gap:18px">
     <h2>Cuenta en ${nombre}</h2>
-    ${conSaldo.length?barChart(data,{mon,maxLab:S.periodo.modo==='cinco'?5:12,titulo:'Saldo al inicio de cada mes en '+nombre}):'<p class="muted">Todavía no hay saldos cargados para este período.</p>'}
+    ${conSaldo.length?barChart(data,{mon,maxLab:S.periodo.modo==='cinco'?5:12,titulo:'Saldo al inicio de cada mes en '+nombre}):sinDatosV('saldos cargados en '+nombre,S.saldos.filter(x=>numOrNull(x['saldo'+mon])!=null).map(x=>x.mes))}
     <div class="scroll"><table class="table" style="min-width:980px"><thead><tr><th>Mes</th><th class="r">Saldo al día 1</th><th class="r">+ Ingresos</th><th class="r">− Pagos</th><th class="r">= Saldo esperado al cierre</th><th class="r">Saldo real al día 1 del mes siguiente</th><th>Control</th></tr></thead><tbody>
     ${filas.slice().reverse().map(x=>`<tr>
       <td class="nw" style="font-weight:600">${mesLabel(x.k)}</td>
@@ -2863,7 +2871,7 @@ function cotizacionV(){
     <div class="stat"><div class="muted small">Promedio de venta</div><div class="v">${prom?'$ '+fmt2(prom):'—'}</div><div class="muted small">de los meses con dato</div></div>
   </section>
   ${sinDatoConUsd.length?`<div class="aviso warn">Hay facturas en dólares en meses sin cotización guardada (${sinDatoConUsd.map(x=>mesLabel(x.k).toLowerCase()).join(', ')}). Se están calculando con la del mes guardado más cercano.</div>`:''}
-  ${conDato.length?`<section class="stack" style="gap:15px"><h3>Venta por mes</h3>${barChart(data,{prom,maxLab:cinco?5:12,titulo:'Cotización de venta por mes'})}</section>`:''}
+  ${conDato.length?`<section class="stack" style="gap:15px"><h3>Venta por mes</h3>${barChart(data,{prom,maxLab:cinco?5:12,titulo:'Cotización de venta por mes'})}</section>`:sinDatosV('cotizaciones guardadas',S.cotiz.filter(x=>+x.venta>0).map(x=>x.mes))}
   <section class="scroll"><table class="table" style="min-width:880px">
     <thead><tr><th>Mes</th><th class="r">Venta</th><th class="r">Compra</th><th>Guardada el</th><th>Origen</th><th class="r">Facturas en USD</th><th class="r">En pesos</th></tr></thead><tbody>
     ${filas.slice().reverse().map(x=>{const u=sumas(x.usd).USD;return`<tr>
@@ -2905,7 +2913,16 @@ function verifV(k){const v=S.cierres.verif[k];if(!v)return '';
 function cierresV(){
   const adm=esAdmin(),C=S.cierres,hm=hoyIso().slice(0,7),ant=mesAnt(hm),gh=C.github;
   const cab=`<header class="stack-sm"><div class="kicker">Contabilidad · Exportación</div><h1>Cierres de mes</h1>
-    <p class="muted lead">Al cerrar un mes se guarda una foto que no se modifica: un archivo JSON con todos los datos del mes (facturas, cotización, totales y conciliación BROU) con su huella SHA-256, y la rendición de cuentas en Markdown para la comisión. Cada cierre se encadena con el del mes anterior; si algo cambia después, “Verificar” lo detecta.</p></header>`;
+    <p class="muted lead">Cerrar un mes es sacarle una foto a sus cuentas cuando ya están revisadas: gastos, pagos y saldos del banco. La foto no se modifica, y si después alguien cambia algo de ese mes, “Verificar” lo muestra.</p>
+    <details class="ayuda"><summary>¿Qué significa cada cosa?</summary><div class="stack-sm small" style="margin-top:8px;max-width:760px">
+      <div><strong>Cuándo cerrar:</strong> cuando el mes tiene todos los gastos cargados y pagados, y el saldo del banco del día 1 del mes siguiente.</div>
+      <div><strong>Versión vigente:</strong> la última foto de ese mes, la que vale.</div>
+      <div><strong>Versión reemplazada:</strong> una foto anterior del mismo mes. Si hubo que corregir algo y se volvió a cerrar, la vieja se guarda para que se pueda ver qué decía.</div>
+      <div><strong>Rendición:</strong> el resumen del mes para leer o mandar a la comisión: gastos por rubro, facturas, pagos y control del banco. Se baja como archivo .md, que se abre con cualquier editor de texto.</div>
+      <div><strong>Archivo de control:</strong> los mismos datos completos en un archivo .json. No hace falta abrirlo: sirve para comprobar que nada cambió.</div>
+      <div><strong>Verificar:</strong> compara la foto con lo que hay cargado hoy y dice si algo cambió.</div>
+      <div><strong>Huella:</strong> un código que sale de los datos. Si cambia un solo número, el código es otro.</div>
+      <div>Cerrar un mes no bloquea nada: se puede seguir cargando y corrigiendo. Si corregís algo, volvé a cerrarlo.</div></div></details></header>`;
   if(!C.lista)return`<main class="wrap">${cab}${C.error?`<p class="err">${esc(C.error)}</p><div><button class="btn btn-secondary" data-act="recargarCierres">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>'}</main>`;
   const meses=[...new Set(S.facturas.map(mesDe).filter(Boolean).concat([hm,ant]))].filter(k=>k<=hm).sort().reverse();
   if(!C.mes||meses.indexOf(C.mes)<0)C.mes=meses.find(k=>k<hm&&!cierreDe(k))||ant;
@@ -2919,7 +2936,7 @@ function cierresV(){
     <div class="stat"><div class="muted small">Meses cerrados</div><div class="v">${nMeses}</div><div class="muted small">${pl(lista.length,'versión guardada','versiones guardadas')}</div></div>
     <div class="stat"><div class="muted small">Último cierre</div><div class="v" style="font-size:30px">${ult?esc(mesLabel(ult.mes)):'—'}</div><div class="muted small">${ult?esc(fechaHora(ult.fecha))+' · v'+ult.version:'Todavía no hay cierres'}</div></div>
     <div class="stat"><div class="muted small">Meses con facturas sin cerrar</div><div class="v" style="${sinCerrar.length?'color:var(--m700)':''}">${sinCerrar.length}</div><div class="muted small">${sinCerrar.length?esc(sinCerrar.slice(0,3).map(x=>mesLabel(x)).join(', '))+(sinCerrar.length>3?'...':''):'Todo al día'}</div></div>
-    <div class="stat"><div class="muted small">Copia en GitHub</div><div class="v" style="font-size:30px">${gh&&gh.configurado?'Activa':'No'}</div><div class="muted small">${gh&&gh.configurado?esc(gh.repo)+' · '+esc(gh.carpeta||'(raíz)')+' · rama '+esc(gh.rama):'Los archivos quedan solo en Drive'}</div></div>
+    ${!gh?'':`<div class="stat"><div class="muted small">Copia en GitHub</div><div class="v" style="font-size:30px">${gh&&gh.configurado?'Activa':'No'}</div><div class="muted small">${gh&&gh.configurado?esc(gh.repo)+' · '+esc(gh.carpeta||'(raíz)')+' · rama '+esc(gh.rama):'Los archivos quedan solo en Drive'}</div></div>`}
   </section>
   ${adm?`<section class="stack" style="gap:15px;max-width:880px"><h3>Cerrar un mes</h3>
     <div class="row">
@@ -2935,20 +2952,20 @@ function cierresV(){
       <li>En Apps Script, Configuración del proyecto → Propiedades del script, agregá GITHUB_TOKEN y GITHUB_REPO (usuario/repositorio).</li>
       <li>Ejecutá <span class="hash">probarGithub</span> desde el editor. Los cierres ya hechos se suben con “Subir a GitHub”.</li></ol></details>`:''}
   </section>`:''}
-  <section class="stack" style="gap:15px"><h3>Cierres guardados</h3>
-    ${lista.length?`<div class="scroll"><table class="table tfact" style="min-width:900px"><thead><tr><th>Mes</th><th>Versión</th><th>Cerrado</th><th>Huella SHA-256</th><th>GitHub</th><th></th></tr></thead><tbody>
-    ${lista.map(c=>{const v=+c.version===vig[c.mes],id=esc(c.mes+'|'+c.version);return`<tr${v?'':' style="opacity:.65"'}>
+  <section class="stack" style="gap:15px"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">Cierres guardados</h3>${lista.length>nMeses?`<button class="btn btn-ghost small" data-act="cieTodas" aria-expanded="${!!C.todas}">${C.todas?'Ocultar las reemplazadas':'Ver también las reemplazadas ('+(lista.length-nMeses)+')'}</button>`:''}</div>
+    ${lista.length?`<div class="scroll"><table class="table tfact" style="min-width:900px"><thead><tr><th>Mes</th><th>Versión</th><th>Cerrado</th><th>Huella</th>${gh?'<th>GitHub</th>':''}<th></th></tr></thead><tbody>
+    ${lista.filter(c=>C.todas||+c.version===vig[c.mes]).map(c=>{const v=+c.version===vig[c.mes],id=esc(c.mes+'|'+c.version);return`<tr${v?'':' style="opacity:.65"'}>
       <td class="nw"><a href="#" data-act="irMes" data-id="${esc(c.mes)}" style="font-weight:600">${esc(mesLabel(c.mes))}</a></td>
-      <td class="nw">v${esc(c.version)} ${v?'<span class="tag tag-accent">Vigente</span>':'<span class="tag tag-neutral">Reemplazada</span>'}</td>
+      <td class="nw">v${esc(c.version)} ${v?'<span class="tag tag-accent" title="La última foto de este mes: la que vale">Vigente</span>':'<span class="tag tag-neutral" title="Una foto anterior: se guarda como historia">Reemplazada</span>'}</td>
       <td><div class="nw">${esc(fechaHora(c.fecha))}</div><div class="sub">${esc(c.nombre||c.usuario)}</div>${c.nota?`<div class="sub">${esc(c.nota)}</div>`:''}</td>
       <td><span class="hash" title="${esc(c.hash)}">${esc(c.hash.slice(0,16))}…</span>${c.anterior?`<div class="sub" title="Encadenado al cierre anterior: ${esc(c.anterior)}">&#8627; anterior <span class="hash">${esc(c.anterior.slice(0,8))}…</span></div>`:''}</td>
-      <td>${ghTag(c.github)}</td>
+      ${gh?`<td>${ghTag(c.github)}</td>`:''}
       <td><div class="acc" style="max-width:300px">
         <button class="btn btn-secondary btn-sm" data-act="verArch" data-id="${id}|md">Ver rendición</button>
-        <button class="btn btn-ghost small" data-act="descArch" data-id="${id}|md">Descargar .md</button>
-        <button class="btn btn-ghost small" data-act="descArch" data-id="${id}|json">Descargar .json</button>
+        <button class="btn btn-ghost small" data-act="descArch" data-id="${id}|md">Descargar rendición</button>
+        <button class="btn btn-ghost small" data-act="descArch" data-id="${id}|json" title="Los datos completos (.json), para comprobar que nada cambió">Archivo de control</button>
         ${v?`<button class="btn btn-ghost small" data-act="verificar" data-id="${esc(c.mes)}">Verificar</button>`:''}
-        ${adm&&gh&&gh.configurado&&!/^ok/.test(c.github)?`<button class="btn btn-ghost small" data-act="reintentarGh" data-id="${id}">Subir a GitHub</button>`:''}
+        ${esSuper()&&gh&&gh.configurado&&!/^ok/.test(c.github)?`<button class="btn btn-ghost small" data-act="reintentarGh" data-id="${id}">Subir a GitHub</button>`:''}
         ${esSuper()&&c.jsonUrl?`<a class="btn btn-ghost small" href="${esc(c.jsonUrl)}" target="_blank" rel="noopener">Drive &#8599;</a>`:''}
       </div></td></tr>${v?verifV(c.mes):''}`}).join('')}
     </tbody></table></div>`:'<p class="muted">Todavía no se cerró ningún mes.</p>'}
@@ -2972,7 +2989,7 @@ const audCnt=n=>(n>400?'Mostrando 400 de '+n:pl(n,'registro','registros'))+(S.au
 function audFilas(){const l=audFiltradas();
   return{n:l.length,html:l.slice(0,400).map(x=>`<tr><td class="nw num">${esc(x.fecha.slice(0,16))}</td>
     <td class="nw"><div style="font-weight:600">${esc(x.nombre||x.usuario)}</div>${x.nombre?`<div class="sub">${esc(x.usuario)}</div>`:''}${x.admin?`<div class="sub">Adm.: ${esc(x.admin)}</div>`:''}</td>
-    <td><span class="tag ${audTag(x.accion)}">${esc(x.accion)}</span>${x.edNombre&&(S.aud.sel==='*'||S.aud.sel==='gen')?`<div class="sub">${esc(x.edNombre)}</div>`:''}</td><td>${esc(x.objeto)}</td>
+    <td><span class="tag ${audTag(x.accion)}">${esc(x.accion)}</span>${x.edNombre&&(S.aud.sel==='*'||S.aud.sel==='gen'||S.aud.alcance==='mios')?`<div class="sub">${esc(x.edNombre)}</div>`:''}</td><td>${esc(x.objeto)}</td>
     <td class="sub" style="max-width:460px;word-break:break-word">${esc(x.detalle)}</td></tr>`).join('')}}
 function pintarAud(){const r=audFilas(),b=document.getElementById('aud_body'),c=document.getElementById('aud_cnt');if(b)b.innerHTML=r.html;if(c)c.textContent=audCnt(r.n)}
 // Superusuario: elige "Todos", "General", un edificio o "administrador + edificio" (sel = '*' | 'gen' | 'ed:<id>' | 'par:<id>|<usuario>').
@@ -2983,23 +3000,25 @@ function cargarAuditoria(){S.aud.cargando=true;S.aud.error='';render();
     .catch(e=>{S.aud.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);S.aud.error='No se pudo cargar: '+msgErr(e);render()});return}
   api('auditoria',S.token,S.aud.alcance).then(l=>{S.aud.lista=l||[];S.aud.cargando=false;render()})
   .catch(e=>{S.aud.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);S.aud.error='No se pudo cargar: '+msgErr(e);render()})}
-function auditoriaV(){const a=S.aud,l=a.lista||[],r=audFilas(),gen=esSuper()?(a.sel==='*'||a.sel==='gen'):a.alcance==='general';
+function auditoriaV(){const a=S.aud,l=a.lista||[],r=audFilas(),gen=esSuper()&&(a.sel==='*'||a.sel==='gen'),otro=!esSuper()&&a.alcance!=='edificio'?(S.misEdificios.find(e=>e.id===a.alcance)||{nombre:'Todos mis edificios'}).nombre:'';
   const usrs=[...new Set(l.map(x=>x.usuario))].sort(),accs=[...new Set(l.map(x=>x.accion.split(':')[0]))].sort();
   const aptos=[...new Set(l.map(x=>x.apto).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'es',{numeric:true})),adms=[...new Set(l.flatMap(x=>String(x.admin||'').split(',')).filter(Boolean))].sort();
   return`<main class="wrap">
-  <header class="stack-sm"><div class="kicker">Mantenimiento · ${gen?'Todos los edificios':esc(nomEd())}</div><h1>Auditoría</h1>
-    <p class="muted lead">${gen?'Registro general: altas y cambios de edificios y administradores, cotizaciones, migración e ingresos de administradores que no llegaron a un edificio.':'Registro de todo lo que se hace en este edificio: ingresos (también los fallidos y los bloqueos), facturas, autorizaciones, pagos, archivos, saldos, proveedores, carpetas, usuarios y cierres de mes. Las claves nunca se registran.'} La hoja “Auditoria” está protegida y solo la escribe el script.</p></header>
+  <header class="stack-sm"><div class="kicker">Mantenimiento · ${gen?'Todos los edificios':esc(otro||nomEd())}</div><h1>Auditoría</h1>
+    <p class="muted lead">${gen?'Registro general: altas y cambios de edificios y administradores, cotizaciones, migración e ingresos de administradores que no llegaron a un edificio.':'Registro de todo lo que se hace en '+(a.alcance==='mios'?'tus edificios':'el edificio')+': ingresos (también los fallidos y los bloqueos), facturas, autorizaciones, pagos, archivos, saldos, proveedores, carpetas, usuarios y cierres de mes. Las claves nunca se registran.'} La hoja “Auditoria” está protegida y solo la escribe el script.</p></header>
   ${esSuper()?`<div class="field noprint" style="max-width:560px"><label for="aud_sel">Ver la auditoría de</label><select id="aud_sel" class="input" data-chg="audSel">
     <option value="*" ${a.sel==='*'?'selected':''}>Todos los edificios y la general</option>
     <option value="gen" ${a.sel==='gen'?'selected':''}>General (sistema, administradores, cotizaciones)</option>
     ${(a.pares||[]).map(p=>`<option value="ed:${esc(p.id)}" ${a.sel==='ed:'+p.id?'selected':''}>${esc(p.nombre)} · todo</option>${p.admins.map(x=>`<option value="par:${esc(p.id)}|${esc(x.usuario)}" ${a.sel==='par:'+p.id+'|'+x.usuario?'selected':''}>${esc(x.nombre)} (${esc(x.usuario)}) + ${esc(p.nombre)}${x.activo?'':' · inactivo'}</option>`).join('')}`).join('')}
-  </select><div class="sub">Solo el superusuario. "Administrador + edificio" muestra lo que se hizo en ese edificio mientras él era el administrador designado (desde el 15/11/2026, cuando se empezó a registrar).</div></div>`:''}
+  </select><div class="sub">Solo el superusuario. "Administrador + edificio" muestra lo que se hizo en ese edificio mientras él era el administrador designado (desde el 15/11/2026, cuando se empezó a registrar).</div></div>`
+  :S.misEdificios.length>1?`<div class="field noprint" style="max-width:420px"><label for="aud_mio">Ver la auditoría de</label><select id="aud_mio" class="input" data-chg="audMio">
+    <option value="mios" ${a.alcance==='mios'?'selected':''}>Todos mis edificios</option>${S.misEdificios.map(e=>`<option value="${esc(e.id)}" ${(a.alcance==='edificio'?S.ed.id:a.alcance)===e.id?'selected':''}>${esc(e.nombre)}</option>`).join('')}</select></div>`:''}
   <div class="row noprint">
     <input id="aud_q" class="input" style="flex:1;min-width:220px;max-width:360px" placeholder="Buscar: proveedor, nº, usuario, monto..." value="${esc(a.q)}">
     <select class="input" style="width:auto" data-chg="audU" aria-label="Usuario"><option value="">Todos los usuarios</option>${usrs.map(u=>`<option ${u===a.usuario?'selected':''}>${esc(u)}</option>`).join('')}</select>
     <select class="input" style="width:auto" data-chg="audA" aria-label="Acción"><option value="">Todas las acciones</option>${accs.map(u=>`<option ${u===a.accion?'selected':''}>${esc(u)}</option>`).join('')}</select>
     ${aptos.length?`<select class="input" style="width:auto" data-chg="audP" aria-label="Apartamento"><option value="">Todos los apartamentos</option>${aptos.map(u=>`<option value="${esc(u)}" ${u===a.apto?'selected':''}>Apto ${esc(u)}</option>`).join('')}</select>`:''}
-    ${adms.length?`<select class="input" style="width:auto" data-chg="audM" aria-label="Administrador"><option value="">Todos los administradores</option>${adms.map(u=>`<option value="${esc(u)}" ${u===a.admin?'selected':''}>Administración: ${esc(u)}</option>`).join('')}</select>`:''}
+    ${esSuper()&&adms.length?`<select class="input" style="width:auto" data-chg="audM" aria-label="Administrador"><option value="">Todos los administradores</option>${adms.map(u=>`<option value="${esc(u)}" ${u===a.admin?'selected':''}>Administración: ${esc(u)}</option>`).join('')}</select>`:''}
     <button class="btn btn-secondary btn-sm" data-act="audRecargar" ${a.cargando?'disabled':''}>${a.cargando?'Cargando...':'Actualizar'}</button>
     ${S.sheetUrl&&!gen?`<a class="btn btn-ghost small" href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">Abrir planilla &#8599;</a>`:''}
   </div>
@@ -4392,33 +4411,43 @@ function leerAm(){const F=S.amForm;if(!F||!document.getElementById('am_n'))retur
 
 // ---------- reparto de gastos por apartamento (criterio de cada proveedor) ----------
 const REP_OPC=[['','No se reparte'],['igual','Igual por apartamento'],['coef','Por porcentaje'],['m2','Por metros cuadrados'],['personas','Por personas que viven']];
+// Sin criterio propio: con gastos comunes activos se usa el del edificio (así lo hace la liquidación); si no, no se reparte.
+const repOpc=()=>S.ed&&S.ed.gc?[['','Como el edificio ('+repLab(S.ed.gc.criterio||'coef').toLowerCase()+')']].concat(REP_OPC.slice(1)):REP_OPC;
 const repLab=k=>(REP_OPC.find(x=>x[0]===k)||REP_OPC[0])[1];
 function cargarReparto(){const R=S.rep,mes=S.mes;R.cargando=true;R.error='';render();
   api('repartoMes',S.token,mes).then(r=>{if(S.mes!==mes)return;R.d=r;R.cargando=false;render()}).catch(e=>{R.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);R.error=msgErr(e);render()})}
 const repMon=f=>f.moneda==='USD'?'USD':'UYU';
 function repartoV(){const R=S.rep,d=R.d&&R.d.mes===S.mes?R.d:null,vt=variasTorres();
   const head=`<header class="stack-sm"><div class="kicker">Finanzas · ${esc(nomEd())}</div><h1>Reparto por apartamento</h1>
-    <p class="muted lead">Cuánto le toca a cada apartamento de las facturas de ${esc(mesLabel(S.mes).toLowerCase())}, según el criterio de reparto de cada proveedor (se elige en <a href="#" data-act="tab" data-id="proveedores">Proveedores</a>). “Por personas” usa los residentes que vivieron en el apartamento ese mes: es el caso del agua caliente central.</p></header>`;
+    <p class="muted lead">Cuánto le toca a cada ${UN().s} de los gastos de ${esc(mesLabel(S.mes).toLowerCase())}, con y sin factura. ${d&&d.general?`Se reparten ${esc(repLab(d.general).toLowerCase())}, el criterio general del edificio, salvo los proveedores que tengan otro`:'Se usa el criterio de reparto de cada proveedor'} (se elige en <a href="#" data-act="tab" data-id="proveedores">Proveedores</a>). “Por personas” usa los residentes que vivieron en el apartamento ese mes: es el caso del agua caliente central.</p></header>`;
   if(!d)return`<main class="wrap">${head}${R.error?`<p class="err">${esc(R.error)}</p><div><button class="btn btn-secondary" data-act="repCargar">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Calculando...</p>'}</main>`;
-  const fs=d.facturas,mons=['UYU','USD'].filter(k=>fs.some(f=>repMon(f)===k)),usaP=fs.some(f=>f.criterio==='personas'),usaC=fs.some(f=>f.criterio==='coef');
+  const fs=d.facturas,mons=['UYU','USD'].filter(k=>fs.some(f=>repMon(f)===k)),usaP=fs.some(f=>f.criterio==='personas'),usaC=fs.some(f=>f.criterio==='coef'),un=UN();
   const tot=(u,mon)=>fs.filter(f=>repMon(f)===mon).reduce((a,f)=>a+(+f.montos[u]||0),0);
-  const avisos=fs.filter(f=>f.aviso).map(f=>esc(f.proveedor)+': '+esc(f.aviso));
+  // El mismo aviso en varios gastos se muestra una sola vez.
+  const av={};fs.filter(f=>f.aviso).forEach(f=>(av[f.aviso]=av[f.aviso]||[]).push(f.proveedor));const avisos=Object.keys(av).map(k=>(av[k].length===fs.length?'':esc([...new Set(av[k])].join(', '))+': ')+esc(k));
+  // Columnas: por rubro (por defecto, entra en la pantalla) o una por gasto.
+  const porR=R.por!=='gasto',cols=porR?repPorRubro(fs):fs.map(f=>({tit:esc(f.proveedor)+(f.numero?' <span class="muted">Nº '+esc(f.numero)+'</span>':''),sub:[f.detalle,repLab(f.criterio)+(f.torre?' · '+nomTorre(f.torre):''),f.sinFactura?'Sin factura':''],monto:f.monto,moneda:f.moneda,montos:f.montos}));
   return`<main class="wrap">${head}
-  ${fs.length?`<div class="row noprint" style="gap:8px"><button class="btn btn-secondary" data-act="repCsv">Descargar planilla (CSV)</button><button class="btn btn-ghost" data-act="imprimir">Imprimir</button><button class="btn btn-ghost" data-act="repCargar">Actualizar</button></div>
+  ${fs.length?`<div class="row noprint" style="gap:8px"><div class="seg" role="group" aria-label="Columnas"><button class="${porR?'on':''}" data-act="repPor" data-id="rubro" aria-pressed="${porR}">Por rubro</button><button class="${porR?'':'on'}" data-act="repPor" data-id="gasto" aria-pressed="${!porR}">Gasto por gasto</button></div><button class="btn btn-secondary" data-act="repCsv">Descargar planilla (CSV)</button><button class="btn btn-ghost" data-act="imprimir">Imprimir</button><button class="btn btn-ghost" data-act="repCargar">Actualizar</button></div>
+  ${d.cobroFijo?`<div class="aviso">Este mes se cobró el importe fijo que aprobó la asamblea. Esta tabla muestra cómo se reparte lo que se gastó, no lo que se le cobró a cada ${un.s}: eso está en <a href="#" data-act="tab" data-id="gastos">Gastos comunes</a>.</div>`:''}
   ${avisos.length?`<div class="aviso warn">${avisos.join('<br>')}</div>`:''}
   ${d.sinResidentes.length?`<div class="aviso warn">Sin personas cargadas en ${esc(mesLabel(S.mes).toLowerCase())}: ${d.sinResidentes.map(esc).join(', ')}. En el reparto por personas no pagan nada. Cargalas en Apartamentos → Residentes.</div>`:''}
-  <div class="scroll"><table class="table rep" style="min-width:${360+fs.length*150}px"><thead><tr><th>Apto</th>${vt?'<th>Torre</th>':''}${usaP?'<th class="r">Personas</th>':''}${usaC?'<th class="r">%</th>':''}
-    ${fs.map(f=>`<th class="r">${esc(f.proveedor)}${f.numero?' <span class="muted">Nº '+esc(f.numero)+'</span>':''}<div class="sub">${esc(repLab(f.criterio))}${f.torre?' · '+esc(nomTorre(f.torre)):''}</div><div class="sub">${money(f.monto,f.moneda)}</div></th>`).join('')}
+  <div class="scroll"><table class="table rep" style="min-width:${300+cols.length*(porR?115:150)}px"><thead><tr><th>${esBarrio()?'Casa':'Apto'}</th>${vt?'<th>Torre</th>':''}${usaP?'<th class="r">Personas</th>':''}${usaC?'<th class="r">%</th>':''}
+    ${cols.map(c=>`<th class="r">${c.tit}${c.sub.filter(Boolean).map(x=>`<div class="sub">${esc(x)}</div>`).join('')}<div class="sub">${money(c.monto,c.moneda)}</div></th>`).join('')}
     ${mons.map(k=>`<th class="r">Total${mons.length>1?' '+(k==='USD'?'USD':'$'):''}</th>`).join('')}</tr></thead><tbody>
     ${d.aptos.map(a=>`<tr><td style="font-weight:600">${esc(a.usuario)}${a.nombre?`<div class="sub">${esc(a.nombre)}</div>`:''}</td>${vt?`<td class="small">${esc(nomTorre(a.torre))}</td>`:''}${usaP?`<td class="r num">${a.personas}</td>`:''}${usaC?`<td class="r num">${String(a.coef).replace('.',',')}</td>`:''}
-      ${fs.map(f=>`<td class="r num">${a.usuario in f.montos?money(f.montos[a.usuario],f.moneda):'<span class="muted">—</span>'}</td>`).join('')}
-      ${mons.map(k=>`<td class="r num" style="font-weight:600">${money(tot(a.usuario,k),k)}</td>`).join('')}</tr>`).join('')}
+      ${cols.map(c=>`<td class="r num nw">${a.usuario in c.montos?money(c.montos[a.usuario],c.moneda):'<span class="muted">—</span>'}</td>`).join('')}
+      ${mons.map(k=>`<td class="r num nw" style="font-weight:600">${money(tot(a.usuario,k),k)}</td>`).join('')}</tr>`).join('')}
     </tbody><tfoot><tr><td style="font-weight:600">Total</td>${vt?'<td></td>':''}${usaP?`<td class="r num">${d.aptos.reduce((x,a)=>x+a.personas,0)}</td>`:''}${usaC?'<td></td>':''}
-      ${fs.map(f=>`<td class="r num" style="font-weight:600">${money(Object.values(f.montos).reduce((x,y)=>x+y,0),f.moneda)}</td>`).join('')}
-      ${mons.map(k=>`<td class="r num" style="font-weight:600">${money(d.aptos.reduce((x,a)=>x+tot(a.usuario,k),0),k)}</td>`).join('')}</tr></tfoot></table></div>`
-  :`<p class="muted">En ${esc(mesLabel(S.mes).toLowerCase())} no hay facturas de proveedores con criterio de reparto. Elegilo en <a href="#" data-act="tab" data-id="proveedores">Proveedores</a> (columna “Reparto”).</p>`}
+      ${cols.map(c=>`<td class="r num nw" style="font-weight:600">${money(Object.values(c.montos).reduce((x,y)=>x+y,0),c.moneda)}</td>`).join('')}
+      ${mons.map(k=>`<td class="r num nw" style="font-weight:600">${money(d.aptos.reduce((x,a)=>x+tot(a.usuario,k),0),k)}</td>`).join('')}</tr></tfoot></table></div>`
+  :`<p class="muted">En ${esc(mesLabel(S.mes).toLowerCase())} no hay gastos para repartir.${d.otras.length?' Elegí cómo se reparte cada proveedor en <a href="#" data-act="tab" data-id="proveedores">Proveedores</a> (columna “Reparto”).':''}</p>`}
   ${d.otras.length?`<p class="small muted">No se reparten (el proveedor no tiene criterio): ${d.otras.map(esc).join(' · ')}.</p>`:''}
   </main>`}
+// Una columna por rubro (y moneda), con la suma de lo que le toca a cada unidad.
+function repPorRubro(fs){const o={},l=[];fs.forEach(f=>{const k=f.rubro+'|'+repMon(f);let c=o[k];if(!c){c=o[k]={tit:esc(f.rubro||'Otros'),crit:{},monto:0,moneda:repMon(f),montos:{}};l.push(c)}
+    c.monto+=+f.monto||0;c.crit[repLab(f.criterio)]=1;Object.keys(f.montos).forEach(u=>c.montos[u]=(c.montos[u]||0)+(+f.montos[u]||0))});
+  l.forEach(c=>{const k=Object.keys(c.crit);c.sub=[k.length===1?k[0]:'Varios criterios']});return l.sort((a,b)=>a.moneda===b.moneda?b.monto-a.monto:a.moneda==='USD'?1:-1)}
 function repCsvTxt(d){const fs=d.facturas,vt=variasTorres(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',n=v=>String(Math.round((+v||0)*100)/100).replace('.',','),mons=['UYU','USD'].filter(k=>fs.some(f=>repMon(f)===k));
   const tot=(u,mon)=>fs.filter(f=>repMon(f)===mon).reduce((a,f)=>a+(+f.montos[u]||0),0);
   const cab=['Apartamento'].concat(vt?['Torre']:[],['Propietario','Personas en el mes','Porcentaje'],fs.map(f=>f.proveedor+(f.numero?' Nº '+f.numero:'')+' ('+repLab(f.criterio)+', '+(repMon(f)==='USD'?'USD':'$')+')'),mons.map(k=>'Total '+(k==='USD'?'USD':'$')));
@@ -5053,26 +5082,31 @@ function comunicadosV(){const X=S.cm,d=X.d;if(!d&&!X.cargando&&!X.error)setTimeo
 // Flechas: 'origen>destino|texto|tipo' (tipo: si, no, vuelve).
 // PROCESOS-INI
 const PROCESOS=[
-{id:'pago',n:'Pago de gastos comunes por transferencia bancaria',res:'Desde que el propietario paga en el banco hasta que la administración lo aprueba.',v:'gastos',mod:'gastoscomunes',para:'todos',req:'gc',
+{id:'pago',n:'Pago de gastos comunes',res:'Tres formas de pagar: en el banco, por transferencia o con Mercado Pago (próximamente). Desde que el propietario paga hasta que queda registrado.',v:'gastos',mod:'gastoscomunes',para:'todos',req:'gc',
  pasos:[
-  {id:'banco',q:'p',n:'Va al banco',d:'En persona o desde la app del banco. El número de cuenta del edificio está en Gastos comunes → Cómo pagar.'},
-  {id:'dep',q:'p',n:'Deposita o transfiere',d:'En la cuenta del edificio en pesos o en dólares, con la referencia GC y el número de la unidad en el concepto. Guarda el comprobante.'},
-  {id:'entra',q:'p',n:'Entra a Tu Edificio al Día',d:'En la app o en la web toca «Avisar que pagué». También puede mandarlo por WhatsApp al número de Tu Edificio al Día.',fn:['acc:pagoAvisar','waPagoArchivo_']},
+  {id:'como',t:'dec',q:'p',n:'¿Cómo paga?',d:'Elige una de las tres formas. Los datos de la cuenta del edificio están en Gastos comunes → Cómo pagar.'},
+  {id:'banco',q:'p',x:2,k:'1',n:'Va al banco y deposita',d:'En la cuenta del edificio en pesos o en dólares, con la referencia GC y el número de la unidad. Guarda el comprobante.'},
+  {id:'trans',q:'p',k:'1',n:'Transfiere desde su casa',d:'Desde la app o la web de su banco a la cuenta del edificio, con la referencia GC y el número de la unidad en el concepto. Guarda el comprobante.'},
+  {id:'mp',q:'p',x:-2,k:'1',prox:1,n:'Paga con Mercado Pago',s:'Próximamente',d:'Todavía no está activo. Va a tocar «Pagar con Mercado Pago» en Gastos comunes y pagar con tarjeta o con dinero en cuenta. Mientras tanto, si el edificio cargó un link de pago en línea, ese pago se avisa igual que una transferencia.'},
+  {id:'mpav',q:'s',x:-2,k:'2',prox:1,n:'Mercado Pago avisa solo',s:'Próximamente',d:'Cuando el pago se aprueba, Mercado Pago se lo informa al sistema. No hay que avisar ni subir comprobante. Si lo rechaza, no se registra nada y el propietario puede probar de nuevo o pagar de otra forma.'},
+  {id:'mpreg',q:'s',x:-2,k:'3',prox:1,n:'Registra el pago y da el recibo',s:'Próximamente',d:'Queda en la cuenta de la unidad con su número, sin que la administración tenga que verificarlo, y le avisa al propietario.'},
+  {id:'okmp',t:'ok',x:-2,n:'Pago confirmado'},
+  {id:'entra',q:'p',k:'2',n:'Entra a Tu Edificio al Día',d:'En la app o en la web toca «Avisar que pagué». También puede mandarlo por WhatsApp al número de Tu Edificio al Día.',fn:['acc:pagoAvisar','waPagoArchivo_']},
   {id:'sube',q:'p',n:'Sube el comprobante',d:'Una foto o un PDF de hasta 8 MB. En la app es opcional: sin comprobante, completa los datos a mano.',fn:['gcAvArchivo','gcAvisoFormV']},
   {id:'lee',q:'s',n:'Lee la foto o el PDF',d:'Con inteligencia artificial busca importe, moneda, fecha, medio, número de operación y cuenta de destino. Lo que no se lee bien queda vacío: no lo adivina.',fn:['gcLeerComprobante','pgLeer_','pgCuenta_']},
   {id:'pudo',t:'dec',q:'s',n:'¿Se pudo leer bien?',d:'Si no se pudo leer, faltó algún dato o el edificio llegó a su tope de IA del mes, sigue por el ingreso manual. Si el archivo no parece un comprobante, avisa para que elija otro.'},
-  {id:'carga',q:'s',x:-1,k:'6',n:'Carga los datos de la transferencia',d:'Completa el formulario. Avisa si la cuenta de destino no es del edificio o si ese pago ya estaba avisado (por WhatsApp, un pago repetido no se avisa de nuevo).',fn:['gcLeidoTxt','pgRepetido_']},
-  {id:'mano',q:'p',x:1,k:'6',n:'Ingresa los datos a mano',s:'Adjunta igual la foto o el PDF',d:'Aunque el sistema no pueda leer el archivo, o lo lea mal, la foto o el PDF se adjunta igual al aviso y la administración lo ve. El propietario escribe la fecha, el importe y los demás datos. Por WhatsApp, el asistente le pregunta el importe y la fecha.',fn:['pgSeguir_']},
-  {id:'revisa',q:'p',k:'7',n:'Revisa y corrige',d:'Cambia lo que haya quedado mal: fecha, importe, medio, cuenta o referencia. Por WhatsApp corrige el importe y la fecha.',fn:['pgResumen_','waPagoTexto_']},
-  {id:'envia',q:'p',k:'8',n:'Envía el aviso',d:'Recién acá se guarda el comprobante y le llega a la administración.',fn:['acc:gcAvEnviar']},
-  {id:'num',q:'s',k:'9',n:'Da el número de trámite',s:'Queda pendiente de confirmar',d:'Formato AAAAXXXX, por ejemplo 20263012. Queda «Pendiente de confirmar» y avisa a la administración al celular y por mail. El propietario puede descargar la constancia en PDF.',fn:['gcAvisarPago','gcNumerador_','gcConstanciaPdf','gcAvTag']},
-  {id:'verif',q:'a',k:'10',n:'Verifica el pago',d:'En Gastos comunes → Cobranza compara el aviso con el comprobante o con el extracto del banco. Puede buscarlo por número.',fn:['gcAvisosPendV','gcBuscarNumero']},
+  {id:'carga',q:'s',x:-1,k:'5',n:'Carga los datos del pago',d:'Completa el formulario. Avisa si la cuenta de destino no es del edificio o si ese pago ya estaba avisado (por WhatsApp, un pago repetido no se avisa de nuevo).',fn:['gcLeidoTxt','pgRepetido_']},
+  {id:'mano',q:'p',x:1,k:'5',n:'Ingresa los datos a mano',s:'Adjunta igual la foto o el PDF',d:'Aunque el sistema no pueda leer el archivo, o lo lea mal, la foto o el PDF se adjunta igual al aviso y la administración lo ve. El propietario escribe la fecha, el importe y los demás datos. Por WhatsApp, el asistente le pregunta el importe y la fecha.',fn:['pgSeguir_']},
+  {id:'revisa',q:'p',k:'6',n:'Revisa y corrige',d:'Cambia lo que haya quedado mal: fecha, importe, medio, cuenta o referencia. Por WhatsApp corrige el importe y la fecha.',fn:['pgResumen_','waPagoTexto_']},
+  {id:'envia',q:'p',k:'7',n:'Envía el aviso',d:'Recién acá se guarda el comprobante y le llega a la administración.',fn:['acc:gcAvEnviar']},
+  {id:'num',q:'s',k:'8',n:'Da el número de trámite',s:'Queda pendiente de confirmar',d:'Formato AAAAXXXX, por ejemplo 20263012. Queda «Pendiente de confirmar» y avisa a la administración al celular y por mail. El propietario puede descargar la constancia en PDF.',fn:['gcAvisarPago','gcNumerador_','gcConstanciaPdf','gcAvTag']},
+  {id:'verif',q:'a',k:'9',n:'Verifica el pago',d:'En Gastos comunes → Cobranza compara el aviso con el comprobante o con el extracto del banco. Puede buscarlo por número.',fn:['gcAvisosPendV','gcBuscarNumero']},
   {id:'bien',t:'dec',q:'a',n:'¿El pago está correcto?',d:'La administración confirma o rechaza. Si rechaza, tiene que escribir el motivo.',fn:['acc:gcAvOk','acc:gcAvNo']},
-  {id:'conf',q:'s',x:-1,k:'11',n:'Avisa que el pago está correcto',d:'Registra el pago en la cuenta de la unidad y avisa al celular y por mail (y por WhatsApp a quien pidió avisos). Ya se puede descargar el recibo, con el mismo número.',fn:['gcAvisoResolver','gcReciboPdf']},
-  {id:'rech',q:'s',x:1,k:'11',n:'Avisa el rechazo y el motivo',d:'Por ejemplo: importe incorrecto, cuenta incorrecta o el dinero no llegó. El propietario puede avisar de nuevo, y ese aviso lleva otro número.',fn:['gcAvisoResolver']},
+  {id:'conf',q:'s',x:-1,k:'10',n:'Avisa que el pago está correcto',d:'Registra el pago en la cuenta de la unidad y avisa al celular y por mail (y por WhatsApp a quien pidió avisos). Ya se puede descargar el recibo, con el mismo número.',fn:['gcAvisoResolver','gcReciboPdf']},
+  {id:'rech',q:'s',x:1,k:'10',n:'Avisa el rechazo y el motivo',d:'Por ejemplo: importe incorrecto, cuenta incorrecta o el dinero no llegó. El propietario puede avisar de nuevo, y ese aviso lleva otro número.',fn:['gcAvisoResolver']},
   {id:'ok',t:'ok',x:-1,n:'Pago confirmado'},{id:'mal',t:'mal',x:1,n:'Pago no confirmado'}],
- fl:['ini>banco','banco>dep','dep>entra','entra>sube','sube>lee','lee>pudo','pudo>carga|sí|si','pudo>mano|no|no','carga>revisa','mano>revisa','revisa>envia','envia>num','num>verif','verif>bien','bien>conf|sí|si','bien>rech|no|no','conf>ok','rech>mal','mal>entra|avisa de nuevo|vuelve'],
- hist:[['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama, con el número de trámite y la lectura del comprobante.']]},
+ fl:['ini>como','como>mp|Mercado Pago','como>trans|transferencia','como>banco|en el banco','mp>mpav','mpav>mpreg','mpreg>okmp','trans>entra','banco>entra','entra>sube','sube>lee','lee>pudo','pudo>carga|sí|si','pudo>mano|no|no','carga>revisa','mano>revisa','revisa>envia','envia>num','num>verif','verif>bien','bien>conf|sí|si','bien>rech|no|no','conf>ok','rech>mal','mal>entra|avisa de nuevo|vuelve'],
+ hist:[['v96','27/12/2026','Empieza por las tres formas de pagar: en el banco, por transferencia o con Mercado Pago, que todavía no está activo y va a registrar el pago solo.'],['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama, con el número de trámite y la lectura del comprobante.']]},
 {id:'reserva',n:'Reserva de un espacio común',res:'Barbacoa, salón, cancha: desde que la unidad elige el día hasta que queda confirmada.',v:'reservas',mod:'reservas',para:'todos',req:'reservas',
  pasos:[
   {id:'elige',q:'p',n:'Elige espacio, día y horario',d:'En Comunidad → Reservas o por WhatsApp. Ve qué horarios ya están ocupados.',fn:['reservas']},
@@ -5151,11 +5185,11 @@ function procDibujoV(p){const D=procArmar(p),bor=D.w-14;let li='',et='';
   return`<div class="pr-caja" id="pr_caja" data-w="${D.w}" data-h="${D.h}"><div class="pr-dib" id="pr_dib" style="width:${D.w}px;height:${D.h}px"><svg width="${D.w}" height="${D.h}" aria-hidden="true"><defs>${mk}</defs>${li}</svg>
     ${D.N.map(x=>{const st=`left:${x.cx-x.w/2}px;top:${x.y}px;width:${x.w}px;height:${x.h}px`;
       if(x.t==='ini'||x.t==='ok'||x.t==='mal')return`<div class="pr-n fin ${x.t}" style="${st}"><b>${x.t==='ok'?'&#10003; ':x.t==='mal'?'&#10005; ':''}${esc(x.n)}</b></div>`;
-      return`<button class="pr-n ${x.t==='dec'?'dec':'q-'+x.q}" style="${st}" data-act="procPaso" data-id="${x.id}" aria-pressed="false"><b>${x.num?x.num+'. ':''}${esc(x.n)}</b>${x.t==='dec'?'':`<span>${esc(x.s||PROC_Q[x.q])}</span>`}</button>`}).join('')}${et}</div></div>`}
+      return`<button class="pr-n ${x.t==='dec'?'dec':'q-'+x.q}${x.prox?' prox':''}" style="${st}" data-act="procPaso" data-id="${x.id}" aria-pressed="false"><b>${x.num?x.num+'. ':''}${esc(x.n)}</b>${x.t==='dec'?'':`<span>${esc(x.s||PROC_Q[x.q])}</span>`}</button>`}).join('')}${et}</div></div>`}
 function procesosV(){const X=procSt(),l=procLista(),p=l.find(x=>x.id===X.id)||l[0];
   const cab='<header class="stack-sm"><div class="kicker">Cómo funciona</div><h1>Procesos</h1><p class="muted lead">Cada trámite paso a paso, con su diagrama.</p></header>';
   if(!p)return`<main class="wrap">${cab}<p class="muted">Tu edificio todavía no usa ninguno de los trámites que se muestran acá.</p></main>`;
-  X.id=p.id;const D=procArmar(p),ir=[p.v,p.va].map(k=>k&&tabsPermitidas().find(t=>t[0]===k)).find(Boolean),h=p.hist[p.hist.length-1],qs=[...new Set(p.pasos.filter(x=>!x.t).map(x=>x.q))];
+  X.id=p.id;const D=procArmar(p),ir=[p.v,p.va].map(k=>k&&tabsPermitidas().find(t=>t[0]===k)).find(Boolean),h=p.hist.slice().sort((a,b)=>(+b[0].slice(1))-(+a[0].slice(1)))[0],qs=[...new Set(p.pasos.filter(x=>!x.t).map(x=>x.q))];
   setTimeout(procAjustar,0);
   return`<main class="wrap" style="gap:28px">${cab}
   <nav class="pr-lista noprint" aria-label="Procesos">${l.map(x=>`<button class="${x.id===p.id?'on':''}" data-act="procVer" data-id="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.n)}</button>`).join('')}</nav>
@@ -5164,14 +5198,36 @@ function procesosV(){const X=procSt(),l=procLista(),p=l.find(x=>x.id===X.id)||l[
     <div class="row small"><span class="muted">Actualizado el ${esc(h[1])} (${esc(h[0])})</span>${ir?`<button class="btn btn-ghost small noprint" data-act="tab" data-id="${ir[0]}">Ir a ${esc(ir[1].replace(/ \(.*/,''))} &#8594;</button>`:''}</div></div>
    <div class="pr-g"><div class="pr-marco${X.full?' full':''}" id="pr_marco">
      <div class="pr-barra"><div class="pr-ley">${qs.map(q=>`<span><i class="q-${q}"></i>${PROC_Q[q]}</span>`).join('')}<span><i class="dec"></i>Decisión</span></div>
-       <div class="seg noprint" role="group" aria-label="Tamaño del diagrama"><button data-act="procZoom" data-id="-" aria-label="Achicar" title="Achicar">&#8722;</button><button data-act="procZoom" data-id="+" aria-label="Agrandar" title="Agrandar">+</button><button data-act="procZoom" data-id="0">Ajustar</button><button data-act="procFull" id="pr_full">${X.full?'Cerrar':'Pantalla completa'}</button></div></div>
-     <div class="pr-scroll" id="pr_scroll">${procDibujoV(p)}</div>
+       <div class="seg noprint" role="group" aria-label="Tamaño del diagrama"><span class="pr-pct" id="pr_pct" title="Tamaño del diagrama">100 %</span><button data-act="procZoom" data-id="0" title="Que entre a lo ancho">Ajustar</button><button data-act="procFull" id="pr_full">${X.full?'Cerrar':'Pantalla completa'}</button></div></div>
+     <div class="pr-scroll" id="pr_scroll" tabindex="0" role="group" aria-label="Diagrama. Con las teclas más y menos cambia el tamaño; con el cero se ajusta.">${procDibujoV(p)}</div><div class="pr-zoom" id="pr_zoom" aria-hidden="true"></div>
+     <div class="pr-ayu noprint small muted">${matchMedia('(pointer:coarse)').matches?'Con dos dedos agrandás o achicás; con uno lo movés.':'Rueda del mouse: agrandar o achicar. Arrastrar: mover.'}</div>
      <div class="pr-det" id="pr_det" aria-live="polite" hidden></div></div>
    <div><h3 style="margin-bottom:12px">Los pasos</h3><div class="pr-pasos">${D.N.filter(x=>x.t!=='ini'&&x.t!=='ok'&&x.t!=='mal').map(x=>`<button class="pr-p" data-act="procPaso" data-id="${x.id}" aria-pressed="false"><span class="k ${x.t==='dec'?'dec':'q-'+x.q}">${x.num||'?'}</span><span><b>${esc(x.n)}</b><span class="sub" style="display:block">${PROC_Q[x.q]}${x.s?' · '+esc(x.s):''}</span>${x.d?`<span class="d">${esc(x.d)}</span>`:''}</span></button>`).join('')}</div>
-     <details class="small" style="margin-top:16px"><summary>Cambios de este proceso (${p.hist.length})</summary>${p.hist.slice().reverse().map(c=>`<p style="margin-top:8px"><b>${esc(c[1])} · ${esc(c[0])}</b><br>${esc(c[2])}</p>`).join('')}</details></div></div></section></main>`}
-// Tamaño: por defecto entra a lo ancho; con + y − se cambia y se puede desplazar.
+     <details class="small" style="margin-top:16px"><summary>Cambios de este proceso (${p.hist.length})</summary>${p.hist.slice().sort((a,b)=>(+b[0].slice(1))-(+a[0].slice(1))).map(c=>`<p style="margin-top:8px"><b>${esc(c[1])} · ${esc(c[0])}</b><br>${esc(c[2])}</p>`).join('')}</details></div></div></section></main>`}
+// Tamaño: por defecto entra a lo ancho. Cambia con la rueda del mouse, con dos dedos o con las teclas + − 0, y el porcentaje se ve al cambiarlo.
+const PROC_MIN=.3,PROC_MAX=3;let procT=0,procAc=0,procDed={},procPin=0,procArr=null;
+// Cambia el tamaño dejando quieto el punto que está debajo del mouse (o de los dedos).
+function procEscala(z,cx,cy){const X=procSt(),c=document.getElementById('pr_caja'),s=document.getElementById('pr_scroll'),z0=X.zv||1;z=Math.min(PROC_MAX,Math.max(PROC_MIN,z));if(!c||!s||Math.abs(z-z0)<.004)return false;
+  const b=s.getBoundingClientRect();if(cx==null){cx=b.left+b.width/2;cy=b.top+b.height/2}const a=c.getBoundingClientRect(),fx=(cx-a.left)/z0,fy=(cy-a.top)/z0;X.z=z;procAjustar();
+  const n=c.getBoundingClientRect();s.scrollLeft+=n.left+fx*z-cx;s.scrollTop+=n.top+fy*z-cy;procPct(true);return true}
+function procPct(ver){const t=Math.round((procSt().zv||1)*100)+' %',a=document.getElementById('pr_pct'),b=document.getElementById('pr_zoom');if(a)a.textContent=t;if(!b||!ver)return;b.textContent=t;b.classList.add('on');clearTimeout(procT);procT=setTimeout(()=>b.classList.remove('on'),900)}
+const procEn=e=>S.vista==='procesos'&&e.target&&e.target.closest?e.target.closest('#pr_scroll'):null;
+// Un punto de la rueda = 10 %. En el tope no se frena la rueda, así la página se puede seguir recorriendo.
+document.addEventListener('wheel',e=>{if(!procEn(e)||e.shiftKey||!e.deltaY)return;const z0=procSt().zv||1,arr=e.deltaY<0;if(arr?z0>=PROC_MAX-.004:z0<=PROC_MIN+.004)return;e.preventDefault();
+  procAc+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?300:1);const paso=Math.abs(e.deltaY)>=60||e.deltaMode?.1:.05,min=paso===.1?1:20;if(Math.abs(procAc)<min)return;procAc=0;
+  procEscala((arr?Math.floor(z0/paso+1.001):Math.ceil(z0/paso-1.001))*paso,e.clientX,e.clientY)},{passive:false});
+document.addEventListener('pointerdown',e=>{const s=procEn(e);if(!s)return;if(e.pointerType==='touch'){procDed[e.pointerId]=e;const l=Object.values(procDed);if(l.length===2)procPin=Math.hypot(l[0].clientX-l[1].clientX,l[0].clientY-l[1].clientY)/(procSt().zv||1);return}
+  if(e.button===0)procArr={s,x:e.clientX,y:e.clientY,l:s.scrollLeft,t:s.scrollTop,m:false}});
+document.addEventListener('pointermove',e=>{if(procDed[e.pointerId]){procDed[e.pointerId]=e;const l=Object.values(procDed);if(l.length===2&&procPin)procEscala(Math.hypot(l[0].clientX-l[1].clientX,l[0].clientY-l[1].clientY)/procPin,(l[0].clientX+l[1].clientX)/2,(l[0].clientY+l[1].clientY)/2);return}
+  const A=procArr;if(!A)return;const dx=e.clientX-A.x,dy=e.clientY-A.y;if(!A.m&&Math.hypot(dx,dy)<6)return;A.m=true;A.s.classList.add('mueve');A.s.scrollLeft=A.l-dx;A.s.scrollTop=A.t-dy});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{delete procDed[e.pointerId];if(Object.keys(procDed).length<2)procPin=0;if(procArr){procArr.s.classList.remove('mueve');if(procArr.m){procArr.f=1;setTimeout(()=>{procArr=null},0);return}procArr=null}}));
+// Después de arrastrar, soltar sobre un paso no lo abre.
+document.addEventListener('click',e=>{if(procArr&&procArr.f){e.preventDefault();e.stopPropagation();procArr=null}},true);
+// Con dos dedos cambia el diagrama, no la página.
+document.addEventListener('touchmove',e=>{if(e.touches.length===2&&procEn(e))e.preventDefault()},{passive:false});
+document.addEventListener('keydown',e=>{if(!procEn(e)||e.ctrlKey||e.metaKey||e.altKey)return;const z=procSt().zv||1;if(e.key==='+'||e.key==='='){e.preventDefault();procEscala(Math.floor(z*10+1.001)/10)}else if(e.key==='-'){e.preventDefault();procEscala(Math.ceil(z*10-1.001)/10)}else if(e.key==='0'){e.preventDefault();ACT.procZoom()}});
 function procAjustar(){const c=document.getElementById('pr_caja'),d=document.getElementById('pr_dib'),s=document.getElementById('pr_scroll');if(!c||!s)return;const X=procSt(),W=+c.dataset.w,H=+c.dataset.h,e=getComputedStyle(s),an=s.clientWidth-parseFloat(e.paddingLeft)-parseFloat(e.paddingRight);
-  const z=X.z||Math.min(X.full?1.3:1,an/W);X.zv=z;d.style.transform='scale('+z+')';c.style.width=W*z+'px';c.style.height=H*z+'px';procMarcar()}
+  const z=X.z||Math.min(X.full?1.3:1,an/W);X.zv=z;d.style.transform='scale('+z+')';c.style.width=W*z+'px';c.style.height=H*z+'px';procPct(false);procMarcar()}
 function procMarcar(){const X=procSt(),p=PROCESOS.find(x=>x.id===X.id),x=p&&p.pasos.find(y=>y.id===X.sel),o=document.getElementById('pr_det');if(!o)return;
   document.querySelectorAll('[data-act="procPaso"]').forEach(b=>{const on=b.dataset.id===X.sel;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   o.hidden=!x;if(x){o.innerHTML=`<div><b>${esc(x.n)}</b> <span class="muted small">${PROC_Q[x.q]}</span>${x.d?`<p class="small">${esc(x.d)}</p>`:''}</div><button class="btn-x" data-act="procPaso" data-id="${x.id}" aria-label="Cerrar el detalle">&#10005;</button>`;traducirDom(o)}}
@@ -6528,7 +6584,7 @@ const ACT_V11={
   // procesos
   procVer:id=>{const X=procSt();Object.assign(X,{id,z:0,sel:''});render()},
   procPaso:id=>{const X=procSt();X.sel=X.sel===id?'':id;procMarcar()},
-  procZoom:k=>{const X=procSt();X.z=k==='0'?0:Math.min(2,Math.max(.3,(X.zv||1)*(k==='+'?1.2:1/1.2)));procAjustar()},
+  procZoom:()=>{procSt().z=0;procAjustar();procPct(true)},
   procFull:()=>procFull(!procSt().full),
   // encuestas
   encRef:()=>encCargar(),
@@ -6949,6 +7005,7 @@ const ACT={
       ok:r=>{S.ed.amenities=r.amenities||[];S.amForm=null}})},
   // Reparto por apartamento
   repCargar:()=>cargarReparto(),
+  repPor:k=>{S.rep.por=k;render()},
   repCsv:()=>{const d=S.rep.d;if(!d)return;descargarTexto('reparto-'+d.mes+'-'+String(nomEd()).replace(/[^\w-]+/g,'-').toLowerCase()+'.csv',repCsvTxt(d),'text/csv;charset=utf-8')},
   // Planos
   plCargar:()=>cargarPlanos(),
@@ -7467,6 +7524,7 @@ const ACT={
   edFilLimpiar:()=>{Object.assign(S,{edPais:'',edFil:{},edQ:''});render()},
   tab:v=>{if(v==='usuarios'){v='edificios';S.edVer='adms'}else if(v==='edificios')S.edVer='eds';S.vista=v;S.menuG=null;if(v==='cobrar'&&(!S.pc||S.pc.error))pcCargar(false);if(esSuper()&&v==='cotizacion'&&!S.movCot)cargarMovCot();if(esSuper()&&v==='edificios'&&!S.gruposEd)cargarGruposEd();if(v==='apartamentos'&&S.apSub==='comision'&&!S.com.lista&&!S.com.cargando)cargarComision();if(v==='asambleas'){S.asam.sel=null;if(!S.asam.lista&&!S.asam.cargando)cargarAsambleas()}if(v==='presupuestos'){S.pres.sel=null;if(!S.pres.lista&&!S.pres.cargando)cargarPresupuestos()}if(v==='personal'&&!S.per.d&&!S.per.cargando)cargarPersonal();if(v==='pendientes'&&!S.pend.lista&&!S.pend.cargando)cargarPendientes();if(v==='reparto'&&!S.rep.cargando&&!(S.rep.d&&S.rep.d.mes===S.mes))cargarReparto();if(v==='amenities')S.amForm=null;if(v==='planos'&&!S.pl.lista&&!S.pl.cargando)cargarPlanos();if(v==='gastos'){S.gc.imprimir=false;if(esLector()){if(!S.gc.d&&!S.gc.cargando)cargarGc()}else if(!S.gc.mia&&!S.gc.cargando)cargarMiGc()}if(v==='comunicados'){S.cm.abierto='';if(!S.cm.cargando)cargarCm()}if(v==='reclamos'&&!S.rc.cargando)cargarRc();if(v==='reservas'&&!S.rs.cargando)cargarRs();if(v==='totales'||v==='saldos'||v==='cotizacion')S.periodo={modo:'actual'};if(v==='auditoria')cargarAuditoria();else{if(v==='cierres'&&!S.cierres.lista&&!S.cierres.cargando)cargarCierres();render()}window.scrollTo(0,0)},
   periodo:k=>{S.periodo={modo:k};render()},
+  periodoAnio:a=>{S.periodo=+a===anioHoy()?{modo:'actual'}:{modo:'anio',anio:+a};render()},
   tipoGasto:k=>{S.tipoGasto=k;render()},
   historial:id=>{const f=S.facturas.find(x=>x.id===id);if(f)verHistorial({rut:f.rut,nombre:f.proveedor,cat:f.categoria},'panel')},
   histProv:id=>{const p=S.proveedores.find(x=>x.clave===id);if(p)verHistorial({rut:p.rut,nombre:p.proveedor,cat:p.categoria},'proveedores')},
@@ -7502,7 +7560,7 @@ const ACT={
   audAlcance:k=>{if(S.aud.alcance===k)return;S.aud=Object.assign(audVacio(),{alcance:k});cargarAuditoria()},
   recargarCierres:()=>{cargarCierres();render()},
   cerrarMes:()=>{const C=S.cierres,k=C.mes,ya=cierreDe(k),nota=val('c_nota').trim(),avisos=chequeosCierre(k).filter(x=>x[0]==='warn');
-    const msg=(ya?'¿Volver a cerrar '+mesLabel(k).toLowerCase()+'? Queda como versión '+(+ya.version+1)+' y la versión '+ya.version+' se conserva.':'¿Cerrar '+mesLabel(k).toLowerCase()+'? Se guardan el JSON con la huella y la rendición en Markdown.')+(avisos.length?'\n\nAvisos:\n- '+avisos.map(x=>x[1]).join('\n- '):'');
+    const msg=(ya?'¿Volver a cerrar '+mesLabel(k).toLowerCase()+'? Queda como versión '+(+ya.version+1)+' y la versión '+ya.version+' se conserva.':'¿Cerrar '+mesLabel(k).toLowerCase()+'? Se guarda la foto de las cuentas del mes y la rendición para la comisión. No bloquea nada: si después corregís algo, lo volvés a cerrar.')+(avisos.length?'\n\nAvisos:\n- '+avisos.map(x=>x[1]).join('\n- '):'');
     if(!confirm(msg))return;
     C.cerrando=true;C.nota=nota;render();S.sync='Cerrando '+mesLabel(k).toLowerCase()+'...';pintarSync();
     api('cerrarMes',S.token,k,nota).then(r=>{C.cerrando=false;C.nota='';C.lista=(C.lista||[]).concat([r.cierre]);delete C.verif[k];
@@ -7515,6 +7573,7 @@ const ACT={
   copiarTexto:(x,btn)=>{const t=S.modal&&S.modal.texto||'';const ok=()=>{btn.textContent='Copiado';setTimeout(()=>{btn.textContent='Copiar'},1500)};
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const r=document.createRange(),p=document.querySelector('pre.txt');if(p){r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}})},
   descTexto:()=>{const m=S.modal;if(m)descargarTexto(m.nombre,m.texto,m.mime)},
+  cieTodas:()=>{S.cierres.todas=!S.cierres.todas;render()},
   reintentarGh:id=>{const p=id.split('|');S.sync='Subiendo a GitHub...';pintarSync();
     api('reintentarGithub',S.token,p[0],+p[1]).then(r=>{const c=(S.cierres.lista||[]).find(x=>x.mes===p[0]&&+x.version===+p[1]);if(c)c.github=r.github;
       S.sync=/^ok/.test(r.github)?'Subido a GitHub':'GitHub: '+r.github;render()}).catch(errorServidor)},
@@ -7845,6 +7904,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(k==='audU'){S.aud.usuario=t.value;pintarAud();return}
   if(k==='audA'){S.aud.accion=t.value;pintarAud();return}
   if(k==='audSel'){const p=S.aud.pares;S.aud=Object.assign(audVacio(),{sel:t.value,pares:p});cargarAuditoria();return}
+  if(k==='audMio'){S.aud=Object.assign(audVacio(),{alcance:t.value});cargarAuditoria();return}
   if(k==='audP'){S.aud.apto=t.value;pintarAud();return}
   if(k==='audM'){S.aud.admin=t.value;pintarAud();return}
   if(k==='cierreMes'){S.cierres.mes=t.value;S.cierres.nota=val('c_nota');render();return}
