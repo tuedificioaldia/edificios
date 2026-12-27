@@ -66,7 +66,8 @@ button.edsel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-alig
 .edpick-i{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--div);padding:9px 12px;cursor:pointer}
 .edpick-i:last-child{border-bottom:0}
 .edpick-i:hover,.edpick-i:focus{background:color-mix(in srgb,var(--text) 7%,transparent);outline:none}
-.edpick-i.on .edpick-n::after{content:' · actual';font-weight:400;color:var(--muted);font-size:13px}
+.edpick-i.on{box-shadow:inset 4px 0 0 var(--verde);background:color-mix(in srgb,var(--verde) 8%,transparent)}.edpick-i.on:hover,.edpick-i.on:focus{background:color-mix(in srgb,var(--verde) 16%,transparent)}
+.edpick-i.on .edpick-n{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--verde)}
 .edpick-n{font-weight:600}
 .edpick-s{font-size:13px;color:var(--muted)}
 .edpick-btn{text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -542,7 +543,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=92; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=93; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -695,6 +696,10 @@ const pqVacio=()=>({d:null,cargando:false,error:'',form:null,espero:null,wa:null
 const comVacio=()=>({lista:null,cargando:false,error:'',form:null,asambleas:[],puedeEditar:false,hoy:''});
 const asamVacio=()=>({lista:null,cargando:false,error:'',sel:null,paso:'preparar',calendar:false,mailCuota:null,claude:false,draft:null,guardando:'',redactando:false,generando:false,enviando:false,res:null});
 const datosVacios=()=>({mp:null,enc:null,encPend:0,empVenc:[],emp:null,fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),llv:llvVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
+// Pantallas que se cargan la primera vez que se abren y no son de un solo edificio: al salir o al entrar otra persona se descartan
+// (si no, el siguiente veía las copropiedades del anterior en "Todos mis edificios" y en "Pendiente de cobrar").
+const DE_PERSONA=['pg','pc','pcAbierto','ref','refAdm','refErr','vivo','vivoErr','vivoAbre','vc','doc','resEd','imp','cl','proc','edPais','edFil','edQ','admQ','idSis','recurrentes','resumenes','tarifa','prov','quienEs'];
+const olvidarPersona=()=>{Object.assign(S,datosVacios());DE_PERSONA.forEach(k=>{delete S[k]});S.prov=null};
 const S=Object.assign(datosVacios(),{apEsq:(()=>{try{return ls.get('cuentas-edificio-esq')||'2d'}catch(e){return'2d'}})(),apRot:-30,vista:'panel',volverA:'panel',mes:hoyIso().slice(0,7),filtro:'todas',tipoGasto:'todas',modal:null,sync:'',loginError:'',loginUser:'',ingresando:false,cargando:false,dias:5,subirId:null,periodo:{modo:'actual'},prov:null,
   edTok:'',edInfo:null,modoAdmin:false,nuevoEd:null});
 // Roles: superadmin y admin administran; comisión ve todo sin modificar; propietario ve facturas y totales.
@@ -812,7 +817,7 @@ function edPickV(){const rec=edRecientes(),todos=S.misEdificios||[],ord=edOrden(
   return`<div class="backdrop"><div class="dialog edpick" role="dialog" aria-label="Elegir copropiedad"><div class="dialog-title">Cambiar de copropiedad</div>
     <div class="stack-sm">${new Set(todos.map(e=>e.pais||'UY')).size>1?edPaisSelV(todos,'edpick_pais'):''}<input id="edpick_q" class="input" placeholder="Buscar por nombre, departamento, barrio, dirección o CCZ" autocomplete="off" aria-label="Buscar copropiedad">
     <div class="small muted" id="edpick_n">${pl(eds.length,'copropiedad','copropiedades')}</div>
-    <div class="edpick-l" id="edpick_l">${eds.map(e=>`<button class="edpick-i${S.ed&&e.id===S.ed.id?' on':''}" data-act="edPickIr" data-id="${esc(e.id)}" data-q="${esc(edBuscaTxt(e))}"><span class="edpick-n">${esc(e.nombre)}${e.activo===false?' (deshabilitado)':''}</span><span class="edpick-s">${esc([ubicLarga(e),e.direccion].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>
+    <div class="edpick-l" id="edpick_l">${eds.map(e=>`<button class="edpick-i${S.ed&&e.id===S.ed.id?' on':''}" data-act="edPickIr" data-id="${esc(e.id)}" data-q="${esc(edBuscaTxt(e))}"><span class="edpick-n">${esc(e.nombre)}${e.activo===false?' (deshabilitado)':''}${S.ed&&e.id===S.ed.id?' <span class="tag tag-verde">Actual</span>':''}</span><span class="edpick-s">${esc([ubicLarga(e),e.direccion].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>
     <p class="muted small" id="edpick_v" hidden>No hay copropiedades que coincidan.</p></div>
     <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">Cancelar</button></div></div></div>`}
 // Filtra una lista en la pantalla (sin volver a dibujar): cada elemento lleva su texto en data-q. Devuelve cuántos quedan.
@@ -884,7 +889,9 @@ function tcMes(k){const l=S.cotiz.filter(x=>+x.venta>0).sort((a,b)=>a.mes.locale
 // Pesos + cada factura en dólares convertida con la cotización de SU mes
 const enPesos=a=>a.reduce((t,f)=>t+(f.moneda==='USD'?(+f.monto||0)*tcMes(mesDe(f)).v:(+f.monto||0)),0);
 
-function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:'mfa',error:''},r);setTimeout(()=>{const e=document.getElementById('mfa_c');e&&e.focus()},50);return}const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;const cambioYo=!S.yo||!r.yo||S.yo.usuario!==r.yo.usuario;
+function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:'mfa',error:''},r);setTimeout(()=>{const e=document.getElementById('mfa_c');e&&e.focus()},50);return}const quienEs=r&&r.yo?[r.yo.global?'':r.ed&&r.ed.id,r.yo.usuario,r.yo.miembro||''].join('|'):'';if(S.quienEs!==undefined&&S.quienEs!==quienEs)olvidarPersona();S.quienEs=quienEs;
+  const edsDe=l=>(l||[]).map(e=>e.id).sort().join();if(edsDe(S.misEdificios)!==edsDe(r&&r.misEdificios)){S.pg=undefined;S.pc=undefined} // le dieron o le sacaron una copropiedad
+  const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;const cambioYo=!S.yo||!r.yo||S.yo.usuario!==r.yo.usuario;
   Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],contactos:r.contactos||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
     misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
   cargarOpinion();cargarMiIdioma();if(!VCW&&(cambioEd||!PUSH.estado))setTimeout(pushIniciar,300);
@@ -1237,7 +1244,7 @@ function saludCards(){if(!esAdmin())return '';const hoy=hoyIso(),hm=hoy.slice(0,
     ${otrosV}</section>`}
 // ---------- Pendiente de cobrar (Administracion.gs) ----------
 function pcCargar(forzar){S.pc=Object.assign({},S.pc||{},{cargando:true,error:''});render();
-  api('pendienteCobrar',S.token,!!forzar).then(r=>{S.pc=r;render()}).catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);S.pc={error:msgErr(e)};render()})}
+  const tk=S.token;api('pendienteCobrar',tk,!!forzar).then(r=>{if(S.token!==tk)return;S.pc=r;render()}).catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);S.pc={error:msgErr(e)};render()})}
 function pcCeldas(d){d=d||{};return['noVencido','d30','d60','d90','mas90'].map(k=>`<td class="r"${k==='d90'||k==='mas90'?(d[k]?' style="color:var(--m700)"':''):''}>${d[k]?fmtNum(d[k]):'—'}</td>`).join('')}
 // ---------- Recomendá y ganá: programa de referidos (Administracion.gs) ----------
 function refCargar(){if(S.refCargando)return;S.refCargando=true;
@@ -7411,7 +7418,7 @@ const ACT={
   // Tarjetas de salud que apuntan al panel: abren la lista de facturas ya filtrada.
   saludMes:id=>{const p=String(id).split('|');S.mes=p[0];S.vista=p[1]||'panel';S.filtro=p[2]||'todas';render();window.scrollTo(0,0);if(p[2])setTimeout(()=>{const t=document.querySelector('[data-act="filtro"]');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})},80)},
   saludIr:id=>{const p=String(id).split('|');S.vista=p[0];S.filtro=p[1]||'todas';render();setTimeout(()=>{const t=document.querySelector('[data-act="filtro"]');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})},80)},
-  salir:()=>{G.on=false;posGuia();if(S.token)api('cerrarSesion',S.token).catch(()=>{});const rk=ls.get(RK);if(rk){api('olvidarDispositivo',rk).catch(()=>{});ls.del(RK)}ss.del(SK);Object.assign(S,datosVacios(),{modal:null,loginError:'',vista:'panel',menuCuenta:false,nuevoEd:null});render()},
+  salir:()=>{G.on=false;posGuia();if(S.token)api('cerrarSesion',S.token).catch(()=>{});const rk=ls.get(RK);if(rk){api('olvidarDispositivo',rk).catch(()=>{});ls.del(RK)}ss.del(SK);olvidarPersona();Object.assign(S,{modal:null,loginError:'',vista:'panel',menuCuenta:false,nuevoEd:null});render()},
   ojo:(id,b)=>{const i=document.getElementById(id);if(!i)return;const ver=i.type==='password';i.type=ver?'text':'password';
     b.innerHTML=ver?OJO_ABIERTO:OJO_CERRADO;b.setAttribute('aria-pressed',ver);b.setAttribute('aria-label',ver?'Ocultar la clave':'Mostrar la clave');b.title=ver?'Ocultar la clave':'Mostrar la clave';
     const n=i.value.length;i.focus();try{i.setSelectionRange(n,n)}catch(e){}},
