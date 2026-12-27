@@ -390,7 +390,8 @@ textarea.input{resize:vertical;min-height:120px}
 .b3-r.suelo{background:color-mix(in srgb,var(--verde) 16%,transparent);border-color:transparent}
 .am-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .am-c{display:flex;gap:14px;padding:16px;border:1px solid var(--div);border-radius:4px;background:var(--surface)}.am-c.off{opacity:.6}
-.am-i{font-size:30px;line-height:1;flex:none;width:44px;text-align:center}
+.am-i{flex:none;width:60px;height:60px;border-radius:12px;background:linear-gradient(#0f7596,#0a5a75);display:grid;place-items:center}
+.am-i svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.am-i .f{fill:#fff}.am-i .v{stroke:#5fdc82}.am-i .g{fill:#5fdc82;stroke:#0b6480;stroke-width:2}.am-i .h{stroke:#0b6480;fill:#0b6480}
 table.rep th .sub{font-weight:400}table.rep th.r{text-align:right}
 main .table th.r{text-align:right}
 @media print{.esq{display:none}}
@@ -458,17 +459,17 @@ main .table th.r{text-align:right}
 .pd-card[data-pd]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.pd-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;transform:rotate(2deg);box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:grabbing}body.pd-arrastrando,body.pd-arrastrando *{cursor:grabbing!important;user-select:none}body.pd-arrastrando .pd-board{scroll-snap-type:none}.pd-card.arr{opacity:.4}.pd-card.prio-alta{border-left-color:var(--m700)}.pd-card.prio-media{border-left-color:var(--accent)}.pd-card.venc{background:color-mix(in srgb,var(--rojo) 8%,var(--bg))}
 .pd-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}.pd-mv .btn{padding:0 6px}.pd-add{justify-content:flex-start}.pd-vacio{text-align:center;padding:10px 0}
 @media(max-width:900px){.pd-board{grid-template-columns:repeat(4,82vw);scroll-snap-type:x mandatory}.pd-col{scroll-snap-align:start}}
-.cl-box{border:1px solid var(--div);border-radius:4px;padding:14px 16px;background:var(--surface)}.cl-ic{font-size:20px;line-height:1}.cl-p{color:var(--accent)}
-.cl-frs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.cl-fr{border:1px solid var(--div);border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.cl-hs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.cl-h{flex:0 0 62px;border:1px solid var(--div);border-radius:4px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.cl-box{border:1px solid var(--div);border-radius:4px;padding:10px 14px;background:var(--surface);font-size:13px;max-width:760px}.cl-box h3{font-size:16px}.cl-ic{font-size:16px;line-height:1}.cl-p{color:var(--accent)}
+.cl-frs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cl-fr{border:1px solid var(--div);border-radius:4px;padding:5px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:1px 7px;font-size:12px}.cl-fr b{flex:1 0 100%;font-weight:600}
+.cl-hs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.cl-h{flex:0 0 48px;border:1px solid var(--div);border-radius:4px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
 .cl-h.ya{opacity:.45}.cl-h.ahora{outline:2px solid var(--accent)}.medio.cl-h,.medio.cl-fr,.medio.cl-d,.medio.cl-rs{background:color-mix(in srgb,var(--naranja) 14%,transparent);border-color:var(--naranja)}
 .alto.cl-h,.alto.cl-fr,.alto.cl-d,.alto.cl-rs{background:color-mix(in srgb,var(--rojo) 14%,transparent);border-color:var(--rojo)}
-.cl-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:760px}.cl-d{border:1px solid var(--div);border-radius:4px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;min-height:84px}
+.cl-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:560px}.cl-d{border:1px solid var(--div);border-radius:4px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer;min-height:58px}
 .cl-d.nd{opacity:.4;cursor:default}.cl-d.ya{opacity:.6}.cl-d.hoy{outline:2px solid var(--accent)}.cl-d.sel{box-shadow:inset 0 0 0 2px var(--text)}.cl-n{font-weight:600;align-self:stretch;display:flex;justify-content:space-between}
 .cl-dot{font-style:normal;background:var(--accent);color:#fff;border-radius:8px;padding:0 5px;font-size:10px}.cl-t{white-space:nowrap}
 .cl-rs{border:1px solid var(--div);border-left-width:4px;border-radius:4px;padding:6px 10px;display:flex;flex-direction:column;gap:4px}
 .cal-d.parc{background:linear-gradient(135deg,color-mix(in srgb,var(--verde) 70%,transparent) 50%,color-mix(in srgb,var(--rojo) 75%,transparent) 50%)}.cal-ley.parc{background:linear-gradient(135deg,var(--verde) 50%,var(--rojo) 50%)}
-@media(max-width:600px){.cl-d{min-height:70px;font-size:11px}.cl-d .cl-p{font-size:10px}}
+@media(max-width:600px){.cl-frs{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-d .cl-p{font-size:10px}}
 .am-cierre{border:1px solid var(--rojo);border-radius:4px;padding:10px 12px;background:color-mix(in srgb,var(--rojo) 6%,transparent)}.am-cerr-it{display:inline-block;margin:2px 8px 2px 0;color:var(--rojo)}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
 .slot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:6px;border:2px solid var(--div);background:transparent;color:inherit;font:inherit;text-align:left;min-height:74px;position:relative}
@@ -543,7 +544,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=93; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=94; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -1304,7 +1305,7 @@ function vcFormV(f){const tipos=(S.vc.tipos&&S.vc.tipos.length?S.vc.tipos:['Pól
   <div class="grid2">
     <div class="field"><label for="vc_tipo">Tipo</label><select id="vc_tipo" class="input">${tipos.map(t=>`<option ${t===f.tipo?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="field"><label for="vc_nom">Qué vence o qué hay que hacer</label><input id="vc_nom" class="input" maxlength="140" value="${esc(f.nombre||'')}" placeholder="ej. Limpieza de tanques de agua"></div>
-    <div class="field"><label for="vc_prov">Proveedor o aseguradora</label><input id="vc_prov" class="input" maxlength="80" list="vc_provs" value="${esc(f.proveedor||'')}"><datalist id="vc_provs">${(S.proveedores||[]).map(p=>`<option value="${esc(p.nombre||p)}">`).join('')}</datalist></div>
+    <div class="field"><label for="vc_prov">Proveedor o aseguradora</label><input id="vc_prov" class="input" maxlength="80" list="vc_provs" value="${esc(f.proveedor||'')}"><datalist id="vc_provs">${[...new Set((S.proveedores||[]).map(p=>String(p.proveedor||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
     <div class="field"><label for="vc_vence">Vence / toca hacerlo el</label><input id="vc_vence" class="input" type="date" value="${esc(f.vence||'')}"></div>
     <div class="field"><label for="vc_cada">Se repite</label><select id="vc_cada" class="input">${VC_CADA.map(([m,t])=>`<option value="${m}" ${Number(f.cada||0)===m?'selected':''}>${t}</option>`).join('')}</select></div>
     <div class="field"><label for="vc_av">Avisar con (días de anticipación)</label><input id="vc_av" class="input" maxlength="30" value="${esc((f.avisos&&f.avisos.length?f.avisos:[60,30,15]).join(', '))}"></div>
@@ -4296,9 +4297,25 @@ function leerRes(){const F=S.modal&&S.modal.form;if(!F||!document.getElementById
   return Object.assign(F,{nombre:val('rs_n').trim(),vinculo:val('rs_v').trim(),desde:val('rs_d'),hasta:val('rs_h'),telefono:val('rs_t').trim(),email:val('rs_m').trim(),nota:val('rs_no').trim()})}
 
 // ---------- amenities: espacios comunes del edificio o del complejo ----------
-const AM_TIPOS=[['Piscina','&#127946;'],['Barbacoa / parrillero','&#127830;'],['Salón de fiestas / SUM','&#127881;'],['Gimnasio','&#127947;'],['Cancha de pádel','&#127934;'],['Cancha de tenis','&#127934;'],['Cancha de fútbol','&#9917;'],
-  ['Juegos infantiles','&#127904;'],['Solárium','&#9728;'],['Sauna','&#9832;'],['Lavadero','&#129530;'],['Cowork','&#128187;'],['Estacionamiento de visitas','&#128663;'],['Bicicletero','&#128690;'],['Otro','&#9733;']];
-const amIcono=t=>(AM_TIPOS.find(x=>x[0]===t)||AM_TIPOS[AM_TIPOS.length-1])[1];
+// Dibujos propios (blanco sobre el azul de la marca, con un detalle verde): se ven igual en cualquier teléfono o computadora.
+// clase v = trazo verde, f = relleno blanco, g = relleno verde.
+const AM_TIPOS=[
+  ['Piscina','<path d="M17 31V13a4 4 0 0 1 8 0M31 31V13a4 4 0 0 1 8 0M17 19h14M17 25h14"/><path class="v" d="M7 34c3 0 3 2.500 6 2.500s3-2.500 6-2.500 3 2.500 6 2.500 3-2.500 6-2.500 3 2.500 6 2.500 3-2.500 5-2.500M7 41c3 0 3 2.500 6 2.500s3-2.500 6-2.500 3 2.500 6 2.500 3-2.500 6-2.500 3 2.500 6 2.500 3-2.500 5-2.500"/>'],
+  ['Barbacoa / parrillero','<path class="f" d="M8 22h32c0 8-6.500 13-16 13S8 30 8 22z"/><path d="M17 34l-5 9M31 34l5 9M15.500 39h17"/><path class="v" d="M17 16c-2.500-3 2.500-4.500 0-8M24 16c-2.500-3 2.500-4.500 0-8M31 16c-2.500-3 2.500-4.500 0-8"/>'],
+  ['Salón de fiestas / SUM','<path class="f" d="M8 41l9-23 14 14z"/><path d="M27 19c1-4 5-3 5-7M31 23c4-1 4 2 9 1"/><path class="v" d="M22 9v.1M38 9v.1M40 32v.1M29 7v.1M41 16v.1" stroke-width="4.500"/>'],
+  ['Gimnasio','<path d="M16 24h16" stroke-width="4"/><path d="M13.500 14v20M34.500 14v20" stroke-width="5"/><path class="v" d="M7 19v10M41 19v10" stroke-width="4"/>'],
+  ['Cancha de pádel','<path class="f" d="M20 6c7 0 12 5 12 11.500 0 5-3.500 8-6.500 10.500-1.500 1.300-2 3-2 5h-7c0-2-.5-3.700-2-5C11.500 25.500 8 22.500 8 17.500 8 11 13 6 20 6z"/><path d="M20 34v8" stroke-width="5"/><path class="h" d="M15 14v.1M20 12v.1M25 14v.1M15 20v.1M20 18v.1M25 20v.1M20 24v.1"/><circle class="g" cx="37" cy="35" r="5"/>'],
+  ['Cancha de tenis','<ellipse cx="19" cy="17" rx="10.500" ry="12"/><path d="M12 10.500v13M19 5v24M26 10.500v13M9 14h20M9 21h20" stroke-width="1.600"/><path d="M19 30v12" stroke-width="5"/><circle class="g" cx="36" cy="35" r="5.500"/>'],
+  ['Cancha de fútbol','<circle cx="24" cy="24" r="16.500"/><path class="f" d="M24 17l6.700 4.900-2.600 7.800h-8.200l-2.600-7.800z"/><path d="M24 17V8M30.700 21.900l8.500-2.800M28.100 29.700l5.200 7.200M19.900 29.700l-5.200 7.200M17.300 21.900l-8.500-2.800"/><path class="v" d="M10 44.500h28"/>'],
+  ['Juegos infantiles','<path d="M13 8L6 42M13 8l7 34M13 8h26M39 8v34"/><path d="M25 8v20M33 8v20" stroke-width="2"/><path class="v" d="M23 29h12" stroke-width="4.500"/>'],
+  ['Solárium','<circle class="f" cx="33" cy="14" r="5.500"/><path d="M33 3.500v1.500M33 23v1.500M22.500 14H24M42 14h1.500M25.600 6.600l1 1M39.400 20.400l1 1M40.400 6.600l-1 1" stroke-width="2.400"/><path class="v" d="M6 24l9 11h26M15 35l-4 8M37 35l3 8" stroke-width="3.600"/>'],
+  ['Sauna','<path d="M9 27h30v14H9zM9 34h30M19 27v14M29 27v14"/><path class="v" d="M15 21c-3-4 3-6 0-11M24 21c-3-4 3-6 0-11M33 21c-3-4 3-6 0-11"/>'],
+  ['Lavadero','<rect x="9" y="6" width="30" height="36" rx="4"/><path d="M9 15h30M15 10.500v.1M21 10.500v.1"/><circle cx="24" cy="28" r="8.500"/><path class="v" d="M18 29c2-2.500 4-2.500 6 0s4 2.500 6 0"/>'],
+  ['Cowork','<rect x="10" y="9" width="28" height="20" rx="2.500"/><path d="M5 37h38" stroke-width="5"/><path class="v" d="M20 15l-4 4 4 4M28 15l4 4-4 4"/>'],
+  ['Estacionamiento de visitas','<path class="f" d="M7 33v-7l5-2 4-9h16l4 9 5 2v7z"/><path class="h" d="M17 23l2-5h10l2 5z" stroke-width="1"/><circle class="g" cx="15" cy="34" r="4.500"/><circle class="g" cx="33" cy="34" r="4.500"/>'],
+  ['Bicicletero','<circle cx="12.500" cy="31" r="8"/><circle cx="35.500" cy="31" r="8"/><path class="v" d="M12.500 31l7-14h11l5 14M19.500 17l5 14h-12M24.500 31l7-11"/><path d="M16 14h6M30.500 17l-1.500-5h5"/>'],
+  ['Otro','<path class="f" d="M24 6l5.300 11.200 12.200 1.600-9 8.400 2.300 12.200L24 33.400l-10.800 6 2.300-12.200-9-8.400 12.200-1.600z"/>']];
+const amIcono=t=>`<svg viewBox="0 0 48 48" aria-hidden="true">${(AM_TIPOS.find(x=>x[0]===t)||AM_TIPOS[AM_TIPOS.length-1])[1]}</svg>`;
 const amChk=id=>{const e=document.getElementById(id);return!!(e&&e.checked)};
 function amenitiesV(){const adm=esAdmin(),l=((S.ed&&S.ed.amenities)||[]).filter(a=>adm||a.activo!==false).slice().sort((x,y)=>String(x.nombre).localeCompare(String(y.nombre),'es',{numeric:true})),F=S.amForm;
   const datos=a=>[a.capacidad!==''&&a.capacidad!=null?'Hasta '+pl(+a.capacidad,'persona','personas'):'',amReglasTxt(a),a.costo!==''&&a.costo!=null?(+a.costo>0?'Costo: '+money(a.costo,a.moneda):'Sin costo'):'',a.reserva?'Requiere reserva':''].filter(Boolean).join(' · ');
@@ -6303,14 +6320,16 @@ function clHorasReserva(D,r){const d=hhMin(r.desde),h=hhMin(r.hasta),fin=h<=d?h+
 function calSig(f){const d=new Date(f+'T12:00:00');d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)}
 function clAvisoTxt(D,r,R){return'Hola'+(r.nombre?' '+r.nombre:'')+', te escribimos de la administración de '+D.edificio+'. Para tu reserva de '+r.amenity+' del '+fUy(r.fecha)+' ('+r.desde+' a '+r.hasta+') el pronóstico da '+(R&&R.p!=null?R.p+' % de probabilidad de lluvia':'mal tiempo')+(R&&R.mm?' ('+String(R.mm).replace('.',',')+' mm)':'')+'. Si querés cambiar la fecha o cancelarla, avisanos.'}
 
+// Cerrado (por defecto): solo el día por franjas. Abierto: también hora por hora y el mes. Se recuerda en el dispositivo.
+const clAbierto=()=>ls.get('eda-clima-abierto')==='1';
 function climaV(){const C=S.cl||(S.cl=clVacio());
   if(!C.d&&!C.cargando&&!C.error)setTimeout(cargarClima,0);
-  const cab=t=>`<div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0">${t}</h3>${C.d?`<span class="sub">Actualizado ${esc(C.d.actualizado.slice(11))} · Open-Meteo <button class="btn btn-ghost small" data-act="clAct" ${C.cargando?'disabled':''}>${C.cargando?'Actualizando...':'Actualizar'}</button></span>`:''}</div>`;
+  const cab=t=>`<div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0">${t}</h3>${C.d?`<span class="sub">Actualizado ${esc(C.d.actualizado.slice(11))} · Open-Meteo <button class="btn btn-ghost small" data-act="clAct" ${C.cargando?'disabled':''}>${C.cargando?'Actualizando...':'Actualizar'}</button><button class="btn btn-ghost small" data-act="clVer" aria-expanded="${clAbierto()}">${clAbierto()?'Ver menos':'Ver más'}</button></span>`:''}</div>`;
   if(!C.d)return`<section class="cl-box stack-sm">${cab('El tiempo')}<p class="${C.error?'err':'muted'}">${C.error?esc(C.error)+' <button class="btn btn-ghost small" data-act="clAct">Reintentar</button>':'Cargando el pronóstico...'}</p></section>`;
   const D=C.d,f=C.sel||D.hoy,dia=D.dias.find(x=>x.f===f),hs=clHoras(D,f),ahora=D.actualizado.slice(0,13).replace(' ','T'),pasado=f<D.hoy;
   const rsDia=D.reservas.filter(r=>r.fecha===f);
   const franjas=CL_FRANJAS.map(([n,a,b])=>{const R=clResumen(hs.filter(x=>x.h>=a&&x.h<b));if(!R)return'';const k=clCod(R.c,n==='Noche'||n==='Madrugada');
-    return`<div class="cl-fr ${clRiesgo(R.p)}"><b>${n}</b><span class="cl-ic" title="${esc(k.txt)}">${k.ic}</span><span>${clGrados(R.min)} / ${clGrados(R.max)}</span><span class="cl-p">💧 ${R.p==null?'—':R.p+' %'}${R.mm?' · '+String(R.mm).replace('.',',')+' mm':''}</span><span class="sub">${esc(k.txt)} · viento ${R.v} km/h</span></div>`}).join('');
+    return`<div class="cl-fr ${clRiesgo(R.p)}" title="${esc(k.txt)} · viento ${R.v} km/h"><b>${n}</b><span class="cl-ic" title="${esc(k.txt)}">${k.ic}</span><span>${clGrados(R.min)} / ${clGrados(R.max)}</span><span class="cl-p">💧 ${R.p==null?'—':R.p+' %'}${R.mm?' · '+String(R.mm).replace('.',',')+' mm':''}</span></div>`}).join('');
   const horas=hs.map(x=>{const k=clCod(x.c,x.h>=20||x.h<7),ya=x.t.slice(0,13)<ahora;
     return`<div class="cl-h ${clRiesgo(x.p)}${ya?' ya':''}${x.t.slice(0,13)===ahora?' ahora':''}" title="${esc(k.txt)} · viento ${x.v} km/h"><span class="sub">${String(x.h).padStart(2,'0')}:00</span><span class="cl-ic">${k.ic}</span><b>${clGrados(x.temp)}</b><span class="cl-p">${x.p==null?'—':x.p+'%'}</span>${x.mm?`<span class="sub">${String(x.mm).replace('.',',')} mm</span>`:''}</div>`}).join('');
   const reservas=rsDia.length?`<div class="stack-sm" style="gap:6px"><b class="small">Reservas de este día</b>${rsDia.map(r=>{const R=clResumen(clHorasReserva(D,r)),rg=clRiesgo(R&&R.p),txt=clAvisoTxt(D,r,R),wa=telWa(r.telefono);
@@ -6322,6 +6341,7 @@ function climaV(){const C=S.cl||(S.cl=clVacio());
         ${r.email?`<a class="btn btn-ghost small" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('Tu reserva de '+r.amenity+' del '+fUy(r.fecha)+': pronóstico de lluvia')}&body=${encodeURIComponent(txt)}" data-keep="1">Avisar por mail</a>`:''}
         ${wa.length<11&&!r.email?'<span class="sub">La unidad no tiene celular ni mail cargado</span>':''}</div></div>`}).join('')}</div>`
     :(pasado?'':'<p class="sub">No hay reservas este día.</p>');
+  const ab=clAbierto(),lluvia=D.reservas.filter(r=>r.fecha>D.hoy).filter(r=>{const R=clResumen(clHorasReserva(D,r));return clRiesgo(R&&R.p)}).length;
   // Mes entero
   const mes=C.mes||D.hoy.slice(0,7),dias=calDias(mes),pm=mes.split('-').map(Number),porDia={},nRs={};
   D.dias.forEach(x=>porDia[x.f]=x);D.reservas.forEach(r=>nRs[r.fecha]=(nRs[r.fecha]||0)+1);
@@ -6334,14 +6354,17 @@ function climaV(){const C=S.cl||(S.cl=clVacio());
   return`<section class="cl-box stack-sm" id="cl_box">${cab('El tiempo en '+esc(D.lugar))}
     <div class="row" style="justify-content:space-between;gap:8px"><b>${f===D.hoy?'Hoy, ':''}${esc(fDiaLargo(f))}${dia?' · '+clCod(dia.c,false).ic+' '+esc(clCod(dia.c,false).txt)+' · '+clGrados(dia.min)+' a '+clGrados(dia.max):''}</b>${pasado?'<span class="sub">Día pasado: lo que pasó</span>':''}</div>
     ${franjas?`<div class="cl-frs">${franjas}</div>`:''}
-    ${horas?`<div class="cl-hs" role="list" aria-label="Pronóstico por hora">${horas}</div>`:'<p class="sub">Sin datos por hora para este día.</p>'}
-    ${reservas}
+    ${ab&&horas?`<div class="cl-hs" role="list" aria-label="Pronóstico por hora">${horas}</div>`:ab?'<p class="sub">Sin datos por hora para este día.</p>':''}
+    ${ab||rsDia.length?reservas:''}
+    ${!ab&&lluvia?`<p class="small" style="color:var(--naranja)">${pl(lluvia,'reserva próxima tiene','reservas próximas tienen')} pronóstico de lluvia: tocá “Ver más”.</p>`:''}
+    ${ab?`
     <div class="cal-nav" style="margin-top:6px"><button type="button" class="btn btn-ghost btn-sm" data-act="clMes" data-id="-1" ${mes<=primerMes?'disabled':''} aria-label="Mes anterior">&#8249;</button><b>${MESES[pm[1]-1]} ${pm[0]}</b><button type="button" class="btn btn-ghost btn-sm" data-act="clMes" data-id="1" ${mes>=ultMes?'disabled':''} aria-label="Mes siguiente">&#8250;</button></div>
     <div class="cl-mes">${DIAS_SEM.map(x=>`<span class="cal-h">${x}</span>`).join('')}${celdas}</div>
-    <p class="sub">💧 = probabilidad de lluvia (en naranja desde 30 %, en rojo desde 60 %). El número arriba a la derecha de un día son sus reservas. Tocá un día para verlo por hora. El pronóstico llega hasta 16 días; los días pasados muestran lo que pasó.</p></section>`}
+    <p class="sub">💧 = probabilidad de lluvia (en naranja desde 30 %, en rojo desde 60 %). El número arriba a la derecha de un día son sus reservas. Tocá un día para verlo por hora. El pronóstico llega hasta 16 días; los días pasados muestran lo que pasó.</p>`:''}</section>`}
 function fDiaLargo(f){const d=new Date(f+'T12:00:00');return['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][d.getDay()]+' '+(+f.slice(8))+' de '+MESES[+f.slice(5,7)-1].toLowerCase()}
 Object.assign(ACT_RS,{
   clAct:()=>cargarClima(),
+  clVer:()=>{const ab=!clAbierto();ls.set('eda-clima-abierto',ab?'1':'0');const C=S.cl;if(!ab&&C&&C.d){C.sel=C.d.hoy;C.mes=C.d.hoy.slice(0,7)}render()},
   clDia:iso=>{const C=S.cl;if(!C)return;C.sel=iso;render();setTimeout(()=>{const e=document.getElementById('cl_box');e&&e.scrollIntoView({block:'start',behavior:'smooth'})},0)},
   clMes:n=>{const C=S.cl;if(!C||!C.d)return;C.mes=calMesMas(C.mes||C.d.hoy.slice(0,7),+n);render()}});
 function leerAdjunto(id,maxMb){const inp=document.getElementById(id),f=inp&&inp.files&&inp.files[0];if(!f)return Promise.resolve(null);
