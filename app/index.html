@@ -534,6 +534,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 .q-p{--q:var(--accent)}.q-s{--q:#7a5cc4}.q-a{--q:var(--verde)}.q-g{--q:var(--m700)}.q-v{--q:#7d7774}.pr-g .dec{--q:var(--naranja)}html[data-theme="dark"] .q-s{--q:#a78bfa}
 .pr-n{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;font-family:inherit;color:var(--text);text-align:left;padding:4px 10px 4px 13px;border:1px solid var(--q,var(--div));border-left-width:4px;border-radius:4px;background:color-mix(in srgb,var(--q) 9%,var(--bg));cursor:pointer;line-height:1.2}
 .pr-n b{font-size:14px;font-weight:600}.pr-n span{font-size:12px;color:var(--muted)}.pr-n:hover{background:color-mix(in srgb,var(--q) 17%,var(--bg))}.pr-n.on{box-shadow:0 0 0 2px var(--q)}
+.tag-btn{border:0;font:inherit;font-size:12px;cursor:pointer;min-height:26px}.tag-btn:hover{text-decoration:underline}
 .pr-n.prox{border-style:dashed;background:var(--bg)}.pr-n.prox span{color:var(--naranja);font-weight:600}
 .pr-n.dec{border-left-width:1px;border-radius:24px;text-align:center;align-items:center;padding:4px 12px}
 .pr-n.fin{border:1px solid var(--q);border-radius:20px;align-items:center;text-align:center;padding:2px 10px;cursor:default;--q:var(--n800)}.pr-n.fin.ok{--q:var(--verde)}.pr-n.fin.mal{--q:var(--rojo)}
@@ -548,7 +549,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=96; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=98; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -627,7 +628,7 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 // v83: en la ventana "Ver como" se apagan los botones que hacen algo (lista sacada del código: acciones que terminan llamando a
 // una función del servidor que escribe; la prueba sim/vc2 la vuelve a calcular y avisa si cambió) y los campos de los formularios.
 // Quedan activos la navegación, los filtros, los buscadores y los selectores de mes, para poder mirar todo.
-const VC_ACT_NO=new Set('admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
+const VC_ACT_NO=new Set('cmReabrir cmReabrirOk admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
 const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
@@ -653,14 +654,14 @@ function llamar(fn,a,ms){return new Promise((res,rej)=>{let fin=false;
 // Aviso de progreso arriba a la derecha (referencia de Pablo): la línea verde avanza mientras el servidor trabaja y se completa al terminar.
 // Sale solo en lo que tarda más de 0,7 s (o enseguida al entrar al sistema). Sin avisos en consultas de fondo.
 const PROG_TXT={datos:'Cargando el edificio',reingresar:'Entrando',ingresar:'Entrando',googleFin:'Entrando con Google',oidcFin:'Entrando',googleElegir:'Entrando',
-  cambiarEdificio:'Cambiando de edificio',cambiarApto:'Cambiando de apartamento',subirArchivo:'Subiendo el archivo',analizarPresupuestoPdf:'Leyendo el presupuesto con IA',
+  cambiarEdificio:'Cambiando de edificio',cambiarApto:'Cambiando de apartamento',subirArchivo:'Revisando y subiendo el archivo',analizarPresupuestoPdf:'Leyendo el presupuesto con IA',
   compararOfertas:'Comparando ofertas con IA',resumirOferta:'Resumiendo la oferta con IA',resumenMesIA:'Escribiendo el resumen con IA',resumenAnioIA:'Escribiendo el resumen del año con IA',
   enviarMailsAsamblea:'Enviando los mails',crearEdificio:'Creando el edificio',redactarActa:'Redactando el acta',informeComisionPdf:'Armando el PDF',informeComisionEnviar:'Enviando el informe'};
 const PROG_YA={datos:1,reingresar:1,ingresar:1,googleFin:1,oidcFin:1,googleElegir:1,cambiarEdificio:1,cambiarApto:1};
 const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1,infoEdificio:1,contactoClave:1,idiomaInfo:1,diccionario:1,miOpinion:1};
 // Texto propio de lo que más tarda (sale solo si lo pidió la persona). El resto: "Cargando" si es una consulta, "Procesando" si guarda algo.
 const PROG_NOM={miPlata:'Cargando los gastos del mes',miPlataFuturo:'Calculando lo que viene',informeComision:'Armando el informe',panelGeneral:'Revisando todos los edificios',pendienteCobrar:'Calculando lo pendiente de cobrar',
-  gcEstado:'Cargando los gastos comunes',gcEmitir:'Emitiendo la liquidación',cerrarMes:'Cerrando el mes',exportContador:'Armando el Excel',analizarFactura:'Leyendo la factura con IA',gcLeerComprobante:'Leyendo el comprobante con IA',
+  gcEstado:'Cargando los gastos comunes',gcEmitir:'Emitiendo la liquidación',cerrarMes:'Cerrando el mes',reabrirMes:'Reabriendo el mes',exportContador:'Armando el Excel',analizarFactura:'Leyendo la factura con IA',gcLeerComprobante:'Leyendo el comprobante con IA',
   certAnalizar:'Leyendo el certificado con IA',docAnalizar:'Leyendo el documento con IA',impPrevia:'Leyendo el archivo',impAplicar:'Importando los datos',importarMarcas:'Importando las marcas',bcImportar:'Leyendo el extracto',
   auditoria:'Cargando la auditoría',auditoriaSuper:'Cargando la auditoría',verArchivo:'Abriendo el archivo',gcReciboPdf:'Armando el recibo',gcConstanciaPdf:'Armando la constancia',generarActaPdf:'Armando el acta en PDF',
   enviarWaAsamblea:'Enviando por WhatsApp',crearMeet:'Creando la reunión de Meet',empresaPanel:'Cargando Mi empresa',clima:'Cargando el pronóstico',personal:'Cargando el personal',demoRestablecer:'Copiando la demo'};
@@ -711,7 +712,7 @@ const pqVacio=()=>({d:null,cargando:false,error:'',form:null,espero:null,wa:null
 
 const comVacio=()=>({lista:null,cargando:false,error:'',form:null,asambleas:[],puedeEditar:false,hoy:''});
 const asamVacio=()=>({lista:null,cargando:false,error:'',sel:null,paso:'preparar',calendar:false,mailCuota:null,claude:false,draft:null,guardando:'',redactando:false,generando:false,enviando:false,res:null});
-const datosVacios=()=>({mp:null,enc:null,encPend:0,empVenc:[],emp:null,fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),llv:llvVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
+const datosVacios=()=>({movs:[],mp:null,enc:null,encPend:0,empVenc:[],emp:null,fac:facVacio(),facAviso:null,pq:pqVacio(),vis:visVacio(),llv:llvVacio(),por:porVacio(),paqPend:[],cm:cmVacio(),rc:rcVacio(),rs:rsVacio(),cmSinLeer:0,pl:plVacio(),gc:gcVacio(),rep:repVacio(),amForm:null,op:null,opForm:null,opd:null,menuG:null,gruposEd:null,movCot:null,com:comVacio(),grForm:null,apTorre:'',asam:asamVacio(),pres:presVacio(),per:perVacio(),pend:pendVacio(),pendRes:null,yo:null,token:null,ed:null,facturas:[],proveedores:[],carpetas:{},usuarios:[],equipo:{admins:[],comision:[]},misEdificios:[],edificios:[],admins:[],saldos:[],cotiz:[],tc:null,cats:[],ia:'',url:'',sheetUrl:'',claves:{},aud:audVacio(),cierres:cierresVacio()});
 // Pantallas que se cargan la primera vez que se abren y no son de un solo edificio: al salir o al entrar otra persona se descartan
 // (si no, el siguiente veía las copropiedades del anterior en "Todos mis edificios" y en "Pendiente de cobrar").
 const DE_PERSONA=['pg','pc','pcAbierto','ref','refAdm','refErr','vivo','vivoErr','vivoAbre','vc','doc','resEd','imp','cl','proc','edPais','edFil','edQ','admQ','idSis','recurrentes','resumenes','tarifa','prov','quienEs'];
@@ -725,6 +726,11 @@ const PERM_MODS=[['facturas','Facturas y pagos'],['saldos','Saldos, cotización 
   ['personal','Personal'],['asambleas','Asambleas'],['presupuestos','Presupuestos y trabajos'],['pendientes','Pendientes'],['auditoria','Auditoría'],['gastoscomunes','Gastos comunes'],['comunidad','Comunicados, reclamos y encuestas'],['reservas','Reservas: cargar a pedido de una unidad'],['reservasok','Reservas: aprobar (segunda firma)'],['paquetes','Paquetes (portería)'],['visitas','Visitas (portería)']];
 const TAB_MOD={cobrar:'gastoscomunes',panel:'facturas',informe:'facturas',totales:'facturas',saldos:'saldos',cotizacion:'saldos',cierres:'saldos',proveedores:'proveedores',proveedor:'proveedores',
   apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',encuestas:'comunidad',reservas:'reservas',paquetes:'paquetes',miplata:'facturas',visitas:'visitas',porteria:'visitas',general:'facturas',importar:'apartamentos'};
+// Permisos de sí o no que tiene solo el administrador contratado, salvo que se los dé a alguien de su equipo.
+const PERM_SI=[['cerrarmes','Cerrar un mes'],['abrirmes','Reabrir un mes cerrado']];
+// Filas de esos permisos en los formularios de Mi equipo y de los grupos de la cuenta de empresa.
+const permSiV=(p,pre)=>`<tr><td colspan="4" class="small muted" style="padding-top:14px">Permisos del administrador. Tu equipo no los tiene, salvo que los marques.</td></tr>`+PERM_SI.map(([k,n])=>`<tr><td><label for="${pre}${k}">${esc(n)}</label></td><td colspan="3" class="r"><input type="checkbox" id="${pre}${k}" data-keep="1" ${(p||{})[k]==='w'?'checked':''}></td></tr>`).join('');
+const permSiLeer=pre=>{const o={};PERM_SI.forEach(([k])=>{const e=document.getElementById(pre+k);if(e)o[k]=e.checked?'w':'n'});return o};
 const permMod=m=>m&&S.yo&&S.yo.jefe&&S.yo.permisos?(S.yo.permisos[m]||'w'):'w';
 // En una sección de solo lectura el equipo ve la pantalla como la comisión (sin botones para cambiar nada). Apartamentos tiene
 // su propia vista de lectura para administradores, así que ahí lo frena el servidor.
@@ -909,7 +915,7 @@ function aplicar(r){if(r&&r.mfa){S.ingresando=false;S.modal=Object.assign({tipo:
   const edsDe=l=>(l||[]).map(e=>e.id).sort().join();if(edsDe(S.misEdificios)!==edsDe(r&&r.misEdificios)){S.pg=undefined;S.pc=undefined} // le dieron o le sacaron una copropiedad
   const cambioEd=!S.ed||!r.ed||S.ed.id!==r.ed.id;const cambioYo=!S.yo||!r.yo||S.yo.usuario!==r.yo.usuario;
   Object.assign(S,{token:r.token,yo:r.yo,ed:r.ed||null,facturas:r.facturas||[],proveedores:r.proveedores||[],servicios:r.servicios||[],contactos:r.contactos||[],servNombres:r.servNombres||{},carpetas:r.carpetas||{},usuarios:r.usuarios||[],equipo:r.equipo||{admins:[],comision:[]},
-    misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
+    misEdificios:r.misEdificios||[],misAptos:r.misAptos||[],edificios:r.edificios||[],admins:r.admins||[],saldos:r.saldos||[],movs:r.movs||[],cotiz:r.cotizaciones||[],tc:r.tc||null,cats:r.cats||[],ia:r.ia||'',url:r.url||'',sheetUrl:r.sheetUrl||'',presProp:!!r.presProp,cmSinLeer:r.cmSinLeer||0,paqPend:r.paqPend||[],recurrentes:r.recurrentes||[],facAviso:r.fac||null,pendRes:r.pend||null,tarifa:r.tarifa||null,asis:!!r.asis,resumenes:r.resumenes||{},cargando:false,sync:''});
   cargarOpinion();cargarMiIdioma();if(!VCW&&(cambioEd||!PUSH.estado))setTimeout(pushIniciar,300);
   if(cambioEd||cambioYo){S.mp=null;S.enc=null}S.encPend=r.encPend||0;S.empVenc=r.empVenc||[]; // Mi plata es de una unidad de un edificio: al cambiar no puede quedar lo del anterior
   if(cambioEd){S.pq=pqVacio();S.claves={};S.com=comVacio();S.grForm=null;S.apTorre=(()=>{try{return(r.ed&&ls.get('cuentas-edificio-torre-'+r.ed.id))||''}catch(e){return''}})();S.asam=asamVacio();S.pres=presVacio();S.per=perVacio();S.pend=pendVacio();S.vc=null;S.doc=null;S.resEd=null;S.aud=audVacio();S.cierres=cierresVacio();S.prov=null;S.rep=repVacio();S.amForm=null;S.pl=plVacio();S.gc=gcVacio();S.cm=cmVacio();S.rc=rcVacio();S.rs=rsVacio();S.vis=visVacio();S.llv=llvVacio();S.por=porVacio()}
@@ -946,13 +952,15 @@ function guardarAdm(){S.sync='Guardando...';pintarSync();
 
 // Cierres de mes (los guarda Cierre.gs). cierreDe(k) = el cierre vigente (última versión) del mes k.
 function cargarCierres(){const C=S.cierres;C.cargando=true;C.error='';
-  api('cierres',S.token).then(r=>{C.lista=r.lista||[];C.github=r.github||null;C.cargando=false;if(!S.modal)render()})
+  api('cierres',S.token).then(r=>{C.lista=r.lista||[];C.github=r.github||null;C.puedeReabrir=!!r.puedeReabrir;C.puedeCerrar=!!r.puedeCerrar;C.emitidas=r.emitidas||null;C.cargando=false;if(!S.modal)render()})
   .catch(e=>{C.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);C.error='No se pudieron cargar los cierres: '+msgErr(e);if(S.vista==='cierres'&&!S.modal)render()})}
 function cierreDe(k){return(S.cierres.lista||[]).filter(c=>c.mes===k).reduce((a,c)=>!a||+c.version>+a.version?c:a,null)}
+// Mes cerrado = tiene un cierre vigente que no se reabrió. El servidor lo controla igual (Cierre.gs).
+function mesCerrado(k){const c=k&&cierreDe(k);return !!c&&!c.reabierto}
 const fechaHora=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)+(s.length>15?' '+s.slice(11,16):''):'';
 const mesAnt=k=>{const p=k.split('-').map(Number),d=new Date(p[0],p[1]-2,1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)};
-function avisoCerrado(meses){const l=[...new Set(meses)].filter(k=>k&&cierreDe(k));
-  return l.length?l.map(k=>mesLabel(k)).join(' y ')+(l.length>1?' están cerrados':' está cerrado')+'. Si guardás este cambio, el cierre deja de coincidir y conviene volver a cerrarlo.':''}
+function avisoCerrado(meses){const l=[...new Set(meses)].filter(k=>mesCerrado(k));
+  return l.length?l.map(k=>mesLabel(k)).join(' y ')+(l.length>1?' están cerrados':' está cerrado')+' y no se puede'+(l.length>1?'n':'')+' modificar. Para corregir, primero hay que reabrir el mes en Finanzas → Cierres.':''}
 
 // ---------- Montos raros (v49): total del mes de un proveedor vs. lo habitual (mediana de hasta 12 meses anteriores, mínimo 3) ----------
 const RARO_SUBE=1.35,RARO_BAJA=0.5,RARO_MIN={UYU:500,USD:20};
@@ -1501,7 +1509,7 @@ function recCardV(){if(!esAdmin())return'';const l=(S.recurrentes||[]).filter(r=
     </tbody></table></div></section>`}
 function recAplicar(r,msg){if(r.lista)S.recurrentes=r.lista;if(r.facturas)S.facturas=r.facturas;S.sync=msg||'Guardado';pintarSync();render()}
 function panelV(c){
-  const adm=esAdmin(),url=S.carpetas[S.mes]||'',hay=/^https?:/.test(url),ci=cierreDe(S.mes);
+  const adm=esAdmin(),url=S.carpetas[S.mes]||'',hay=/^https?:/.test(url),ci=cierreDe(S.mes),cerr=mesCerrado(S.mes);
   const filtros=[['todas','Todas'],['autorizar','Por autorizar'],['pagar','Por pagar'],['comprobante','Sin comprobante'],['vencidas','Vencidas'],['completa','Completas']].concat(c.delMes.some(esSF)?[['sinfactura','Sin factura']]:[]).concat(c.delMes.some(r=>r.raro)?[['raras','Montos raros']]:[]);
   const filas=c.delMes.filter(r=>c.match(r,S.filtro));
   const uni=S.ed&&S.ed.unidades?' · '+pl(S.ed.unidades,'unidad','unidades'):'';
@@ -1514,7 +1522,7 @@ function panelV(c){
   ${servCardV()}
   ${saludCards()}
   ${recCardV()}
-  ${ci&&esLector()?`<div class="aviso noprint" style="max-width:880px">&#128274; <strong>Mes cerrado</strong> el ${esc(fechaHora(ci.fecha))} por ${esc(ci.nombre||ci.usuario)} (versión ${ci.version}). Registrar pagos, autorizaciones y comprobantes es normal; si cambiás importes, proveedores o fechas, el cierre deja de coincidir y conviene volver a cerrarlo. <a href="#" data-act="tab" data-id="cierres">Ver cierres</a></div>`:''}
+  ${ci&&ci.reabierto&&esLector()?`<div class="aviso warn noprint" style="max-width:880px">&#128275; <strong>Mes reabierto</strong> el ${esc(fechaHora(ci.reabierto.fecha))} por ${esc(ci.reabierto.nombre)}. Motivo: ${esc(ci.reabierto.motivo)}. Cuando termines de corregir, volvé a cerrarlo. <a href="#" data-act="tab" data-id="cierres">Ir a Cierres</a></div>`:ci&&esLector()?`<div class="aviso noprint" style="max-width:880px">&#128274; <strong>Mes cerrado</strong> el ${esc(fechaHora(ci.fecha))} por ${esc(ci.nombre||ci.usuario)} (versión ${ci.version}). Sus gastos no se pueden cambiar. Sí se puede autorizar, registrar pagos y subir comprobantes. <a href="#" data-act="tab" data-id="cierres">Ver cierres</a></div>`:''}
   <section class="stats">
     <div class="stat"><div class="muted small">Total del mes</div><div class="v">${money(sumas(c.delMes).UYU)}</div><div class="muted small">${pl(c.delMes.length,'factura','facturas')}${sumas(c.delMes).USD?' · + '+money(sumas(c.delMes).USD,'USD'):''}</div></div>
     <div class="stat"><div class="muted small">Pagado</div><div class="v" style="color:var(--a700)">${money(sumas(c.pag).UYU)}</div><div class="muted small">${pl(c.pag.length,'pago realizado','pagos realizados')}</div></div>
@@ -1548,9 +1556,9 @@ function panelV(c){
           ${adm&&!r.aut?`<button class="btn btn-primary btn-sm" data-act="autorizar" data-id="${r.id}">Autorizar</button>`:''}
           ${adm&&r.aut&&!r.pagada?`<button class="btn btn-secondary btn-sm" data-act="pagar" data-id="${r.id}">Registrar pago</button>`:''}
           ${adm&&r.pagada&&!r.comprobante?`<button class="btn btn-secondary btn-sm" data-act="comprobante" data-id="${r.id}">Comprobante subido</button>`:''}
-          ${adm?`<button class="btn btn-ghost small" data-act="editar" data-id="${r.id}">Editar</button>`:''}
+          ${adm&&!cerr?`<button class="btn btn-ghost small" data-act="editar" data-id="${r.id}">Editar</button>`:''}
           ${adm&&!r.archivo?`<button class="btn btn-ghost small" data-act="subir" data-id="${r.id}">Subir archivo</button>`:''}
-          ${adm?`<button class="btn btn-ghost small" data-act="eliminar" data-id="${r.id}">Eliminar</button>`:''}</div></td></tr>`).join('')}</tbody></table>
+          ${adm&&!cerr?`<button class="btn btn-ghost small" data-act="eliminar" data-id="${r.id}">Eliminar</button>`:''}</div></td></tr>`).join('')}</tbody></table>
       ${filas.length?'':'<p class="muted" style="padding:20px 0">No hay facturas en esta vista.</p>'}</div>
   </section></main>`}
 
@@ -2547,11 +2555,13 @@ function modalV(){
   if(m.tipo==='archivos')return archivosV(m);
   if(m.tipo==='contador')return contadorV(m);
   if(m.tipo==='resAnio')return resAnioV(m);
+  if(m.tipo==='variasFact')return`<div class="backdrop"><div class="dialog"><div class="dialog-title">El archivo no se adjuntó</div>${variasFactV(m.multi)}
+      <div class="dialog-actions"><button class="btn btn-primary" data-act="subir" data-id="${esc(m.id)}">Elegir otro archivo</button><button class="btn btn-secondary" data-act="cerrar">Cerrar</button></div></div></div>`;
   if(m.tipo==='factura'){
     let body;
     if(m.paso==='archivo')body=`<div class="dialog-title">Nueva factura</div>
-      <div class="drop" id="drop" data-act="elegir"><div style="font-weight:600;font-size:17px">Elegí el PDF o la foto de la factura</div><div class="muted small" style="margin-top:6px">Hacé clic acá o arrastrá el archivo. Leo los datos y te los dejo cargados para revisar.</div></div>
-      ${m.multi?`<div class="aviso warn"><strong>Este archivo tiene ${m.multi.cantidad} facturas.</strong> Subí cada una por separado (un archivo por factura). No se cargó nada y el archivo se descartó.<ul style="margin:6px 0 0;padding-left:18px">${(m.multi.comprobantes||[]).map(c=>`<li>${esc([c.proveedor,c.numero?'Nº '+c.numero:'',c.monto?money(c.monto,c.moneda):''].filter(Boolean).join(' · ')||'Sin datos legibles')}</li>`).join('')}</ul></div>`:''}
+      <div class="drop" id="drop" data-act="elegir"><div style="font-weight:600;font-size:17px">Elegí el PDF o la foto de la factura</div><div class="muted small" style="margin-top:6px">Hacé clic acá o arrastrá el archivo. Leo los datos y te los dejo cargados para revisar. <strong>Una sola factura por archivo.</strong></div></div>
+      ${m.multi?variasFactV(m.multi):''}
       ${S.ia==='manual'?'<div class="aviso warn">La lectura automática no está activada: el archivo se guarda igual, pero vas a completar los datos a mano.</div>':''}
       <div class="dialog-actions"><button class="btn btn-ghost" data-act="sinArchivo">Cargar sin archivo</button><button class="btn btn-secondary" data-act="cerrar">Cancelar</button></div>`;
     else if(m.paso==='analizando')body=`<div class="dialog-title">Nueva factura</div><p><span class="spin"></span>&nbsp; Subiendo y leyendo <strong>${esc(m.nombre)}</strong>... puede tardar unos segundos.</p>`;
@@ -2563,6 +2573,22 @@ function modalV(){
     ${m.ayuda?`<div class="small muted">${m.ayuda}</div>`:''}
     <pre class="txt">${esc(m.texto)}</pre>
     <div class="dialog-actions"><button class="btn btn-ghost" data-act="copiarTexto" style="margin-right:auto">Copiar</button><button class="btn btn-secondary" data-act="descTexto">Descargar</button><button class="btn btn-primary" data-act="cerrar">Cerrar</button></div></div></div>`}
+  if(m.tipo==='cuenta')return cuentaV2(m);
+  if(m.tipo==='movs'){const l=movsDe(m.k,m.mon);
+    return`<div class="backdrop"><div class="dialog"><div class="dialog-title">Fondos en ${mesLabel(m.k).toLowerCase()} · cuenta en ${m.mon==='USD'?'dólares':'pesos'}</div>
+    <p class="small muted" style="margin:0">Salieron o entraron en la cuenta del banco, pero no son facturas del mes. Se cargan en Gastos comunes → Liquidación.</p>
+    <table class="table"><thead><tr><th>Concepto</th><th>Fondo</th><th class="r">Monto</th></tr></thead><tbody>
+    ${l.map(x=>`<tr><td>${esc(x.concepto)}</td><td>${esc(x.fondoNombre)}</td><td class="r num">${masMenos((x.tipo==='credito'?1:-1)*x.monto,m.mon)}</td></tr>`).join('')}
+    <tr><td colspan="2" style="font-weight:600">Total</td><td class="r num" style="font-weight:600">${masMenos(movsTot(l),m.mon)}</td></tr></tbody></table>
+    <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">Cerrar</button></div></div></div>`}
+  if(m.tipo==='reabrir')return`<div class="backdrop"><div class="dialog" style="width:min(520px,100%)"><div class="dialog-title">Reabrir ${esc(mesLabel(m.k).toLowerCase())}</div>
+    <form id="freabrir" class="stack" style="gap:12px">
+    <p class="small" style="margin:0">Mientras esté abierto se van a poder cambiar sus gastos, saldos y liquidación. La versión que hay ahora se conserva. La comisión recibe un aviso con el motivo.</p>
+    <div class="field"><label for="rm_mot">¿Por qué hay que reabrirlo?</label><textarea id="rm_mot" class="input" rows="3" maxlength="300" placeholder="ej. Faltó cargar la factura de UTE">${esc(m.motivo||'')}</textarea></div>
+    <input type="text" autocomplete="username" value="${esc(S.yo.usuario)}" hidden>
+    <div class="field"><label for="rm_cla">Tu clave</label><input id="rm_cla" class="input" type="password" autocomplete="current-password"></div>
+    <p class="err" role="alert">${esc(m.error||'')}</p>
+    <div class="dialog-actions"><button type="button" class="btn btn-secondary" data-act="cerrar">Cancelar</button><button type="button" class="btn btn-primary" data-act="cmReabrirOk" ${m.enviando?'disabled':''}>${m.enviando?'Reabriendo...':'Reabrir el mes'}</button></div></form></div></div>`;
   if(m.tipo==='pagos'){const pg=pagosDe(m.k,m.mon).sort((a,b)=>a.pagadaFecha.localeCompare(b.pagadaFecha));
     return`<div class="backdrop"><div class="dialog"><div class="dialog-title">Pagos de ${mesLabel(m.k).toLowerCase()} · cuenta en ${m.mon==='USD'?'dólares':'pesos'}</div>
     <table class="table"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Transfirió</th><th class="r">Monto</th></tr></thead><tbody>
@@ -2742,6 +2768,33 @@ function proveedorV(){
 
 const numOrNull=v=>(v===''||v==null||isNaN(+v))?null:+v;
 const mesSig=k=>{const p=k.split('-').map(Number),d=new Date(p[0],p[1],1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)};
+// Débitos (−) y créditos (+) de los fondos de un mes y moneda: mueven la cuenta del banco y no son facturas.
+const movsDe=(k,mon)=>(S.movs||[]).filter(x=>x.mes===k&&x.moneda===mon);
+const movsTot=l=>Math.round(l.reduce((t,x)=>t+(x.tipo==='credito'?1:-1)*(+x.monto||0),0)*100)/100;
+const masMenos=(v,mon)=>(v<0?'− ':'+ ')+money(Math.abs(v),mon);
+// La cuenta del control del banco de un mes: saldo al día 1 + ingresos − pagos ± fondos contra el saldo real del día 1 siguiente.
+function cuentaMes(k,mon){const s=saldoDe(k),ini=numOrNull(s['saldo'+mon]),ing=numOrNull(s['ingresos'+mon])||0,pg=pagosDe(k,mon),pag=sumas(pg)[mon],mv=movsDe(k,mon),fon=movsTot(mv),real=numOrNull(saldoDe(mesSig(k))['saldo'+mon]),r=v=>Math.round(v*100)/100;
+  const esp=ini==null?null:r(ini+ing-pag+fon);return{k,ini,ing,pg,pag,mv,fon,esp,real,dif:esp!=null&&real!=null?r(real-esp):null}}
+function cuentaTip(c,mon){const m=v=>money(v,mon);return['<strong>'+mesLabel(c.k)+'</strong>','Saldo al día 1: '+m(c.ini),'+ Ingresos: '+m(c.ing),'− Pagos: '+m(c.pag)].concat(c.mv.length?['Fondos: '+masMenos(c.fon,mon)]:[]).concat(['= Tendría que haber: '+m(c.esp),'Hay en el banco: '+m(c.real),Math.abs(c.dif)<.5?'Cuadra':(c.dif>0?'Sobran ':'Faltan ')+m(Math.abs(c.dif)),'Clic para ver el detalle']).join('<br>')}
+// Pistas de una diferencia: gastos o pagos cuyo importe coincide justo con lo que falta o sobra.
+function cuentaPistas(c,mon){if(c.dif==null||Math.abs(c.dif)<.5)return[];const d=Math.abs(c.dif),ig=v=>Math.abs((+v||0)-d)<.01,out=[],nf=f=>f.proveedor+(f.numero?' Nº '+f.numero:'')+' ('+money(f.monto,f.moneda)+')',mf=f=>f.moneda==='USD'?'USD':'UYU';
+  S.facturas.filter(f=>mf(f)===mon&&ig(f.monto)).forEach(f=>{const p=String(f.pagadaFecha||'').slice(0,7);
+    if(c.dif<0&&!p)out.push('Hay un gasto por ese importe justo que figura sin pagar: '+nf(f)+', de '+mesLabel(mesDe(f)).toLowerCase()+'. Quizás ya se pagó y falta registrarlo.');
+    else if(c.dif<0&&p!==c.k)out.push('Hay un gasto por ese importe justo que figura pagado en '+mesLabel(p).toLowerCase()+': '+nf(f)+'. Quizás salió del banco en '+mesLabel(c.k).toLowerCase()+'.');
+    else if(c.dif>0&&p===c.k)out.push('Hay un gasto por ese importe justo pagado este mes: '+nf(f)+'. Quizás se debitó del banco en otro mes, o está dos veces.')});
+  (S.movs||[]).filter(x=>x.moneda===mon&&x.mes!==c.k&&ig(x.monto)).forEach(x=>out.push('Hay un movimiento de fondos por ese importe justo en '+mesLabel(x.mes).toLowerCase()+': '+x.concepto+'.'));
+  return out.slice(0,4)}
+function cuentaV2(m){const mon=m.mon,c=cuentaMes(m.k,mon),mm=v=>money(v,mon),mes=mesLabel(c.k).toLowerCase(),sig=mesLabel(mesSig(c.k)).toLowerCase(),ok=c.dif!=null&&Math.abs(c.dif)<.5,pi=cuentaPistas(c,mon);
+  const f=(t,v,b)=>`<tr><td${b?' style="font-weight:600"':''}>${t}</td><td class="r num"${b?' style="font-weight:600"':''}>${v}</td></tr>`;
+  return`<div class="backdrop"><div class="dialog"><div class="dialog-title">${esc(mesLabel(c.k))} · control de la cuenta en ${mon==='USD'?'dólares':'pesos'}</div>
+    <table class="table"><tbody>${f('Había en el banco el 1 de '+esc(mes),mm(c.ini))}${f('Entró en el mes (ingresos)','+ '+mm(c.ing))}${f(`Se pagó en el mes: ${pl(c.pg.length,'factura o gasto','facturas y gastos')}`,'− '+mm(c.pag))}
+      ${c.mv.map(x=>f('Fondo '+esc(x.fondoNombre)+': '+esc(x.concepto),masMenos((x.tipo==='credito'?1:-1)*x.monto,mon))).join('')}
+      ${f('Tendría que haber al cierre','= '+mm(c.esp),1)}${f('Hay en el banco el 1 de '+esc(sig),mm(c.real),1)}</tbody></table>
+    <div class="aviso${ok?'':' warn'}"><strong>${ok?'&#10003; Cuadra: no hay diferencia.':(c.dif>0?'Sobran ':'Faltan ')+mm(Math.abs(c.dif))+'.'}</strong> ${ok?(c.mv.length?'Los débitos y créditos de los fondos explican lo que no son facturas.':''):c.dif<0?'Del banco salió más plata que la que está cargada en '+esc(mes)+'.':'En el banco hay más plata que la que da la cuenta de '+esc(mes)+'.'}</div>
+    ${ok?'':`${pi.length?`<div class="small"><strong>Lo que encontré</strong><ul style="margin:4px 0 0;padding-left:18px">${pi.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    <div class="small"><strong>${pi.length?'Si no es eso, revisá':'Qué revisar'}</strong><ul style="margin:4px 0 0;padding-left:18px">${(c.dif<0?['Un pago que salió del banco y no está cargado, o figura sin pagar.','Un pago con la fecha de otro mes.','Un débito de un fondo o una comisión del banco sin cargar (Gastos comunes → Liquidación).','Ingresos cargados de más.']:['Ingresos que entraron y no están cargados.','Un gasto marcado como pagado que todavía no se debitó.','Un gasto cargado dos veces.']).concat(['El saldo de alguno de los dos días 1 mal copiado del estado de cuenta.']).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+    <p class="small muted" style="margin:0">La diferencia es solo de ${esc(mes)}: cada mes arranca del saldo real del banco, así que lo de un mes no se arrastra al siguiente.</p>
+    <div class="dialog-actions">${c.pg.length?`<button class="btn btn-ghost" data-act="verPagos" data-id="${c.k}|${mon}" style="margin-right:auto">Ver los pagos</button>`:''}<button class="btn btn-secondary" data-act="cerrar">Cerrar</button></div></div></div>`}
 function saldoDe(k){return S.saldos.find(x=>x.mes===k)||{mes:k}}
 function pagosDe(k,mon){return S.facturas.filter(f=>f.pagadaFecha&&f.pagadaFecha.slice(0,7)===k&&(f.moneda==='USD'?'USD':'UYU')===mon)}
 function usdChart(meses,lista,cinco,titulo){
@@ -2815,22 +2868,25 @@ function cargarMovCot(){api('movimientosCotizacion',S.token).then(r=>{S.movCot=r
 function cuentaV(mon,meses){
   const adm=esAdmin(),kS='saldo'+mon,kI='ingresos'+mon,hm=hoyIso().slice(0,7),m=v=>money(v,mon);
   const filas=meses.map(k=>{const s=saldoDe(k),ini=numOrNull(s[kS]),ing=numOrNull(s[kI])||0,pg=pagosDe(k,mon),pag=sumas(pg)[mon];
-    const esp=ini==null?null:ini+ing-pag,real=numOrNull(saldoDe(mesSig(k))[kS]),dif=(esp!=null&&real!=null)?real-esp:null;return{k,ini,ing,pag,pg,esp,real,dif,ingRaw:s[kI],bloq:ini!=null&&movMes(k).length?'No se puede modificar: ya hay '+movMes(k).join(' y ')+' en '+mesLabel(k).toLowerCase()+'.':''}});
+    const mv=movsDe(k,mon),fon=movsTot(mv),cerr=mesCerrado(k)?mesLabel(k)+' está cerrado: no se puede modificar.':'';
+    const esp=ini==null?null:ini+ing-pag+fon,real=numOrNull(saldoDe(mesSig(k))[kS]),dif=(esp!=null&&real!=null)?real-esp:null;return{k,ini,ing,pag,pg,mv,fon,cerr,esp,real,dif,ingRaw:s[kI],bloq:cerr||(ini!=null&&movMes(k).length?'No se puede modificar: ya hay '+movMes(k).join(' y ')+' en '+mesLabel(k).toLowerCase()+'.':ini!=null&&mesCerrado(mesAnt(k))?'No se puede modificar: es el saldo con el que cerró '+mesLabel(mesAnt(k)).toLowerCase()+'.':'')}});
+  const hayF=filas.some(x=>x.mv.length);
   const conSaldo=filas.filter(x=>x.ini!=null);
   const data=filas.map(x=>{const p=x.k.split('-');return{v:x.ini||0,lab:S.periodo.modo==='cinco'?p[0]:MCORTO[+p[1]-1],sep:S.periodo.modo==='cinco'&&p[1]==='01',hi:x.k===hm,
     tip:'<strong>'+mesLabel(x.k)+'</strong><br>'+(x.ini==null?'Sin saldo cargado':'Saldo al día 1: '+m(x.ini))}});
   const estado=x=>{if(x.dif==null)return`<span class="muted small">${x.ini==null?'Falta el saldo de este mes':x.k===hm?'Se completa el mes que viene':'Falta el saldo de '+mesLabel(mesSig(x.k)).toLowerCase()}</span>`;
-    return Math.abs(x.dif)<0.5?'<span class="tag tag-accent">&#10003; Cuadra</span>':`<span class="tag tag-accent-2">&#9888; ${x.dif>0?'Sobran ':'Faltan '}${m(Math.abs(x.dif))}</span>`};
+    const ok=Math.abs(x.dif)<0.5;return`<button class="tag tag-btn ${ok?'tag-accent':'tag-accent-2'}" data-act="verCuenta" data-id="${x.k}|${mon}" data-tip="${esc(cuentaTip(cuentaMes(x.k,mon),mon))}">${ok?'&#10003; Cuadra':'&#9888; '+(x.dif>0?'Sobran ':'Faltan ')+m(Math.abs(x.dif))}</button>`};
   const nombre=mon==='USD'?'dólares':'pesos';
   return`<section class="stack" style="gap:18px">
     <h2>Cuenta en ${nombre}</h2>
     ${conSaldo.length?barChart(data,{mon,maxLab:S.periodo.modo==='cinco'?5:12,titulo:'Saldo al inicio de cada mes en '+nombre}):sinDatosV('saldos cargados en '+nombre,S.saldos.filter(x=>numOrNull(x['saldo'+mon])!=null).map(x=>x.mes))}
-    <div class="scroll"><table class="table" style="min-width:980px"><thead><tr><th>Mes</th><th class="r">Saldo al día 1</th><th class="r">+ Ingresos</th><th class="r">− Pagos</th><th class="r">= Saldo esperado al cierre</th><th class="r">Saldo real al día 1 del mes siguiente</th><th>Control</th></tr></thead><tbody>
+    <div class="scroll"><table class="table" style="min-width:980px"><thead><tr><th>Mes</th><th class="r">Saldo al día 1</th><th class="r">+ Ingresos</th><th class="r">− Pagos</th>${hayF?'<th class="r">± Fondos</th>':''}<th class="r">= Saldo esperado al cierre</th><th class="r">Saldo real al día 1 del mes siguiente</th><th>Control</th></tr></thead><tbody>
     ${filas.slice().reverse().map(x=>`<tr>
-      <td class="nw" style="font-weight:600">${mesLabel(x.k)}</td>
+      <td class="nw" style="font-weight:600">${mesLabel(x.k)}${x.cerr?' <span title="Mes cerrado" aria-label="Mes cerrado">&#128274;</span>':''}</td>
       <td class="r">${adm&&!x.bloq?`<input class="input num r monto" style="width:160px" type="text" inputmode="decimal" value="${x.ini==null?'':fmt2(x.ini)}" placeholder="Sin cargar" data-chg="saldo" data-id="${x.k}" data-k="${kS}" aria-label="Saldo al día 1 de ${mesLabel(x.k)}">`:adm?bloqIn(fmt2(x.ini),x.bloq,'Saldo al día 1 de '+mesLabel(x.k),160):(x.ini==null?'<span class="muted">—</span>':`<span class="num">${m(x.ini)}</span>`)}</td>
-      <td class="r">${adm?`<input class="input num r monto" style="width:150px" type="text" inputmode="decimal" value="${numOrNull(x.ingRaw)==null?'':fmt2(x.ingRaw)}" placeholder="0,00" data-chg="saldo" data-id="${x.k}" data-k="${kI}" aria-label="Ingresos de ${mesLabel(x.k)}">`:`<span class="num">${m(x.ing)}</span>`}</td>
+      <td class="r">${adm&&x.cerr?bloqIn(fmt2(x.ing),x.cerr,'Ingresos de '+mesLabel(x.k),150):adm?`<input class="input num r monto" style="width:150px" type="text" inputmode="decimal" value="${numOrNull(x.ingRaw)==null?'':fmt2(x.ingRaw)}" placeholder="0,00" data-chg="saldo" data-id="${x.k}" data-k="${kI}" aria-label="Ingresos de ${mesLabel(x.k)}">`:`<span class="num">${m(x.ing)}</span>`}</td>
       <td class="r nw"><span class="num">${m(x.pag)}</span>${x.pg.length?`<div><button class="btn btn-ghost small" data-act="verPagos" data-id="${x.k}|${mon}">${pl(x.pg.length,'pago','pagos')}</button></div>`:''}</td>
+      ${hayF?`<td class="r nw">${x.mv.length?`<span class="num">${masMenos(x.fon,mon)}</span><div><button class="btn btn-ghost small" data-act="verMovs" data-id="${x.k}|${mon}">${pl(x.mv.length,'movimiento','movimientos')}</button></div>`:'<span class="muted">—</span>'}</td>`:''}
       <td class="r num">${x.esp==null?'<span class="muted">—</span>':m(x.esp)}</td>
       <td class="r num">${x.real==null?'<span class="muted">—</span>':m(x.real)}</td>
       <td class="nw">${estado(x)}</td></tr>`).join('')}
@@ -2844,7 +2900,7 @@ function saldosV(){
     return`<div class="stat"><div class="muted small">Cuenta en ${nombre}${u?' · al 1 de '+mesLabel(u.mes).toLowerCase():''}</div><div class="v">${u?money(u.v,mon):'—'}</div><div class="muted small">Pendiente de pago: ${money(p,mon)}${u&&p>u.v?' · <strong style="color:var(--m700)">&#9888; no alcanza</strong>':''}</div></div>`};
   return`<main class="wrap">
   <header class="stack-sm"><div class="kicker">Cuentas del edificio en el BROU</div><h1>Saldos</h1>
-    <p class="muted lead">Cargá el saldo de cada cuenta al día 1 de cada mes (según el estado de cuenta) y lo que entró en el mes. La página controla que saldo + ingresos − pagos dé el saldo del mes siguiente. Una vez cargado, el saldo al día 1 no se puede modificar si el mes ya tiene facturas o pagos. Los pagos salen de las facturas pagadas, según su fecha de pago: las de pesos de la cuenta en pesos y las de dólares de la cuenta en dólares.</p></header>
+    <p class="muted lead">Cargá el saldo de cada cuenta al día 1 de cada mes (según el estado de cuenta) y lo que entró en el mes. La página controla que saldo + ingresos − pagos ± fondos dé el saldo del mes siguiente. “Fondos” son los débitos y créditos que se cargan en Gastos comunes y no son facturas: un arreglo pagado con el fondo de reserva, los gastos del banco. Tocá el resultado del control para ver la cuenta. Una vez cargado, el saldo al día 1 no se puede modificar si el mes ya tiene facturas o pagos. Los pagos salen de las facturas pagadas, según su fecha de pago: las de pesos de la cuenta en pesos y las de dólares de la cuenta en dólares.</p></header>
   ${periodoV()}
   <section class="stats">${tile('UYU')}${tile('USD')}</section>
   ${cuentaV('UYU',meses)}
@@ -2885,9 +2941,9 @@ function cotizacionV(){
   </tbody></table></section>
   </main>`}
 
-// Cierres de mes: JSON con huella SHA-256 + rendición en Markdown + copia en GitHub
+// Cierres de mes (candado, v98): JSON con huella SHA-256 + rendición en Markdown + copia en GitHub
 function chequeosCierre(k){const out=[],fs=S.facturas.filter(f=>mesDe(f)===k),hm=hoyIso().slice(0,7),sig=mesSig(k);
-  if(k===hm)out.push(['warn','El mes todavía no terminó. Normalmente se cierra en los primeros días del mes siguiente.']);
+  if(S.cierres.emitidas&&S.cierres.emitidas.length&&!S.cierres.emitidas.includes(k))out.push(['warn','La liquidación de gastos comunes de '+mesLabel(k).toLowerCase()+' no está emitida. Con el mes cerrado no se puede emitir.']);
   if(!fs.length)out.push(['warn','No hay facturas cargadas para '+mesLabel(k).toLowerCase()+'.']);
   const pa=fs.filter(f=>!f.autorizadaFecha);if(pa.length)out.push(['warn',pl(pa.length,'factura sin autorizar','facturas sin autorizar')+' ('+totalTxt(pa)+').']);
   const pend=fs.filter(f=>!f.pagadaFecha);if(pend.length)out.push(['info',pl(pend.length,'factura queda','facturas quedan')+' pendiente de pago ('+totalTxt(pend)+'). Cuando se paguen, la verificación lo va a mostrar como seguimiento, no como cambio.']);
@@ -2908,25 +2964,27 @@ function verifV(k){const v=S.cierres.verif[k];if(!v)return '';
   if(v.cargando)return`<tr><td colspan="6"><span class="spin"></span>&nbsp; Verificando ${esc(mesLabel(k).toLowerCase())}...</td></tr>`;
   const ok=v.estado==='coincide'||v.estado==='seguimiento';
   const lista=(t,l)=>l&&l.length?`<div class="small" style="margin-top:8px"><strong>${t}</strong><ul style="margin:4px 0 0;padding-left:18px">${l.slice(0,30).map(x=>`<li>${esc(x.objeto)}: ${esc(x.detalle)}</li>`).join('')}${l.length>30?`<li>y ${l.length-30} más</li>`:''}</ul></div>`:'';
-  return`<tr><td colspan="6"><div class="aviso${ok?'':' warn'}">${ok?'&#10003; ':'&#9888; '}${esc(v.mensaje)}${lista('Cambios en datos cerrados',v.cambios)}${lista('Seguimiento posterior (normal)',v.seguimiento)}
+  return`<tr><td colspan="6"><div class="aviso${ok?'':' warn'}">${ok?'&#10003; ':'&#9888; '}${esc(v.mensaje)}${lista(v.version?'Cambios en datos cerrados':'Cambios',v.cambios)}${lista('Seguimiento posterior (normal)',v.seguimiento)}
     ${v.hashActual&&v.estado!=='coincide'?`<div class="sub" style="margin-top:8px">Huella actual: <span class="hash">${esc(v.hashActual)}</span></div>`:''}</div></td></tr>`}
 function cierresV(){
   const adm=esAdmin(),C=S.cierres,hm=hoyIso().slice(0,7),ant=mesAnt(hm),gh=C.github;
   const cab=`<header class="stack-sm"><div class="kicker">Contabilidad · Exportación</div><h1>Cierres de mes</h1>
-    <p class="muted lead">Cerrar un mes es sacarle una foto a sus cuentas cuando ya están revisadas: gastos, pagos y saldos del banco. La foto no se modifica, y si después alguien cambia algo de ese mes, “Verificar” lo muestra.</p>
+    <p class="muted lead">Cerrar un mes es sacarle una foto a sus cuentas cuando ya están revisadas y ponerle candado: nadie puede cambiar sus gastos, saldos ni liquidación. Si hay que corregir algo, el administrador lo reabre con un motivo y lo vuelve a cerrar.</p>
     <details class="ayuda"><summary>¿Qué significa cada cosa?</summary><div class="stack-sm small" style="margin-top:8px;max-width:760px">
-      <div><strong>Cuándo cerrar:</strong> cuando el mes tiene todos los gastos cargados y pagados, y el saldo del banco del día 1 del mes siguiente.</div>
-      <div><strong>Versión vigente:</strong> la última foto de ese mes, la que vale.</div>
-      <div><strong>Versión reemplazada:</strong> una foto anterior del mismo mes. Si hubo que corregir algo y se volvió a cerrar, la vieja se guarda para que se pueda ver qué decía.</div>
+      <div><strong>Cuándo cerrar:</strong> cuando el mes tiene todos los gastos cargados, la liquidación emitida y el saldo del banco del día 1 del mes siguiente.</div>
+      <div><strong>Cerrado:</strong> la última foto de ese mes, la que vale.</div>
+      <div><strong>Versión reemplazada:</strong> una foto anterior del mismo mes. Si se reabrió para corregir algo y se volvió a cerrar, la vieja se guarda para que se pueda ver qué decía.</div>
       <div><strong>Rendición:</strong> el resumen del mes para leer o mandar a la comisión: gastos por rubro, facturas, pagos y control del banco. Se baja como archivo .md, que se abre con cualquier editor de texto.</div>
       <div><strong>Archivo de control:</strong> los mismos datos completos en un archivo .json. No hace falta abrirlo: sirve para comprobar que nada cambió.</div>
       <div><strong>Verificar:</strong> compara la foto con lo que hay cargado hoy y dice si algo cambió.</div>
       <div><strong>Huella:</strong> un código que sale de los datos. Si cambia un solo número, el código es otro.</div>
-      <div>Cerrar un mes no bloquea nada: se puede seguir cargando y corrigiendo. Si corregís algo, volvé a cerrarlo.</div></div></details></header>`;
+      <div><strong>Con el mes cerrado se puede:</strong> autorizar y pagar sus facturas (con fecha de un mes abierto), subir comprobantes y registrar pagos de las unidades.</div>
+      <div><strong>Quién puede:</strong> cerrar y reabrir son dos permisos del administrador del edificio. Su equipo no los tiene, salvo que él se los dé en Mi equipo.</div>
+      <div><strong>Reabrir:</strong> con un motivo y la clave de quien lo hace. La comisión recibe un aviso. Al volver a cerrarlo, la rendición nueva muestra qué cambió.</div></div></details></header>`;
   if(!C.lista)return`<main class="wrap">${cab}${C.error?`<p class="err">${esc(C.error)}</p><div><button class="btn btn-secondary" data-act="recargarCierres">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>'}</main>`;
-  const meses=[...new Set(S.facturas.map(mesDe).filter(Boolean).concat([hm,ant]))].filter(k=>k<=hm).sort().reverse();
-  if(!C.mes||meses.indexOf(C.mes)<0)C.mes=meses.find(k=>k<hm&&!cierreDe(k))||ant;
-  const k=C.mes,ya=cierreDe(k),chk=chequeosCierre(k);
+  const meses=[...new Set(S.facturas.map(mesDe).filter(Boolean).concat([ant]))].filter(k=>k<hm).sort().reverse();
+  if(!C.mes||meses.indexOf(C.mes)<0)C.mes=meses.find(k=>!mesCerrado(k))||ant;
+  const k=C.mes,ya=cierreDe(k),cerr=mesCerrado(k),chk=chequeosCierre(k);
   const lista=C.lista.slice().sort((a,b)=>b.mes.localeCompare(a.mes)||(+b.version)-(+a.version));
   const vig={};lista.forEach(c=>{if(vig[c.mes]==null)vig[c.mes]=+c.version});
   const nMeses=Object.keys(vig).length,ult=lista[0];
@@ -2938,14 +2996,14 @@ function cierresV(){
     <div class="stat"><div class="muted small">Meses con facturas sin cerrar</div><div class="v" style="${sinCerrar.length?'color:var(--m700)':''}">${sinCerrar.length}</div><div class="muted small">${sinCerrar.length?esc(sinCerrar.slice(0,3).map(x=>mesLabel(x)).join(', '))+(sinCerrar.length>3?'...':''):'Todo al día'}</div></div>
     ${!gh?'':`<div class="stat"><div class="muted small">Copia en GitHub</div><div class="v" style="font-size:30px">${gh&&gh.configurado?'Activa':'No'}</div><div class="muted small">${gh&&gh.configurado?esc(gh.repo)+' · '+esc(gh.carpeta||'(raíz)')+' · rama '+esc(gh.rama):'Los archivos quedan solo en Drive'}</div></div>`}
   </section>
-  ${adm?`<section class="stack" style="gap:15px;max-width:880px"><h3>Cerrar un mes</h3>
+  ${adm&&(C.puedeCerrar||C.puedeReabrir)?`<section class="stack" style="gap:15px;max-width:880px"><h3>${C.puedeCerrar?C.puedeReabrir?'Cerrar o reabrir un mes':'Cerrar un mes':'Reabrir un mes'}</h3>
     <div class="row">
-      <select class="input" style="width:auto;min-width:200px" data-chg="cierreMes" aria-label="Mes a cerrar">${meses.map(x=>{const c=cierreDe(x);return`<option value="${x}" ${x===k?'selected':''}>${mesLabel(x)}${c?' · cerrado v'+c.version:''}</option>`}).join('')}</select>
-      <input id="c_nota" class="input" style="flex:1;min-width:220px" maxlength="200" placeholder="Nota (opcional), ej. revisado con la comisión" value="${esc(C.nota)}">
-      <button class="btn btn-primary" data-act="cerrarMes" ${C.cerrando?'disabled':''}>${C.cerrando?'Cerrando...':ya?'Volver a cerrar (v'+(+ya.version+1)+')':'Cerrar '+esc(mesLabel(k).toLowerCase())}</button>
+      <select class="input" style="width:auto;min-width:200px" data-chg="cierreMes" aria-label="Mes a cerrar">${meses.map(x=>{const c=cierreDe(x);return`<option value="${x}" ${x===k?'selected':''}>${mesLabel(x)}${c?(c.reabierto?' · reabierto':' · cerrado v'+c.version):''}</option>`}).join('')}</select>
+      ${cerr?(C.puedeReabrir?`<button class="btn btn-secondary" data-act="cmReabrir" data-id="${esc(k)}">Reabrir ${esc(mesLabel(k).toLowerCase())}</button>`:''):!C.puedeCerrar?'':`<input id="c_nota" class="input" style="flex:1;min-width:220px" maxlength="200" placeholder="Nota (opcional), ej. revisado con la comisión" value="${esc(C.nota)}">
+      <button class="btn btn-primary" data-act="cerrarMes" ${C.cerrando?'disabled':''}>${C.cerrando?'Cerrando...':ya?'Volver a cerrar (v'+(+ya.version+1)+')':'Cerrar '+esc(mesLabel(k).toLowerCase())}</button>`}
     </div>
-    ${ya?`<p class="small muted">${esc(mesLabel(k))} ya está cerrado (v${ya.version}, ${esc(fechaHora(ya.fecha))}). Volver a cerrarlo crea la versión ${+ya.version+1}; la anterior se conserva y queda referenciada en la nueva.</p>`:''}
-    <div class="stack-sm">${chk.length?chk.map(([t,x])=>`<div class="aviso${t==='warn'?' warn':''}">${esc(x)}</div>`).join(''):'<div class="aviso">&#10003; Todo en orden para cerrar.</div>'}</div>
+    ${cerr?`<div class="aviso">&#128274; <strong>${esc(mesLabel(k))} está cerrado</strong> (versión ${ya.version}, ${esc(fechaHora(ya.fecha))}, ${esc(ya.nombre||ya.usuario)}). ${C.puedeReabrir?'Si hay que corregir algo, reabrilo.':'Si hay que corregir algo, lo reabre el administrador del edificio.'}</div>`:ya?`<div class="aviso warn">&#128275; <strong>${esc(mesLabel(k))} está reabierto</strong> desde el ${esc(fechaHora(ya.reabierto.fecha))} por ${esc(ya.reabierto.nombre)}. Motivo: ${esc(ya.reabierto.motivo)}. Al cerrarlo queda como versión ${+ya.version+1}, con la lista de lo que cambió.</div>`:''}
+    <div class="stack-sm">${cerr?'':chk.length?chk.map(([t,x])=>`<div class="aviso${t==='warn'?' warn':''}">${esc(x)}</div>`).join(''):'<div class="aviso">&#10003; Todo en orden para cerrar.</div>'}</div>
     ${gh&&!gh.configurado&&esSuper()?`<details class="ayuda small"><summary>Activar la copia en GitHub</summary><ol>
       <li>Creá un repositorio <strong>privado</strong> en GitHub (ej. cuentas-edificio-cierres).</li>
       <li>Creá un token <em>fine-grained</em> con acceso solo a ese repositorio y el permiso “Contents: Read and write”.</li>
@@ -2956,7 +3014,7 @@ function cierresV(){
     ${lista.length?`<div class="scroll"><table class="table tfact" style="min-width:900px"><thead><tr><th>Mes</th><th>Versión</th><th>Cerrado</th><th>Huella</th>${gh?'<th>GitHub</th>':''}<th></th></tr></thead><tbody>
     ${lista.filter(c=>C.todas||+c.version===vig[c.mes]).map(c=>{const v=+c.version===vig[c.mes],id=esc(c.mes+'|'+c.version);return`<tr${v?'':' style="opacity:.65"'}>
       <td class="nw"><a href="#" data-act="irMes" data-id="${esc(c.mes)}" style="font-weight:600">${esc(mesLabel(c.mes))}</a></td>
-      <td class="nw">v${esc(c.version)} ${v?'<span class="tag tag-accent" title="La última foto de este mes: la que vale">Vigente</span>':'<span class="tag tag-neutral" title="Una foto anterior: se guarda como historia">Reemplazada</span>'}</td>
+      <td class="nw">v${esc(c.version)} ${v&&c.reabierto?`<span class="tag tag-accent-2" title="${esc('Reabierto el '+fechaHora(c.reabierto.fecha)+' por '+c.reabierto.nombre+': '+c.reabierto.motivo)}">&#128275; Reabierto</span>`:v?'<span class="tag tag-accent" title="La última foto de este mes: la que vale">&#128274; Cerrado</span>':'<span class="tag tag-neutral" title="Una foto anterior: se guarda como historia">Reemplazada</span>'}</td>
       <td><div class="nw">${esc(fechaHora(c.fecha))}</div><div class="sub">${esc(c.nombre||c.usuario)}</div>${c.nota?`<div class="sub">${esc(c.nota)}</div>`:''}</td>
       <td><span class="hash" title="${esc(c.hash)}">${esc(c.hash.slice(0,16))}…</span>${c.anterior?`<div class="sub" title="Encadenado al cierre anterior: ${esc(c.anterior)}">&#8627; anterior <span class="hash">${esc(c.anterior.slice(0,8))}…</span></div>`:''}</td>
       ${gh?`<td>${ghTag(c.github)}</td>`:''}
@@ -3535,10 +3593,14 @@ function analizar(file){
     S.modal={tipo:'factura',paso:'form',f,sug,provNuevo:!!r.provNuevo,fileId:r.fileId,fileUrl:r.url,motor:r.motor,aviso:r.aviso,nota};render();
   }).catch(e=>{S.modal={tipo:'factura',paso:'form',f:vacia(),aviso:'No se pudo analizar: '+msgErr(e)};render()});
 }
+// Aviso cuando el archivo trae más de una factura (al cargar una nueva o al adjuntar a un gasto).
+const variasFactV=r=>`<div class="aviso warn" role="alert"><strong>Este archivo tiene ${r.cantidad} facturas. Tiene que ser una sola factura por PDF.</strong> Separalas y subí cada una en su archivo. No se guardó nada.<ul style="margin:6px 0 0;padding-left:18px">${(r.comprobantes||[]).map(c=>`<li>${esc([c.proveedor,c.numero?'Nº '+c.numero:'',c.monto?money(c.monto,c.moneda):''].filter(Boolean).join(' · ')||'Sin datos legibles')}</li>`).join('')}</ul></div>`;
 function subirExistente(file,id){
   if(!file||!id)return;
+  if(file.size>15*1024*1024){alert('El archivo supera 15 MB.');return}
+  if(S.modal&&S.modal.tipo==='variasFact'){S.modal=null;render()}
   S.sync='Subiendo archivo...';pintarSync();
-  leerArchivo(file).then(b64=>api('subirArchivo',S.token,id,file.name,file.type||'application/pdf',b64)).then(n=>{reemplazar(n);S.sync='Archivo subido';render();refrescarCarpetas()}).catch(errorServidor);
+  leerArchivo(file).then(b64=>api('subirArchivo',S.token,id,file.name,file.type||'application/pdf',b64)).then(n=>{if(n.multiple){S.sync='';S.modal={tipo:'variasFact',id,multi:n};render();return}const av=n.avisoArchivo;delete n.avisoArchivo;reemplazar(n);S.sync='Archivo subido'+(av?'. '+av:'');render();refrescarCarpetas()}).catch(errorServidor);
 }
 function refrescarCarpetas(){api('datos',S.token).then(r=>{if(r&&!r.error){S.carpetas=r.carpetas||S.carpetas;render()}}).catch(()=>{})}
 function cerrarModal(){const m=S.modal;if(m&&m.tipo==='pagar')S.gc.avForm=null;if(m&&m.tipo==='confElim'){if(!m.enviando){S.modal=m.volver||null;render()}return}if(m&&m.tipo==='personas'&&m.d){const u=S.usuarios.find(y=>y.usuario===m.usuario);if(u){u.personas=m.d.miembros.length;if(m.d.maxClaves)u.maxClaves=m.d.maxClaves}}if(m&&m.tipo==='visor'&&m.volver){S.modal=m.volver;render();return}if(m&&m.fileId&&!m.guardado)api('descartarArchivo',S.token,m.fileId).catch(()=>{});S.modal=null;render()}
@@ -3839,7 +3901,7 @@ function oidcV(m){const c=m.c||{},pre=OIDC_PRE[c.preset||'entra']||OIDC_PRE.otro
 // Opciones del equipo en "Ingreso con cuenta de empresa": solo con cuenta de empresa, duración de sesión, grupos → permisos y alta automática.
 const OIDC_GRUPOS_PRE={cognito:'cognito:groups',entra:'roles',okta:'groups',google:'',mosaic:'roles',otro:'groups'};
 const OIDC_HS=[1,4,8,12,24];
-function oidcPermTodo(v){const p={};PERM_MODS.forEach(([k])=>p[k]=v);return p}
+function oidcPermTodo(v){const p={};PERM_MODS.forEach(([k])=>p[k]=v);PERM_SI.forEach(([k])=>p[k]='n');return p}
 function oidcEquipoV(m){const c=m.c,G=c.grupos||(c.grupos=[]),ab=m.gAb;
   return`<section class="stack-sm" style="margin-top:14px;padding:14px;border:1px solid var(--div);border-radius:6px">
   <div style="font-weight:700">Tu equipo y tu proveedor</div>
@@ -3854,7 +3916,7 @@ function oidcEquipoV(m){const c=m.c,G=c.grupos||(c.grupos=[]),ab=m.gAb;
       <button class="btn btn-ghost small" data-act="oidcGVer" data-id="${i}">${ab===i?'Ocultar permisos':'Permisos'}</button><button class="btn btn-ghost small" data-act="oidcGDel" data-id="${i}" style="color:var(--m700)" aria-label="Quitar grupo ${i+1}">Quitar</button></div>
     ${ab===i?`<div class="row small" style="gap:6px;margin:8px 0"><button class="btn btn-ghost small" data-act="oidcGTodo" data-id="${i}|w">Todo con escritura</button><button class="btn btn-ghost small" data-act="oidcGTodo" data-id="${i}|r">Todo lectura</button><button class="btn btn-ghost small" data-act="oidcGTodo" data-id="${i}|n">Nada</button></div>
       <div class="scroll"><table class="table" style="min-width:500px"><thead><tr><th>Sección</th><th class="r">Sin acceso</th><th class="r">Lectura</th><th class="r">Lectura y escritura</th></tr></thead><tbody>
-      ${PERM_MODS.map(([k,n])=>{const v=(g.permisos||{})[k]||'n';return`<tr><td>${esc(n)}</td>${['n','r','w'].map(x=>`<td class="r"><input type="radio" name="oig_${i}_${k}" value="${x}" data-keep="1" ${v===x?'checked':''} aria-label="${esc(n)}: ${x==='n'?'sin acceso':x==='r'?'lectura':'lectura y escritura'}"></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`
+      ${PERM_MODS.map(([k,n])=>{const v=(g.permisos||{})[k]||'n';return`<tr><td>${esc(n)}</td>${['n','r','w'].map(x=>`<td class="r"><input type="radio" name="oig_${i}_${k}" value="${x}" data-keep="1" ${v===x?'checked':''} aria-label="${esc(n)}: ${x==='n'?'sin acceso':x==='r'?'lectura':'lectura y escritura'}"></td>`).join('')}</tr>`}).join('')}${permSiV(g.permisos,'oig_'+i+'_')}</tbody></table></div>`
     :`<div class="sub" style="margin-top:4px">${eqPermResumen(g.permisos)}</div>`}</div>`).join('')}</div>`:'<p class="small muted">Todavía no hay grupos. Agregá los de tu proveedor y elegí qué puede hacer cada uno.</p>'}
   ${G.length<20?'<div style="margin-top:6px"><button class="btn btn-secondary small" data-act="oidcGAdd">+ Agregar grupo</button></div>':''}
   <div class="sub" style="margin-top:4px">Si alguien está en varios grupos, en cada sección vale el permiso más alto.</div></div>
@@ -3867,7 +3929,7 @@ function oidcLeerEquipo(c){const chk=id=>!!(document.getElementById(id)||{}).che
   if(!document.getElementById('oi_solo'))return;
   c.soloSso=chk('oi_solo');c.horas=+val('oi_hs')||12;c.gruposClaim=val('oi_gc').trim();c.sync=chk('oi_sync');c.jit=chk('oi_jit');c.dominios=val('oi_dom').trim();
   (c.grupos||[]).forEach((g,i)=>{const e=document.getElementById('oi_g_'+i);if(e)g.grupo=e.value.trim();
-    PERM_MODS.forEach(([k])=>{const r=document.querySelector(`input[name="oig_${i}_${k}"]:checked`);if(r)(g.permisos=g.permisos||{})[k]=r.value})})}
+    PERM_MODS.forEach(([k])=>{const r=document.querySelector(`input[name="oig_${i}_${k}"]:checked`);if(r)(g.permisos=g.permisos||{})[k]=r.value});g.permisos=Object.assign(g.permisos||{},permSiLeer('oig_'+i+'_'))})}
 function oidcLeerForm(){const m=S.modal;if(!m||m.tipo!=='oidc')return null;const c=m.c=m.c||{};
   c.preset=val('oi_pre');c.boton=val('oi_bot').trim();c.issuer=val('oi_iss').trim();c.clientId=val('oi_cid').trim();c.claim=val('oi_cl');c.scopes=val('oi_sc').trim();c.activo=!!(document.getElementById('oi_act')||{}).checked;
   oidcLeerEquipo(c);
@@ -3899,12 +3961,13 @@ function eqFormV(F){return`<section class="stack-sm" style="padding:16px;border:
   <div><div style="font-weight:600;margin:6px 0">Permisos <span class="small muted" style="font-weight:400">· por defecto, lectura y escritura en todo</span></div>
   <div class="scroll"><table class="table" style="min-width:520px"><thead><tr><th>Sección</th><th class="r">Sin acceso</th><th class="r">Lectura</th><th class="r">Lectura y escritura</th></tr></thead><tbody>
   ${PERM_MODS.map(([k,n])=>{const v=(F.permisos||{})[k]||'w';return`<tr><td>${esc(n)}</td>${['n','r','w'].map(x=>`<td class="r"><input type="radio" name="eqp_${k}" value="${x}" data-keep="1" ${v===x?'checked':''} aria-label="${esc(n)}: ${x==='n'?'sin acceso':x==='r'?'lectura':'lectura y escritura'}"></td>`).join('')}</tr>`}).join('')}
+  ${permSiV(F.permisos,'eqp_')}
   </tbody></table></div><div class="sub">Lectura: ve la sección pero no puede cambiar nada. Aprobar o rechazar presupuestos y gestionar el equipo quedan siempre para vos.</div></div>
   ${F.nuevo?'<p class="small muted">Después de agregarla, generale la clave y mandásela por WhatsApp.</p>':''}
   <p class="err">${esc(F.error||'')}</p>
   <div class="row"><button class="btn btn-primary" data-act="eqGuardar" ${F.enviando?'disabled':''}>${F.enviando?'Guardando...':'Guardar'}</button><button class="btn btn-ghost" data-act="eqCancelar">Cancelar</button></div></section>`}
-function eqPermResumen(p){p=p||{};const n=PERM_MODS.filter(([k])=>p[k]==='n').map(x=>x[1]),r=PERM_MODS.filter(([k])=>p[k]==='r').map(x=>x[1]);
-  return !n.length&&!r.length?'Todos los permisos':(r.length?'Solo lectura: '+r.join(', '):'')+(r.length&&n.length?' · ':'')+(n.length?'Sin acceso: '+n.join(', '):'')}
+function eqPermResumen(p){p=p||{};const si=PERM_SI.filter(([k])=>p[k]==='w').map(x=>x[1].toLowerCase()),mas=si.length?' · También puede: '+si.join(' y '):'';const n=PERM_MODS.filter(([k])=>p[k]==='n').map(x=>x[1]),r=PERM_MODS.filter(([k])=>p[k]==='r').map(x=>x[1]);
+  return (!n.length&&!r.length?'Todos los permisos de equipo':(r.length?'Solo lectura: '+r.join(', '):'')+(r.length&&n.length?' · ':'')+(n.length?'Sin acceso: '+n.join(', '):''))+mas}
 function eqCargar(r){const m=S.modal;if(!m||m.tipo!=='equipo')return;m.cargando=false;m.mfaExige=!!r.mfaExige;m.mfaJefe=!!r.mfaJefe;m.mfaGuardando=false;m.lista=r.equipo||[];m.eds=r.edificios||[];m.de=r.de||'';m.sso=r.sso||null;if(r.admins)m.admins=r.admins;render()}
 // Trabajos aprobados que todavía no terminaron (o tienen pagos pendientes): arriba de la lista, con sus cuotas y lo que falta.
 function trabajosPanelV(l){const ts=l.filter(p=>p.estado==='aprobado'&&!(p.trabajo&&p.trabajo.estado==='recibido'&&trPagadoPct(p.trabajo)>=100));
@@ -4671,7 +4734,7 @@ function lqLeerCfgAv(){const ck=id=>{const e=document.getElementById(id);return 
   return{modo:ck('gcc_mc')?'completo':'',redondeo:ck('gcc_rd')?'peso':'',fondoSobre:ck('gcc_fs')?'caja':'',separarInquilino:ck('gcc_si'),actualizPct:nm(val('gcc_ac')),pie:val('gcc_pie').trim(),
     fondos,extraordinarias:(c.extraordinarias||[]).map(x=>Object.assign({},x,{cuota:typeof x.cuota==='number'?x.cuota:nm(x.cuota),cuotas:+x.cuotas||1}))}}
 // Pantalla de la liquidación: cargos a una unidad y créditos/débitos de fondos del mes
-function lqMesV(d,adm){const Q=d.lq;if(!Q)return '';const L=d.liq||{},G=S.gc,f=G.lqf||(G.lqf={}),edit=adm&&L.preview,fondos=(d.cfg.fondos||[]);
+function lqMesV(d,adm){const Q=d.lq;if(!Q)return '';const L=d.liq||{},G=S.gc,f=G.lqf||(G.lqf={}),edit=adm&&L.preview&&!mesCerrado(d.mes),fondos=(d.cfg.fondos||[]);
   const ctas=S.usuarios.filter(u=>u.activo!==false).map(u=>u.usuario);
   return`<section class="stack-sm" style="max-width:880px">
     <div style="font-weight:600">Cargos a una unidad este mes</div><p class="small muted" style="margin:0">Ej.: controles remotos, una multa o un arreglo que paga solo esa unidad. Van en su propia columna.</p>
@@ -4735,7 +4798,7 @@ function gcLiqV(d,adm){const L0=d.liq,G=S.gc;if(!L0)return '';if(L0.error)return
     </tbody><tfoot><tr><td style="font-weight:600">Total</td><td class="r num">${money(tot('ordinarios'))}</td>${hayE?`<td class="r num">${money(tot('especificos'))}</td>`:''}${hayF?`<td class="r num">${money(tot('fondo'))}</td>`:''}${hayX?`<td class="r num">${money(tot('extras'))}</td>`:''}${hayS?'<td></td>':''}${hayR?`<td class="r num">${money(tot('recargo'))}</td>`:''}<td class="r num" style="font-weight:600">${money(L.total)}</td></tr></tfoot></table></div>
     ${L.completo&&lqRecargosMal(L0,d.cfg).length?(()=>{const m=lqRecargosMal(L0,d.cfg),f=m.reduce((s,x)=>s+x.falta,0);return`<div class="aviso small noprint lq-mal-nota">&#9650; <b>Recargo por mora mal cobrado en ${m.length} ${m.length===1?'cuenta':'cuentas'}</b> (regla del edificio: ${esc(lqReglaTxt(d.cfg))}): ${m.map(x=>`${esc(lqCta(x.unidad,d.cfg.separarInquilino))} cobrado $ ${lqN(x.cobrado)} y correspondía $ ${lqN(x.debido)}`).join(' · ')}. ${f>0?'Faltaron':'Sobraron'} $ ${lqN(Math.abs(f))}.</div>`})():''}
     ${L.completo?`<div class="aviso small noprint">Liquidación completa: ${L.completo.columnas.map(c=>esc(c.nombre)+(c.moneda==='USD'?' (US$)':'')).join(' · ')}. Total de gastos $ ${lqN(L.completo.totalGastos)}${L.completo.totalUSD?' · cuotas en dólares US$ '+lqN(L.completo.totalUSD):''}. <button class="btn btn-primary btn-sm" data-act="lqDoc">Ver la liquidación completa (para imprimir)</button></div>`:''}
-    <div class="row noprint" style="gap:8px">${L.preview?(adm&&L.cuotas.length?`<button class="btn btn-primary" data-act="gcEmitir">Emitir la liquidación de ${esc(mesLabel(d.mes).toLowerCase())}</button>`:''):`<button class="btn btn-secondary" data-act="gcAvisos">Avisos de cobro (imprimir)</button><button class="btn btn-secondary" data-act="bolAbrir">Boletas impresas</button>${adm?'<button class="btn btn-ghost" data-act="gcAnular" style="color:var(--m700)">Anular liquidación</button>':''}`}
+    <div class="row noprint" style="gap:8px">${mesCerrado(d.mes)?'<span class="small muted" style="align-self:center">&#128274; Mes cerrado: la liquidación no se puede cambiar.</span>':''}${L.preview?(adm&&L.cuotas.length&&!mesCerrado(d.mes)?`<button class="btn btn-primary" data-act="gcEmitir">Emitir la liquidación de ${esc(mesLabel(d.mes).toLowerCase())}</button>`:''):`<button class="btn btn-secondary" data-act="gcAvisos">Avisos de cobro (imprimir)</button><button class="btn btn-secondary" data-act="bolAbrir">Boletas impresas</button>${adm&&!mesCerrado(d.mes)?'<button class="btn btn-ghost" data-act="gcAnular" style="color:var(--m700)">Anular liquidación</button>':''}`}
       <button class="btn btn-ghost" data-act="gcCsv">Descargar planilla (CSV)</button></div>
     ${L.preview?'<p class="small muted">La vista previa cambia si cambian las facturas del mes. Al emitirla queda fija y se suma a la cuenta de cada unidad.</p>':''}
     ${lqMesV(d,adm)}
@@ -5150,15 +5213,27 @@ const PROCESOS=[
  pasos:[
   {id:'sube',q:'a',n:'Sube la factura',d:'Panel → Nueva factura: el PDF o la foto.',fn:['analizarFactura']},
   {id:'lee',q:'s',n:'Lee los datos',d:'Proveedor, RUT, número, importe, vencimiento, mes y rubro. Avisa si la factura ya estaba cargada. Si el edificio llegó a su tope de IA del mes, usa la lectura simple de texto o se completa a mano.',fn:['analizarFactura','analizarConClaude_']},
-  {id:'una',t:'dec',q:'s',n:'¿Hay una sola factura?',d:'Cada archivo tiene que traer una sola factura.',fn:['comprobantesDetectados_']},
+  {id:'una',t:'dec',q:'s',n:'¿Hay una sola factura?',d:'Tiene que ser una sola factura por PDF. También se controla al adjuntar el archivo a un gasto ya cargado.',fn:['comprobantesDetectados_','subirArchivo']},
   {id:'var',q:'s',x:2,k:'3',n:'Pide subirlas de a una',d:'Muestra cuáles encontró y no carga ninguna.',fn:['analizarFactura']},
-  {id:'rev',q:'a',k:'3',n:'Revisa y guarda',s:'Queda por autorizar',d:'Corrige lo que haga falta. El archivo se guarda en la carpeta del mes y el proveedor nuevo se da de alta solo.',fn:['guardarFactura','registrarProveedor_']},
+  {id:'rev',q:'a',k:'3',n:'Revisa y guarda',s:'Queda por autorizar',d:'Corrige lo que haga falta. El archivo se guarda en la carpeta del mes y el proveedor nuevo se da de alta solo. Si el mes está cerrado no se puede: hay que cargarla en un mes abierto o reabrirlo.',fn:['guardarFactura','registrarProveedor_']},
   {id:'aut',q:'a',k:'4',n:'Autoriza el pago',s:'Queda por pagar',d:'Queda registrado quién autorizó y cuándo.',fn:['acc:autorizar']},
-  {id:'pag',q:'a',k:'5',n:'Paga y registra el pago',d:'Hace la transferencia en el banco y anota quién la hizo y la fecha.',fn:['acc:pagar','acc:guardarPago']},
+  {id:'pag',q:'a',k:'5',n:'Paga y registra el pago',d:'Hace la transferencia en el banco y anota quién la hizo y la fecha, que tiene que ser de un mes abierto.',fn:['acc:pagar','acc:guardarPago']},
   {id:'comp',q:'a',k:'6',n:'Marca el comprobante',d:'Indica que el comprobante del pago ya está en la carpeta del mes.',fn:['acc:comprobante']},
   {id:'ok',t:'ok',n:'Factura completa'}],
  fl:['ini>sube','sube>lee','lee>una','una>rev|sí|si','una>var|no|no','var>sube|sube de nuevo|vuelve','rev>aut','aut>pag','pag>comp','comp>ok'],
- hist:[['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama.']]}
+ hist:[['v98','27/12/2026','En un mes cerrado no se cargan facturas ni pagos.'],['v97','27/12/2026','El control de una sola factura por PDF también corre al adjuntar el archivo a un gasto ya cargado.'],['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama.']]},
+{id:'cierre',n:'Cierre de mes',res:'Desde que termina el mes hasta que queda bloqueado, y cómo se reabre para corregir algo.',v:'cierres',mod:'saldos',para:'lector',
+ pasos:[
+  {id:'rev',q:'a',n:'Revisa el mes',d:'Finanzas → Cierres. Tienen que estar todos los gastos cargados, la liquidación emitida y el saldo del banco del día 1 del mes siguiente. El sistema muestra lo que falta.'},
+  {id:'cer',q:'a',n:'Cierra el mes',d:'Se puede desde el día 1 del mes siguiente. Con el permiso «Cerrar un mes»: lo tiene el administrador del edificio, y su equipo solo si él se lo da.',fn:['cerrarMes','acc:cerrarMes']},
+  {id:'blo',q:'s',n:'Guarda la foto y pone el candado',s:'Mes cerrado',d:'Guarda la rendición y el archivo de control. Nadie puede cambiar los gastos, los saldos, los movimientos de los fondos ni la liquidación de ese mes. Sí se puede autorizar y pagar facturas (con fecha de un mes abierto), subir comprobantes y registrar pagos de las unidades.',fn:['mcControl_','mcFactura_']},
+  {id:'hay',t:'dec',q:'a',n:'¿Hay que corregir algo?',d:'Una factura olvidada también se puede cargar en el mes abierto, sin reabrir el cerrado.'},
+  {id:'rea',q:'a',x:2,n:'Reabre con motivo y clave',d:'Con el permiso «Reabrir un mes cerrado»: lo tiene el administrador del edificio, y su equipo solo si él se lo da. Queda en la auditoría quién lo hizo, cuándo y por qué.',fn:['reabrirMes','acc:cmReabrirOk']},
+  {id:'avi',q:'s',x:2,n:'Avisa a la comisión',s:'Mes reabierto',d:'Por mail y al celular, con el motivo. La versión anterior se conserva.',fn:['reabrirMes']},
+  {id:'cor',q:'a',x:2,n:'Corrige',d:'Al volver a cerrarlo queda una versión nueva, y la rendición muestra qué cambió.',fn:['mcCambios_']},
+  {id:'ok',t:'ok',n:'Mes cerrado'}],
+ fl:['ini>rev','rev>cer','cer>blo','blo>hay','hay>ok|no|no','hay>rea|sí|si','rea>avi','avi>cor','cor>cer|vuelve a cerrar|vuelve'],
+ hist:[['v98','27/12/2026','Primera versión del diagrama. Desde ahora, el mes cerrado queda bloqueado.']]}
 ];
 // PROCESOS-FIN
 const PROC_Q={p:'Propietario',s:'Sistema',a:'Administración',g:'Portería',v:'Visita'};
@@ -7304,7 +7379,7 @@ const ACT={
   eqCancelar:()=>{S.modal.form=null;render()},
   eqGuardar:()=>{const m=S.modal,F=m.form;if(!F)return;
     const d={nuevo:!!F.nuevo,usuario:F.nuevo?val('eq_u').trim():F.usuario,nombre:val('eq_n').trim(),telefono:val('eq_t').trim(),email:val('eq_m').trim(),documento:val('eq_d'),activo:F.nuevo?true:!!(document.getElementById('eq_a')||{}).checked,permisos:{}};
-    PERM_MODS.forEach(([k])=>{const r=document.querySelector('input[name="eqp_'+k+'"]:checked');d.permisos[k]=r?r.value:'w'});
+    PERM_MODS.forEach(([k])=>{const r=document.querySelector('input[name="eqp_'+k+'"]:checked');d.permisos[k]=r?r.value:'w'});Object.assign(d.permisos,permSiLeer('eqp_'));
     Object.assign(F,d);
     if(F.nuevo&&!/^[a-zA-Z][a-zA-Z0-9._-]{2,39}$/.test(d.usuario)){F.error='El usuario empieza con una letra y tiene al menos 3 caracteres, sin espacios.';render();return}
     if(d.nombre.length<3){F.error='Poné nombre y apellido.';render();return}
@@ -7528,6 +7603,14 @@ const ACT={
   tipoGasto:k=>{S.tipoGasto=k;render()},
   historial:id=>{const f=S.facturas.find(x=>x.id===id);if(f)verHistorial({rut:f.rut,nombre:f.proveedor,cat:f.categoria},'panel')},
   histProv:id=>{const p=S.proveedores.find(x=>x.clave===id);if(p)verHistorial({rut:p.rut,nombre:p.proveedor,cat:p.categoria},'proveedores')},
+  verCuenta:id=>{const [k,mon]=id.split('|');S.modal={tipo:'cuenta',k,mon};render()},
+  verMovs:id=>{const [k,mon]=id.split('|');S.modal={tipo:'movs',k,mon};render()},
+  cmReabrir:k=>{S.modal={tipo:'reabrir',k};render();setTimeout(()=>{const e=document.getElementById('rm_mot');e&&e.focus()},0)},
+  cmReabrirOk:()=>{const m=S.modal;if(!m||m.enviando)return;m.motivo=val('rm_mot').trim();const c=val('rm_cla');
+    if(m.motivo.length<10){m.error='Explicá el motivo (mínimo 10 caracteres).';render();return}if(!c){m.error='Escribí tu clave.';render();return}
+    m.enviando=true;m.error='';render();
+    api('reabrirMes',S.token,m.k,m.motivo,c).then(r=>{S.modal=null;Object.assign(S.cierres,{lista:r.lista||[],mes:m.k});S.sync=mesLabel(m.k)+' reabierto';render()})
+    .catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);m.enviando=false;m.error=msgErr(e);render()})},
   verPagos:id=>{const [k,mon]=id.split('|');S.modal={tipo:'pagos',k,mon};render()},
   volver:()=>{S.vista=S.volverA||'panel';render();window.scrollTo(0,0)},
   irMes:k=>{S.mes=k;S.filtro='todas';S.vista='panel';render();window.scrollTo(0,0)},
@@ -7560,10 +7643,10 @@ const ACT={
   audAlcance:k=>{if(S.aud.alcance===k)return;S.aud=Object.assign(audVacio(),{alcance:k});cargarAuditoria()},
   recargarCierres:()=>{cargarCierres();render()},
   cerrarMes:()=>{const C=S.cierres,k=C.mes,ya=cierreDe(k),nota=val('c_nota').trim(),avisos=chequeosCierre(k).filter(x=>x[0]==='warn');
-    const msg=(ya?'¿Volver a cerrar '+mesLabel(k).toLowerCase()+'? Queda como versión '+(+ya.version+1)+' y la versión '+ya.version+' se conserva.':'¿Cerrar '+mesLabel(k).toLowerCase()+'? Se guarda la foto de las cuentas del mes y la rendición para la comisión. No bloquea nada: si después corregís algo, lo volvés a cerrar.')+(avisos.length?'\n\nAvisos:\n- '+avisos.map(x=>x[1]).join('\n- '):'');
+    const msg=(ya?'¿Volver a cerrar '+mesLabel(k).toLowerCase()+'? Queda como versión '+(+ya.version+1)+' y la versión '+ya.version+' se conserva. Vuelve a quedar bloqueado.':'¿Cerrar '+mesLabel(k).toLowerCase()+'? Se guarda la foto de las cuentas del mes y la rendición para la comisión. El mes queda bloqueado: para corregir algo después, hay que reabrirlo.')+(avisos.length?'\n\nAvisos:\n- '+avisos.map(x=>x[1]).join('\n- '):'');
     if(!confirm(msg))return;
     C.cerrando=true;C.nota=nota;render();S.sync='Cerrando '+mesLabel(k).toLowerCase()+'...';pintarSync();
-    api('cerrarMes',S.token,k,nota).then(r=>{C.cerrando=false;C.nota='';C.lista=(C.lista||[]).concat([r.cierre]);delete C.verif[k];
+    api('cerrarMes',S.token,k,nota).then(r=>{C.cerrando=false;C.nota='';C.lista=(C.lista||[]).concat([r.cierre]);delete C.verif[k];if((r.cambios||[]).length)C.verif[k]={estado:'seguimiento',mensaje:'Cerrado como versión '+r.cierre.version+'. Esto cambió respecto de la versión anterior:',cambios:r.cambios,seguimiento:[]};
       const g=String(r.cierre.github||'');S.sync=mesLabel(k)+' cerrado'+(/^error/.test(g)?'; GitHub falló (ver la tabla)':/^ok/.test(g)?' y copiado a GitHub':'');render()})
     .catch(e=>{C.cerrando=false;errorServidor(e);render()})},
   verificar:k=>{const C=S.cierres;C.verif[k]={cargando:true};render();
@@ -7594,7 +7677,7 @@ const ACT={
     if((d.emision&&d.emision>hoy)||(d.recibida&&d.recibida>hoy)){m.f=d;err.textContent='La fecha de emisión y la de recibida no pueden ser posteriores a hoy.';return}
     if(d.mes>hoy.slice(0,7)){m.f=d;err.textContent='No se puede cargar una factura para un mes posterior al actual ('+mesLabel(hoy.slice(0,7)).toLowerCase()+').';return}
     const orig=m.editId?S.facturas.find(x=>x.id===m.editId):null,cerr=avisoCerrado([d.mes].concat(orig?[mesDe(orig)]:[]));
-    if(cerr&&!confirm(cerr+'\n\n¿Guardar igual?')){m.f=d;return}
+    if(cerr){m.f=d;err.textContent=cerr+(orig?'':' O cargala en un mes abierto.');return}
     // Aviso (no bloquea): ya hay una factura de la misma empresa en ese mes.
     if(!m.editId&&!esSF(d)){const ya=S.facturas.filter(x=>!esSF(x)&&mesDe(x)===d.mes&&mismaEmpresa(x,{rut:d.rut,nombre:d.proveedor}));
       if(ya.length&&!confirm('Ya hay '+pl(ya.length,'factura','facturas')+' de '+d.proveedor+' en '+mesLabel(d.mes).toLowerCase()+': '+ya.map(x=>(x.numero?'Nº '+x.numero+' · ':'')+money(x.monto,x.moneda)).join('; ')+'.\n\n¿Guardar igual?')){m.f=d;return}}
@@ -7604,10 +7687,10 @@ const ACT={
     guardarF(d,m.fileId).then(n=>{m.guardado=true;S.modal=null;S.mes=mesDe(n);S.filtro='todas';render();if(m.fileId)refrescarCarpetas()}).catch(e=>{m.guardando=false;m.aviso='No se pudo guardar: '+msgErr(e);render()})},
   autorizar:id=>updF(id,{autorizadaPor:S.yo.nombre||S.yo.usuario,autorizadaFecha:hoyIso()}),
   pagar:id=>{S.modal={tipo:'pago',id};render()},
-  guardarPago:()=>{const id=S.modal.id,p={pagadaPor:val('p_por').trim(),pagadaFecha:val('p_fecha')||hoyIso(),comprobante:document.getElementById('p_comp').checked};if(!p.pagadaPor){alert('Indicá quién hizo la transferencia.');return}if(p.pagadaFecha>hoyIso())p.pagadaFecha=hoyIso();S.modal=null;updF(id,p)},
+  guardarPago:()=>{const id=S.modal.id,p={pagadaPor:val('p_por').trim(),pagadaFecha:val('p_fecha')||hoyIso(),comprobante:document.getElementById('p_comp').checked};if(!p.pagadaPor){alert('Indicá quién hizo la transferencia.');return}if(p.pagadaFecha>hoyIso())p.pagadaFecha=hoyIso();if(mesCerrado(p.pagadaFecha.slice(0,7))){alert('No se puede registrar un pago con esa fecha: '+avisoCerrado([p.pagadaFecha.slice(0,7)]));return}S.modal=null;updF(id,p)},
   comprobante:id=>updF(id,{comprobante:true}),
-  eliminar:id=>{const f=S.facturas.find(x=>x.id===id);if(!f)return;const cerr=avisoCerrado([mesDe(f)]);
-    if(confirm('¿Eliminar la factura de '+f.proveedor+'? El archivo queda en Drive.'+(cerr?'\n\n'+cerr:''))){S.facturas=S.facturas.filter(x=>x.id!==id);render();S.sync='Guardando...';pintarSync();api('eliminarFactura',S.token,id).then(()=>{S.sync='Guardado';pintarSync()}).catch(errorServidor)}},
+  eliminar:id=>{const f=S.facturas.find(x=>x.id===id);if(!f)return;const cerr=avisoCerrado([mesDe(f)]);if(cerr){alert(cerr);return}
+    if(confirm('¿Eliminar la factura de '+f.proveedor+'? El archivo queda en Drive.')){S.facturas=S.facturas.filter(x=>x.id!==id);render();S.sync='Guardando...';pintarSync();api('eliminarFactura',S.token,id).then(()=>{S.sync='Guardado';pintarSync()}).catch(errorServidor)}},
   imprimir:()=>window.print(),
   // Unidades del edificio
   copiarLink:(x,btn)=>copiarTxt(linkAcceso(),btn,'Copiar link'),
