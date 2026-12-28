@@ -549,7 +549,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=98; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=99; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -955,6 +955,11 @@ function cargarCierres(){const C=S.cierres;C.cargando=true;C.error='';
   api('cierres',S.token).then(r=>{C.lista=r.lista||[];C.github=r.github||null;C.puedeReabrir=!!r.puedeReabrir;C.puedeCerrar=!!r.puedeCerrar;C.emitidas=r.emitidas||null;C.cargando=false;if(!S.modal)render()})
   .catch(e=>{C.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);C.error='No se pudieron cargar los cierres: '+msgErr(e);if(S.vista==='cierres'&&!S.modal)render()})}
 function cierreDe(k){return(S.cierres.lista||[]).filter(c=>c.mes===k).reduce((a,c)=>!a||+c.version>+a.version?c:a,null)}
+// Motivo para reabrir un mes: tipo de la lista + explicación con sentido. Mismas reglas que mcMotivoMal_ (Cierre.gs).
+const MC_TIPOS=['Falta cargar un gasto','Hay un importe o un dato mal cargado','Hay un gasto repetido','Corregir el saldo o los ingresos del banco','Corregir la liquidación','Otro motivo'];
+function mcMotivoMal(t){t=String(t||'').trim().replace(/\s+/g,' ');if(t.length<20)return'Explicá qué hay que corregir (mínimo 20 caracteres).';
+  const p=t.toLowerCase().split(/[^0-9a-záéíóúüñ]+/).filter(x=>x.length>1&&!/^(.)\1+$/.test(x));return new Set(p).size<3?'Explicalo con tus palabras: qué gasto o dato hay que corregir y por qué.':''}
+const mcCuenta=t=>{const n=String(t||'').trim().replace(/\s+/g,' ').length;return n<20?'Faltan '+(20-n)+' caracteres. Lo va a leer la comisión.':mcMotivoMal(t)||'Lo va a leer la comisión.'};
 // Mes cerrado = tiene un cierre vigente que no se reabrió. El servidor lo controla igual (Cierre.gs).
 function mesCerrado(k){const c=k&&cierreDe(k);return !!c&&!c.reabierto}
 const fechaHora=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)+(s.length>15?' '+s.slice(11,16):''):'';
@@ -2584,7 +2589,8 @@ function modalV(){
   if(m.tipo==='reabrir')return`<div class="backdrop"><div class="dialog" style="width:min(520px,100%)"><div class="dialog-title">Reabrir ${esc(mesLabel(m.k).toLowerCase())}</div>
     <form id="freabrir" class="stack" style="gap:12px">
     <p class="small" style="margin:0">Mientras esté abierto se van a poder cambiar sus gastos, saldos y liquidación. La versión que hay ahora se conserva. La comisión recibe un aviso con el motivo.</p>
-    <div class="field"><label for="rm_mot">¿Por qué hay que reabrirlo?</label><textarea id="rm_mot" class="input" rows="3" maxlength="300" placeholder="ej. Faltó cargar la factura de UTE">${esc(m.motivo||'')}</textarea></div>
+    <div class="field"><label for="rm_tip">¿Por qué hay que reabrirlo?</label><select id="rm_tip" class="input"><option value="">Elegí el motivo</option>${MC_TIPOS.map(x=>`<option ${x===m.tipoM?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="field"><label for="rm_mot">Qué hay que corregir</label><textarea id="rm_mot" class="input" rows="3" maxlength="300" aria-describedby="rm_cta" placeholder="ej. Falta la factura de UTE Nº 1234 por $ 8.500, que llegó después del cierre">${esc(m.motivo||'')}</textarea><div id="rm_cta" class="sub" aria-live="polite">${mcCuenta(m.motivo||'')}</div></div>
     <input type="text" autocomplete="username" value="${esc(S.yo.usuario)}" hidden>
     <div class="field"><label for="rm_cla">Tu clave</label><input id="rm_cla" class="input" type="password" autocomplete="current-password"></div>
     <p class="err" role="alert">${esc(m.error||'')}</p>
@@ -3958,15 +3964,17 @@ function eqFormV(F){return`<section class="stack-sm" style="padding:16px;border:
     <div class="field"><label for="eq_m">Mail</label>${mailCampo(F.email||'','id="eq_m"')}</div>
     <div class="field"><label>Cédula</label>${docCampo(F.documento||'','id="eq_d"',{aria:'Cédula'})}</div>
     ${F.nuevo?'':`<div class="field"><label>&nbsp;</label><label class="row small" style="cursor:pointer;min-height:36px"><input id="eq_a" type="checkbox" data-keep="1" ${F.activo!==false?'checked':''}> Activo (si lo destildás, no puede entrar)</label></div>`}</div>
-  <div><div style="font-weight:600;margin:6px 0">Permisos <span class="small muted" style="font-weight:400">· por defecto, lectura y escritura en todo</span></div>
+  <div><div style="font-weight:600;margin:6px 0">Permisos <span class="small muted" style="font-weight:400">${F.nuevo?'· empieza sin accesos: marcá lo que va a poder ver o cambiar':''}</span></div>
+  <div class="row small" style="gap:6px;margin:0 0 8px"><button type="button" class="btn btn-ghost small" data-act="eqPermTodo" data-id="n">Nada</button><button type="button" class="btn btn-ghost small" data-act="eqPermTodo" data-id="r">Todo lectura</button><button type="button" class="btn btn-ghost small" data-act="eqPermTodo" data-id="w">Todo con escritura</button></div>
   <div class="scroll"><table class="table" style="min-width:520px"><thead><tr><th>Sección</th><th class="r">Sin acceso</th><th class="r">Lectura</th><th class="r">Lectura y escritura</th></tr></thead><tbody>
-  ${PERM_MODS.map(([k,n])=>{const v=(F.permisos||{})[k]||'w';return`<tr><td>${esc(n)}</td>${['n','r','w'].map(x=>`<td class="r"><input type="radio" name="eqp_${k}" value="${x}" data-keep="1" ${v===x?'checked':''} aria-label="${esc(n)}: ${x==='n'?'sin acceso':x==='r'?'lectura':'lectura y escritura'}"></td>`).join('')}</tr>`}).join('')}
+  ${PERM_MODS.map(([k,n])=>{const v=(F.permisos||{})[k]||(F.nuevo?'n':'w');return`<tr><td>${esc(n)}</td>${['n','r','w'].map(x=>`<td class="r"><input type="radio" name="eqp_${k}" value="${x}" data-keep="1" ${v===x?'checked':''} aria-label="${esc(n)}: ${x==='n'?'sin acceso':x==='r'?'lectura':'lectura y escritura'}"></td>`).join('')}</tr>`}).join('')}
   ${permSiV(F.permisos,'eqp_')}
   </tbody></table></div><div class="sub">Lectura: ve la sección pero no puede cambiar nada. Aprobar o rechazar presupuestos y gestionar el equipo quedan siempre para vos.</div></div>
   ${F.nuevo?'<p class="small muted">Después de agregarla, generale la clave y mandásela por WhatsApp.</p>':''}
   <p class="err">${esc(F.error||'')}</p>
   <div class="row"><button class="btn btn-primary" data-act="eqGuardar" ${F.enviando?'disabled':''}>${F.enviando?'Guardando...':'Guardar'}</button><button class="btn btn-ghost" data-act="eqCancelar">Cancelar</button></div></section>`}
 function eqPermResumen(p){p=p||{};const si=PERM_SI.filter(([k])=>p[k]==='w').map(x=>x[1].toLowerCase()),mas=si.length?' · También puede: '+si.join(' y '):'';const n=PERM_MODS.filter(([k])=>p[k]==='n').map(x=>x[1]),r=PERM_MODS.filter(([k])=>p[k]==='r').map(x=>x[1]);
+  if(n.length===PERM_MODS.length)return'<span style="color:var(--m700)">Sin accesos</span>'+mas;
   return (!n.length&&!r.length?'Todos los permisos de equipo':(r.length?'Solo lectura: '+r.join(', '):'')+(r.length&&n.length?' · ':'')+(n.length?'Sin acceso: '+n.join(', '):''))+mas}
 function eqCargar(r){const m=S.modal;if(!m||m.tipo!=='equipo')return;m.cargando=false;m.mfaExige=!!r.mfaExige;m.mfaJefe=!!r.mfaJefe;m.mfaGuardando=false;m.lista=r.equipo||[];m.eds=r.edificios||[];m.de=r.de||'';m.sso=r.sso||null;if(r.admins)m.admins=r.admins;render()}
 // Trabajos aprobados que todavía no terminaron (o tienen pagos pendientes): arriba de la lista, con sus cuotas y lo que falta.
@@ -5228,7 +5236,7 @@ const PROCESOS=[
   {id:'cer',q:'a',n:'Cierra el mes',d:'Se puede desde el día 1 del mes siguiente. Con el permiso «Cerrar un mes»: lo tiene el administrador del edificio, y su equipo solo si él se lo da.',fn:['cerrarMes','acc:cerrarMes']},
   {id:'blo',q:'s',n:'Guarda la foto y pone el candado',s:'Mes cerrado',d:'Guarda la rendición y el archivo de control. Nadie puede cambiar los gastos, los saldos, los movimientos de los fondos ni la liquidación de ese mes. Sí se puede autorizar y pagar facturas (con fecha de un mes abierto), subir comprobantes y registrar pagos de las unidades.',fn:['mcControl_','mcFactura_']},
   {id:'hay',t:'dec',q:'a',n:'¿Hay que corregir algo?',d:'Una factura olvidada también se puede cargar en el mes abierto, sin reabrir el cerrado.'},
-  {id:'rea',q:'a',x:2,n:'Reabre con motivo y clave',d:'Con el permiso «Reabrir un mes cerrado»: lo tiene el administrador del edificio, y su equipo solo si él se lo da. Queda en la auditoría quién lo hizo, cuándo y por qué.',fn:['reabrirMes','acc:cmReabrirOk']},
+  {id:'rea',q:'a',x:2,n:'Reabre con motivo y clave',d:'Elige el motivo de una lista y explica qué hay que corregir. Con el permiso «Reabrir un mes cerrado»: lo tiene el administrador del edificio, y su equipo solo si él se lo da. Queda en la auditoría quién lo hizo, cuándo y por qué.',fn:['reabrirMes','acc:cmReabrirOk']},
   {id:'avi',q:'s',x:2,n:'Avisa a la comisión',s:'Mes reabierto',d:'Por mail y al celular, con el motivo. La versión anterior se conserva.',fn:['reabrirMes']},
   {id:'cor',q:'a',x:2,n:'Corrige',d:'Al volver a cerrarlo queda una versión nueva, y la rendición muestra qué cambió.',fn:['mcCambios_']},
   {id:'ok',t:'ok',n:'Mes cerrado'}],
@@ -7379,14 +7387,15 @@ const ACT={
   eqCancelar:()=>{S.modal.form=null;render()},
   eqGuardar:()=>{const m=S.modal,F=m.form;if(!F)return;
     const d={nuevo:!!F.nuevo,usuario:F.nuevo?val('eq_u').trim():F.usuario,nombre:val('eq_n').trim(),telefono:val('eq_t').trim(),email:val('eq_m').trim(),documento:val('eq_d'),activo:F.nuevo?true:!!(document.getElementById('eq_a')||{}).checked,permisos:{}};
-    PERM_MODS.forEach(([k])=>{const r=document.querySelector('input[name="eqp_'+k+'"]:checked');d.permisos[k]=r?r.value:'w'});Object.assign(d.permisos,permSiLeer('eqp_'));
+    PERM_MODS.forEach(([k])=>{const r=document.querySelector('input[name="eqp_'+k+'"]:checked');d.permisos[k]=r?r.value:'n'});Object.assign(d.permisos,permSiLeer('eqp_'));
     Object.assign(F,d);
     if(F.nuevo&&!/^[a-zA-Z][a-zA-Z0-9._-]{2,39}$/.test(d.usuario)){F.error='El usuario empieza con una letra y tiene al menos 3 caracteres, sin espacios.';render();return}
     if(d.nombre.length<3){F.error='Poné nombre y apellido.';render();return}
     if(docEstado(d.documento).ok===false){F.error=docEstado(d.documento).txt;render();return}
     F.enviando=true;F.error='';render();
-    api('guardarMiembroEquipo',S.token,Object.assign({de:m.de},d)).then(r=>{m.form=null;m.msg=F.nuevo?'Listo: '+d.nombre+' ya es parte de tu equipo. Generale la clave para que pueda entrar.':'Cambios guardados.';m.msgErr=false;eqCargar(r)})
+    api('guardarMiembroEquipo',S.token,Object.assign({de:m.de},d)).then(r=>{m.form=null;m.msg=F.nuevo?'Listo: '+d.nombre+' ya es parte de tu equipo. '+(Object.values(d.permisos).every(v=>v==='n')?'Todavía no tiene ningún acceso: tocá Editar y marcá lo que va a usar.':'Generale la clave para que pueda entrar.'):'Cambios guardados.';m.msgErr=false;eqCargar(r)})
       .catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);F.enviando=false;F.error=msgErr(e);render()})},
+  eqPermTodo:v=>document.querySelectorAll('input[name^="eqp_"][value="'+v+'"]').forEach(e=>{e.checked=true}),
   eqElim:u=>{const m=S.modal,x=m.lista.find(z=>z.usuario===u);if(!x)return;
     if(!confirm('¿Eliminar a '+(x.nombre||u)+' de tu equipo? Deja de poder entrar al instante.'))return;
     api('eliminarMiembroEquipo',S.token,u,m.de).then(r=>{delete m.claves[u];m.msg='Se eliminó a '+(x.nombre||u)+' de tu equipo.';m.msgErr=false;eqCargar(r)}).catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);m.msg=msgErr(e);m.msgErr=true;render()})},
@@ -7605,11 +7614,11 @@ const ACT={
   histProv:id=>{const p=S.proveedores.find(x=>x.clave===id);if(p)verHistorial({rut:p.rut,nombre:p.proveedor,cat:p.categoria},'proveedores')},
   verCuenta:id=>{const [k,mon]=id.split('|');S.modal={tipo:'cuenta',k,mon};render()},
   verMovs:id=>{const [k,mon]=id.split('|');S.modal={tipo:'movs',k,mon};render()},
-  cmReabrir:k=>{S.modal={tipo:'reabrir',k};render();setTimeout(()=>{const e=document.getElementById('rm_mot');e&&e.focus()},0)},
-  cmReabrirOk:()=>{const m=S.modal;if(!m||m.enviando)return;m.motivo=val('rm_mot').trim();const c=val('rm_cla');
-    if(m.motivo.length<10){m.error='Explicá el motivo (mínimo 10 caracteres).';render();return}if(!c){m.error='Escribí tu clave.';render();return}
+  cmReabrir:k=>{S.modal={tipo:'reabrir',k};render();setTimeout(()=>{const e=document.getElementById('rm_tip');e&&e.focus()},0)},
+  cmReabrirOk:()=>{const m=S.modal;if(!m||m.enviando)return;m.motivo=val('rm_mot').trim();m.tipoM=val('rm_tip');const c=val('rm_cla'),mal=m.tipoM?mcMotivoMal(m.motivo):'Elegí el motivo de la lista.';
+    if(mal){m.error=mal;render();return}if(!c){m.error='Escribí tu clave.';render();return}
     m.enviando=true;m.error='';render();
-    api('reabrirMes',S.token,m.k,m.motivo,c).then(r=>{S.modal=null;Object.assign(S.cierres,{lista:r.lista||[],mes:m.k});S.sync=mesLabel(m.k)+' reabierto';render()})
+    api('reabrirMes',S.token,m.k,m.motivo,c,m.tipoM).then(r=>{S.modal=null;Object.assign(S.cierres,{lista:r.lista||[],mes:m.k});S.sync=mesLabel(m.k)+' reabierto';render()})
     .catch(e=>{if(/SESION/.test(msgErr(e)))return errorServidor(e);m.enviando=false;m.error=msgErr(e);render()})},
   verPagos:id=>{const [k,mon]=id.split('|');S.modal={tipo:'pagos',k,mon};render()},
   volver:()=>{S.vista=S.volverA||'panel';render();window.scrollTo(0,0)},
@@ -8099,6 +8108,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='pe_txt'&&S.modal&&S.modal.tipo==='prElim'){S.modal.txt=t.value;const b=document.getElementById('pe_ok');if(b)b.disabled=t.value.trim()!=='ELIMINAR'||!!S.modal.enviando;return}
   if(t.dataset&&(t.dataset.lqf||t.dataset.lqx)){const c=S.gc.cfg||{},[i,k]=(t.dataset.lqf||t.dataset.lqx).split('|'),x=(t.dataset.lqf?c.fondos:c.extraordinarias||[])[+i];if(x){x[k]=t.value;if(k==='nombre'&&t.dataset.lqf&&!x.id)x._n=1}return}
   if(t.dataset&&t.dataset.gcx){const [i,k]=t.dataset.gcx.split('|'),x=S.gc.extras[+i];if(x)x[k]=k==='monto'?t.value.replace(',','.'):t.value;return}
+  if(t.id==='rm_mot'){const c=document.getElementById('rm_cta');if(c)c.textContent=mcCuenta(t.value);return}
   if(t.id==='ce_txt'&&S.modal&&S.modal.tipo==='confElim'){S.modal.txt=t.value;const b=document.getElementById('ce_ok');if(b)b.disabled=t.value.trim()!=='ELIMINAR'||!!S.modal.enviando;return}
   if(t.id==='wa_txt'&&S.modal&&S.modal.tipo==='wa'){S.modal.texto=t.value;S.modal.tocado=true;return}
   if(t.dataset&&t.dataset.tn&&S.modal&&S.modal.tipo==='torres'){S.modal.nueva[t.dataset.tn]=t.value;if(t.dataset.tn==='modo'){render();return}pintarTorreNueva();return}
