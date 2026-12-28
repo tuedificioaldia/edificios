@@ -549,7 +549,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=99; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=100; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -628,7 +628,7 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 // v83: en la ventana "Ver como" se apagan los botones que hacen algo (lista sacada del código: acciones que terminan llamando a
 // una función del servidor que escribe; la prueba sim/vc2 la vuelve a calcular y avisa si cambió) y los campos de los formularios.
 // Quedan activos la navegación, los filtros, los buscadores y los selectores de mes, para poder mirar todo.
-const VC_ACT_NO=new Set('cmReabrir cmReabrirOk admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
+const VC_ACT_NO=new Set('lqApoGuardar lqApoQuitar cmReabrir cmReabrirOk admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
 const VC_CHG_OK=new Set('perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
@@ -4704,6 +4704,8 @@ function lqProvV(p,id,adm){const F=(S.ed.gc.fondos||[]).filter(f=>f.moneda!=='US
 const LQ_RUB=['Consumos','Otros','Servicios','Sueldos y leyes sociales','Seguros'];
 // Número escrito como 646.037,70 o 646037.70
 const lqNum=v=>{let x=String(v==null?'':v).trim().replace(/\s/g,'');if(x.indexOf(',')>=0)x=x.replace(/\./g,'').replace(',','.');return x===''?0:+x};
+// Importe en pesos: además entiende 30.000 (punto de miles) como treinta mil.
+const lqPesos=v=>{const x=String(v==null?'':v).replace(/[\s$]/g,'');return /^\d{1,3}(\.\d{3})+$/.test(x)?+x.replace(/\./g,''):lqNum(x)};
 const lqCompleto=()=>!!(S.ed&&S.ed.gc&&S.ed.gc.modo==='completo');
 function lqSlug(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,16)||'f'}
 function lqCfgV(c){const F=c.fondos=(c.fondos&&c.fondos.length?c.fondos:[{id:'caja',nombre:'Caja',moneda:'UYU',columna:'',saldoIni:0,mesIni:''}]),X=c.extraordinarias=c.extraordinarias||[];
@@ -4744,7 +4746,7 @@ function lqLeerCfgAv(){const ck=id=>{const e=document.getElementById(id);return 
 // Pantalla de la liquidación: cargos a una unidad y créditos/débitos de fondos del mes
 function lqMesV(d,adm){const Q=d.lq;if(!Q)return '';const L=d.liq||{},G=S.gc,f=G.lqf||(G.lqf={}),edit=adm&&L.preview&&!mesCerrado(d.mes),fondos=(d.cfg.fondos||[]);
   const ctas=S.usuarios.filter(u=>u.activo!==false).map(u=>u.usuario);
-  return`<section class="stack-sm" style="max-width:880px">
+  return`${lqApoV(d,edit)}<section class="stack-sm" style="max-width:880px">
     <div style="font-weight:600">Cargos a una unidad este mes</div><p class="small muted" style="margin:0">Ej.: controles remotos, una multa o un arreglo que paga solo esa unidad. Van en su propia columna.</p>
     ${Q.cargos.length?`<table class="table small"><tbody>${Q.cargos.map(c=>`<tr><td><b>${esc(lqCta(c.unidad,d.cfg.separarInquilino))}</b></td><td>${esc(c.concepto)} <span class="muted">· columna ${esc(c.columna)}</span></td><td class="r num">${c.moneda==='USD'?'US$ ':'$ '}${lqN(c.monto)}</td><td>${edit?`<button class="btn btn-ghost small" data-act="lqBorrar" data-id="cargo|${esc(c.id)}" aria-label="Borrar cargo">&#10005;</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="small muted">No hay cargos este mes.</p>'}
     ${edit?`<div class="row" style="gap:6px;flex-wrap:wrap"><select id="lq_cu" class="input" style="width:auto">${ctas.map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join('')}${d.cfg.separarInquilino?ctas.map(u=>`<option value="${esc(u)}/I">${esc(u)} (inquilino)</option>`).join(''):''}</select>
@@ -4757,6 +4759,36 @@ function lqMesV(d,adm){const Q=d.lq;if(!Q)return '';const L=d.liq||{},G=S.gc,f=G
       <input id="lq_mc" class="input" style="flex:2;min-width:180px" placeholder="Concepto (ej. Gastos bancarios)"><input id="lq_mm" class="input num" style="width:110px" inputmode="decimal" placeholder="Monto"><button class="btn btn-secondary btn-sm" data-act="lqMovAgregar">Agregar</button></div>`:''}
     ${f.error?`<p class="err">${esc(f.error)}</p>`:''}
   </section>`}
+// Aporte de un fondo para bajar la cuota (v100): cuánto se le descuenta a cada unidad y qué fondo lo paga.
+function lqApoBase(d){const L=d.liq||{},C=L.completo;if(!C)return null;const q=(L.cuotas||[]).filter(c=>c.moneda!=='USD'),n=new Set(q.map(c=>c.unidad.replace(/\/I$/,''))).size,ap=C.aporte?C.aporte.total:0;
+  return{n,ap,prom:n?(q.reduce((s,c)=>s+((c.info||{}).totalMes||0),0)+ap)/n:0,saldo:id=>{const f=C.resumen.find(x=>x.id===id);return f?f.actual+(!C.aporte||C.aporte.fondo==='caja'?0:id===C.aporte.fondo?ap:id==='caja'?-ap:0):0}}}
+function lqApoTxt(d,x,id){const B=lqApoBase(d);if(!B||!B.n)return '';const fo=(d.cfg.fondos||[]).find(f=>f.id===id)||{},t=x*B.n,q=B.saldo(id)-t,r=v=>money(Math.round(v)),U=UN();
+  if(!(x>0))return`Hoy la cuota promedio del mes da <strong>${r(B.prom)}</strong> por ${U.s}.`;
+  return`<strong>${r(x)} × ${B.n} = ${r(t)}</strong> los pone ${esc(fo.nombre||'el fondo')}. La cuota promedio pasa de ${r(B.prom)} a <strong>${r(Math.max(0,B.prom-x))}</strong>. ${esc(fo.nombre||'El fondo')}: de ${r(B.saldo(id))} a <strong${q<0?' style="color:var(--m700)"':''}>${r(q)}</strong>${q<0?' (no alcanza)':''}.`}
+function lqApoPintar(quien){const d=S.gc.d,e=document.getElementById('lq_atx');if(!d||!e)return;const B=lqApoBase(d),o=document.getElementById('lq_ao'),m=document.getElementById('lq_am');
+  if(quien==='lq_ao'){const v=lqPesos(o.value);if(v>0&&B)m.value=String(Math.max(0,Math.round(B.prom-v)))}else if(quien==='lq_am')o.value='';
+  e.innerHTML=lqApoTxt(d,lqPesos(m.value)||0,val('lq_af'))}
+function lqApoV(d,edit){const Q=d.lq,A=Q&&Q.aporte,L=d.liq||{},C=L.completo,f=(S.gc.lqf||{}),U=UN(),F=(d.cfg.fondos||[]).filter(x=>x.moneda!=='USD'),ap=C&&C.aporte,pr=d.cfg.presupuesto,fijo=pr&&d.mes>=pr.desde&&(!pr.hasta||d.mes<=pr.hasta);
+  if(!C||(!edit&&!ap))return '';
+  const tit='<div style="font-weight:600">Bajar la cuota con plata de un fondo</div>';
+  if(!edit)return`<section class="stack-sm" style="max-width:880px">${tit}<div class="aviso">${esc(ap.nombre)} puso <strong>${money(ap.total)}</strong>${ap.reparto==='igual'?` (${money(ap.porUnidad)} por ${U.s})`:''} para bajar la cuota de este mes.${ap.motivo?' '+esc(ap.motivo):''}</div></section>`;
+  const F0=(f.apo&&f.apo.mes===d.mes?f.apo:null)||A||{fondo:'caja',reparto:'igual',motivo:''},x=F0.porUnidad||0;
+  return`<section class="stack-sm" id="lq_apo" style="max-width:880px;padding:16px;border:1px solid var(--div);border-radius:4px;background:var(--surface)">${tit}
+    <p class="small muted" style="margin:0">Para un mes con gastos altos: se le descuenta un importe a cada ${U.s} y esa plata sale de un fondo del edificio. Así la cuota queda pareja durante el año. Aparece en la liquidación y en la cuenta de cada ${U.s} como “Aporte del fondo”.</p>
+    ${fijo?'<div class="aviso small">Este mes ya se cobra el importe fijo que aprobó la asamblea: los meses caros ya los cubren los fondos. Un aporte bajaría la cuota todavía más.</div>':''}
+    <div class="grid2">
+      <div class="field"><label for="lq_ao">Cuota a la que querés llegar (opcional)</label><input id="lq_ao" class="input num" inputmode="decimal" placeholder="ej. 30.000" data-apo></div>
+      <div class="field"><label for="lq_am">Cuánto bajarle a cada ${U.s} ($)</label><input id="lq_am" class="input num" inputmode="decimal" placeholder="ej. 4.000" value="${x?esc(String(x).replace('.',',')):''}" data-apo></div>
+      <div class="field"><label for="lq_af">De qué fondo sale</label><select id="lq_af" class="input" data-apo>${F.map(o=>`<option value="${esc(o.id)}" ${F0.fondo===o.id?'selected':''}>${esc(o.nombre)}</option>`).join('')}</select></div>
+      <div class="field"><label for="lq_ar">Cómo se reparte</label><select id="lq_ar" class="input"><option value="igual" ${F0.reparto!=='criterio'?'selected':''}>El mismo importe a todos</option>${d.cfg.criterio!=='igual'?`<option value="criterio" ${F0.reparto==='criterio'?'selected':''}>${d.cfg.criterio==='m2'?'Según los metros cuadrados':'Según el porcentaje de cada '+U.s}</option>`:''}</select></div>
+      <div class="field full"><label for="lq_at">Motivo</label><input id="lq_at" class="input" maxlength="160" value="${esc(F0.motivo||'')}" placeholder="ej. Gastos altos de julio, aprobado por la comisión"></div></div>
+    <div class="small" id="lq_atx">${lqApoTxt(d,x,F0.fondo)}</div>
+    ${f.apoError?`<p class="err">${esc(f.apoError)}</p>`:''}
+    <div class="row" style="gap:8px"><button class="btn btn-primary btn-sm" data-act="lqApoGuardar">${A?'Cambiar el aporte':'Aplicar el aporte'}</button>${A?'<button class="btn btn-ghost small" data-act="lqApoQuitar" style="color:var(--m700)">Quitar el aporte</button>':''}</div>
+  </section>`}
+function lqApoEnviar(a){const G=S.gc,f=G.lqf||(G.lqf={});f.apoError='';f.apo=a.porUnidad?Object.assign({mes:G.mes},a):null;G.cargando=true;render();
+  api('lqGuardarAporte',S.token,Object.assign({mes:G.mes},a)).then(()=>{f.apo=null;cargarGc()}).catch(e=>{G.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);f.apoError=msgErr(e);render()})}
+document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.apo!==undefined)lqApoPintar(e.target.id)});
 function lqLlamar(fn,arg){const G=S.gc,f=G.lqf||(G.lqf={});f.error='';G.cargando=true;render();api(fn,S.token,arg).then(()=>cargarGc()).catch(e=>{G.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);f.error=msgErr(e);render()})}
 
 // ---------- gastos comunes: liquidación mensual y cobranza ----------
@@ -4897,7 +4929,7 @@ function gcLeerCtas(){const c=S.gc.cfg,L=(c&&c.cuentas)||[];
 // Avisos de cobro: una hoja por unidad, para imprimir o guardar como PDF.
 function gcAvisosV(d){const L=d.liq,sal={};d.saldos.forEach(s=>sal[s.unidad]=s.saldo);
   return`<main class="wrap"><div class="row noprint" style="gap:8px"><button class="btn btn-primary" data-act="imprimir">Imprimir / guardar PDF</button><button class="btn btn-secondary" data-act="gcAvisosCerrar">Volver</button><span class="small muted">${pl(L.cuotas.length,'aviso','avisos')} · uno por hoja</span></div>
-  ${L.cuotas.map(c=>{const partes=(c.partes||[]).map(([i,v])=>[(L.lineas[i]||{}).concepto||'Concepto',v]).concat(c.recargo?[['Recargo por mora',c.recargo]]:[]);
+  ${L.cuotas.map(c=>{const partes=(c.partes||[]).map(([i,v,t])=>[t||(L.lineas[i]||{}).concepto||'Concepto',v]).concat(c.recargo?[['Recargo por mora',c.recargo]]:[]);
     return`<section class="gc-aviso"><div class="row" style="align-items:baseline"><h2 style="margin-right:auto">${esc(nomEd())}</h2><span class="muted small">Aviso de cobro de gastos comunes</span></div>
     <div class="row" style="gap:24px"><div><div class="small muted">${esc(UN().S)}</div><div style="font-size:22px;font-weight:600">${esc(c.unidad)}</div><div>${esc(c.nombre||'')}</div></div>
       <div><div class="small muted">Gastos de</div><div style="font-weight:600">${esc(mesLabel(d.mes))}</div></div><div><div class="small muted">Vence</div><div style="font-weight:600">${fUy(L.vence)}</div></div></div>
@@ -7122,8 +7154,10 @@ const ACT={
   lqFondoQuitar:i=>{const c=S.gc.cfg=Object.assign(S.gc.cfg||{},gcLeerCfg());c.fondos.splice(+i,1);render()},
   lqExtMas:()=>{const c=S.gc.cfg=Object.assign(S.gc.cfg||{},gcLeerCfg());(c.extraordinarias=c.extraordinarias||[]).push({id:'x'+Date.now().toString(36),concepto:'',columna:'Cuota ext',moneda:'UYU',cuota:'',cuotas:12,desde:S.gc.mes||'',criterio:c.criterio||'coef',fondo:'caja'});render()},
   lqExtQuitar:i=>{const c=S.gc.cfg=Object.assign(S.gc.cfg||{},gcLeerCfg());c.extraordinarias.splice(+i,1);render()},
-  lqCargoAgregar:()=>{const m=lqNum(val('lq_cm'));lqLlamar('lqGuardarCargo',{mes:S.gc.mes,unidad:val('lq_cu'),concepto:val('lq_cc').trim(),columna:val('lq_ck').trim(),monto:m,moneda:val('lq_cmo')})},
-  lqMovAgregar:()=>{const m=lqNum(val('lq_mm'));lqLlamar('lqGuardarMov',{mes:S.gc.mes,fondo:val('lq_mf'),tipo:val('lq_mt'),concepto:val('lq_mc').trim(),monto:m})},
+  lqCargoAgregar:()=>{const m=lqPesos(val('lq_cm'));lqLlamar('lqGuardarCargo',{mes:S.gc.mes,unidad:val('lq_cu'),concepto:val('lq_cc').trim(),columna:val('lq_ck').trim(),monto:m,moneda:val('lq_cmo')})},
+  lqMovAgregar:()=>{const m=lqPesos(val('lq_mm'));lqLlamar('lqGuardarMov',{mes:S.gc.mes,fondo:val('lq_mf'),tipo:val('lq_mt'),concepto:val('lq_mc').trim(),monto:m})},
+  lqApoGuardar:()=>{const m=lqPesos(val('lq_am')),a={porUnidad:m,fondo:val('lq_af'),reparto:val('lq_ar'),motivo:val('lq_at').trim()};if(!(m>0)){(S.gc.lqf||(S.gc.lqf={})).apoError='Poné cuánto querés bajarle a cada '+UN().s+'.';return render()}lqApoEnviar(a)},
+  lqApoQuitar:()=>{if(confirm('¿Quitar el aporte del fondo de este mes?'))lqApoEnviar({porUnidad:0})},
   lqBorrar:id=>{const [t,x]=String(id).split('|');if(!confirm('¿Borrar este '+(t==='cargo'?'cargo':'movimiento')+'?'))return;const G=S.gc,f=G.lqf||(G.lqf={});f.error='';G.cargando=true;render();
     api('lqBorrar',S.token,t,x,G.mes).then(()=>cargarGc()).catch(e=>{G.cargando=false;f.error=msgErr(e);render()})},
   lqDoc:()=>{S.gc.lqDoc=true;render();window.scrollTo(0,0)},
