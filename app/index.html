@@ -7001,7 +7001,8 @@ function geLeer(m){const f=m.f;if(!f||!document.getElementById('ge_ac'))return f
   [['ge_nm','nombre'],['ge_ca','cargo'],['ge_de','desde'],['ge_ba','baja'],['ge_re','asamblea']].forEach(([i,k])=>{if(document.getElementById(i))f[k]=val(i).trim()});return f}
 function geV(m){const u=S.usuarios.find(x=>x.usuario===m.usuario),C=S.com;if(!u)return'';
   if(C.lista&&!m.f){const r=geReg(m.usuario);m.f={activo:u.activo!==false,integra:!!r,nombre:r?r.nombre||'':'',cargo:r?r.cargo||'':'',desde:r?r.desde||'':C.hoy||hoyIso(),asamblea:r?r.asamblea||'':'',baja:C.hoy||hoyIso()}}
-  const f=m.f,r=C.lista&&geReg(m.usuario);
+  const f=m.f,r=C.lista&&geReg(m.usuario),quien=esc((f&&f.nombre)||u.nombre||'el integrante');
+  const asam=(t,ay)=>(C.asambleas||[]).length?`<div class="field full"><label for="ge_as">${t.replace(' a el integrante',' al integrante')}</label><select id="ge_as" class="input" data-chg="geAs"><option value="">Elegir asamblea...</option>${C.asambleas.map(a=>`<option value="${esc(a.id)}" ${f.asId===a.id?'selected':''}>Acta Nº ${a.numero} · ${fUy(a.fecha)} · ${esc(a.tipo)}</option>`).join('')}</select><div class="sub">${ay} Si no está en la lista, poné la fecha a mano.</div></div>`:'';
   return`<div class="backdrop"><div class="dialog" style="width:min(620px,100%)" role="dialog" aria-labelledby="ge_t">
     <div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" id="ge_t" style="margin-right:auto">Editar ${esc(UN().s)} ${esc(m.usuario)}</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>
     ${u.nombre?`<p class="muted small" style="margin-top:0" data-notr>${esc(u.nombre)}</p>`:''}
@@ -7015,8 +7016,9 @@ function geV(m){const u=S.usuarios.find(x=>x.usuario===m.usuario),C=S.com;if(!u)
       <div class="field"><label for="ge_ca">Cargo (opcional)</label><input id="ge_ca" class="input" maxlength="40" list="ge_cargos" value="${esc(f.cargo)}" placeholder="ej. Tesorero"><datalist id="ge_cargos"><option>Presidente</option><option>Secretario</option><option>Tesorero</option><option>Vocal</option><option>Suplente</option></datalist></div>
       <div class="field"><label for="ge_de">Integra desde</label><input id="ge_de" class="input" type="date" value="${esc(f.desde)}"></div>
       <div class="field"><label for="ge_re">Asamblea o referencia (opcional)</label><input id="ge_re" class="input" maxlength="80" value="${esc(f.asamblea)}" placeholder="ej. Acta Nº 5"></div>
-      ${(C.asambleas||[]).length?`<div class="field full"><label for="ge_as">Usar la fecha de una asamblea (opcional)</label><select id="ge_as" class="input" data-chg="geAs"><option value="">Elegir asamblea...</option>${C.asambleas.map(a=>`<option value="${esc(a.id)}">Acta Nº ${a.numero} · ${fUy(a.fecha)} · ${esc(a.tipo)}</option>`).join('')}</select></div>`:''}`
-      :r?`<div class="field"><label for="ge_ba">Deja la comisión el</label><input id="ge_ba" class="input" type="date" value="${esc(f.baja)}"><div class="sub">Queda en el historial de la comisión.</div></div>`:''}
+      ${asam('Asamblea en la que se eligió a '+quien+' para la comisión (opcional)','Completa sola la fecha «Integra desde» y el número de acta.')}`
+      :r?`<div class="field"><label for="ge_ba">Deja la comisión el</label><input id="ge_ba" class="input" type="date" value="${esc(f.baja)}"><div class="sub">Ese día ya no integra la comisión. Queda en el historial.</div></div>
+      ${asam('Asamblea en la que '+quien+' dejó la comisión (opcional)','Completa sola la fecha «Deja la comisión el» y anota el número de acta.')}`:''}
     </div>
     <p class="err">${esc(m.error||'')}</p>
     <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar" ${m.enviando?'disabled':''}>Cancelar</button><button class="btn btn-primary" data-act="apGestionOk" ${m.enviando?'disabled':''}>${m.enviando?'Guardando...':'Guardar'}</button></div>`}</div></div>`}
@@ -7217,7 +7219,7 @@ const ACT={
   apGestion:u=>{if(!esAdmContratadoOSuper())return;S.modal={tipo:'apGestion',usuario:u};if(!S.com.lista&&!S.com.cargando)cargarComision();else render()},
   apGestionOk:()=>{const m=S.modal;if(!m||m.tipo!=='apGestion'||m.enviando||!m.f)return;const f=geLeer(m),x=S.usuarios.find(y=>y.usuario===m.usuario),r=geReg(m.usuario);if(!x)return;m.error='';let c=null;
     if(f.integra){const d={id:r?r.id:'',unidad:m.usuario,nombre:f.nombre,cargo:f.cargo,desde:f.desde,hasta:r?r.hasta||'':'',asamblea:f.asamblea,nota:r?(f.desde?geNota(r.nota):r.nota||''):''};if(!r||['nombre','cargo','desde','asamblea','nota'].some(k=>(r[k]||'')!==d[k]))c=d}
-    else if(r){if(!f.baja){m.error='Poné la fecha en que deja la comisión.';return render()}c=Object.assign({},r,{hasta:f.baja,nota:geNota(r.nota)})}
+    else if(r){if(!f.baja){m.error='Poné la fecha en que deja la comisión.';return render()}c=Object.assign({},r,{hasta:f.baja,nota:[geNota(r.nota),f.bajaRef].filter(Boolean).join(' · ')})}
     const act=f.activo!==(x.activo!==false);if(!c&&!act)return cerrarModal();
     m.enviando=true;render();const tk=S.token;
     (c?api('guardarIntegrante',tk,c).then(q=>{aplicarComision(q)}):Promise.resolve()).then(()=>act?api('guardarUsuarios',tk,[{usuario:m.usuario,activo:f.activo}]).then(()=>{const y=S.usuarios.find(z=>z.usuario===m.usuario);if(y)y.activo=f.activo}):null)
@@ -8204,7 +8206,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.chg==='fgMed'){fgLeer();render();fgPrevia();return}
   if(t.id==='fg_mo'||t.id==='fg_mf'){fgPrevia();return}
   if(t.dataset&&(t.dataset.chg==='fgMes'||t.dataset.chg==='fgAdm')){const X=fgX();X.form=null;X.fErr='';if(t.dataset.chg==='fgMes')X.mes=t.value;else{X.admin=t.value;X.mes='';X.d=null;X.abierto={}}fgCargar();return}
-  if(t.dataset&&(t.dataset.chg==='geCambio'||t.dataset.chg==='geAs')){const m=S.modal;if(!m||m.tipo!=='apGestion')return;const f=geLeer(m);if(t.dataset.chg==='geAs'){const a=(S.com.asambleas||[]).find(z=>z.id===t.value);if(a){f.desde=a.fecha;f.asamblea='Acta Nº '+a.numero}}m.error='';render();return}
+  if(t.dataset&&(t.dataset.chg==='geCambio'||t.dataset.chg==='geAs')){const m=S.modal;if(!m||m.tipo!=='apGestion')return;const f=geLeer(m);if(t.dataset.chg==='geAs'){const a=(S.com.asambleas||[]).find(z=>z.id===t.value);f.asId=t.value;if(a&&f.integra){f.desde=a.fecha;f.asamblea='Acta Nº '+a.numero}else if(!f.integra){f.bajaRef=a?'Baja: Acta Nº '+a.numero:'';if(a)f.baja=a.fecha}}else if(t.id==='ge_in'){f.asId='';f.bajaRef=''}m.error='';render();return}
   if(t.dataset&&t.dataset.chg==='perMes'){cargarPersonal(t.value);return}
   if(t.dataset&&t.dataset.chg==='icMes'){const X=S.mp||(S.mp={});X.icMes=t.value;icCargar();return}
   if(t.dataset&&(t.dataset.chg==='mpMes'||t.dataset.chg==='mpUni')){const X=S.mp||(S.mp={});if(t.dataset.chg==='mpMes')X.mes=t.value;else{X.unidad=t.value;X.d=null;X.f=null}X.abiertos={};if(X.vista==='futuro')mpCargarF();else mpCargar();return}
