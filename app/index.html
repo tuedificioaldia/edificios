@@ -550,7 +550,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=101; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=102; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -1474,6 +1474,11 @@ function generalV(){const G=S.pg||(S.pg={d:null}),d=G.d;if(!d&&!G.cargando&&!G.e
     ${d.edificios.length&&tarj?`<div class="pg-cards">${d.edificios.map(pgCard).join('')}</div>`:d.edificios.length?`<div class="scroll"><table class="table pg-t"><thead><tr><th>Copropiedad</th><th class="r">Reclamos</th><th class="r">Tareas</th><th class="r">Vencimientos</th><th class="r">Facturas</th><th class="r">GC vencidos</th><th class="r">Obras</th><th></th></tr></thead><tbody>${d.edificios.map(fila).join('')}</tbody></table></div>`
       :'<p class="muted">No tenés copropiedades asignadas.</p>'}</main>`}
 (function(){const st=document.createElement('style');st.textContent='.pg-sem{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}.pg-rojo{background:var(--m700)}.pg-amarillo{background:var(--amarillo)}.pg-verde{background:var(--verde)}.pg-n{font-weight:600}.pg-t tr.pg-al td{padding-top:0;border-top:0}.pg-chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin:0 6px 4px 0;background:var(--div)}.pg-chip-rojo{background:color-mix(in srgb,var(--m700) 14%,transparent);color:var(--m700)}.pg-chip-amarillo{background:color-mix(in srgb,var(--amarillo) 22%,transparent)}';document.head.appendChild(st)})();
+// De qué mes es lo que se debe (v102). ed: tabla de una sola copropiedad.
+function pcMesesV(l,ed){if(!l||!l.length)return'';const T=k=>l.reduce((s,m)=>s+(m[k]||0),0),usd=l.some(m=>m.usd);
+  return`<div class="scroll"><table class="table fg-t" style="min-width:${ed?520:620}px"><thead><tr><th>Gastos comunes de</th><th>Vence</th><th class="r">Se debe $</th><th class="r">De eso, vencido $</th>${usd?'<th class="r">US$</th>':''}<th class="r">Unidades que deben</th></tr></thead><tbody>
+  ${l.map(m=>`<tr><td><strong>${esc(mesLabel(m.mes))}</strong></td><td class="nw">${m.vence?esc(fUy(m.vence)):'—'}</td><td class="r"><strong>${m.uyu?fmtNum(m.uyu):'—'}</strong></td><td class="r"${m.venUyu?' style="color:var(--m700)"':''}>${m.venUyu?fmtNum(m.venUyu):'—'}</td>${usd?`<td class="r"${m.venUsd?' style="color:var(--m700)"':''}>${m.usd?fmtNum(m.usd):'—'}</td>`:''}<td class="r">${m.unidades}</td></tr>`).join('')}
+  ${l.length>1?`<tr><td colspan="2"><strong>Total</strong></td><td class="r"><strong>${fmtNum(T('uyu'))}</strong></td><td class="r"><strong>${fmtNum(T('venUyu'))}</strong></td>${usd?`<td class="r"><strong>${fmtNum(T('usd'))}</strong></td>`:''}<td></td></tr>`:''}</tbody></table></div>`}
 function cobrarV(){const P=S.pc;
   const cab=`<header class="stack-sm"><div class="kicker">Finanzas · Administración</div><h1>Pendiente de cobrar</h1>
     <p class="muted lead">Lo que deben las unidades por gastos comunes emitidos y todavía no pagados, en cada copropiedad${P&&P.sup?' y sumado por administrador':''}. Los pagos se aplican a las cuotas más viejas primero; la antigüedad se cuenta desde el vencimiento de cada cuota.</p></header>`;
@@ -1482,12 +1487,14 @@ function cobrarV(){const P=S.pc;
   const T=P.total,eds=P.edificios||[],th=`<th class="r">Sin vencer</th><th class="r">1–30 días</th><th class="r">31–60</th><th class="r">61–90</th><th class="r">+90</th>`;
   return`<main class="wrap">${cab}
   <div class="row noprint" style="gap:10px;align-items:center"><button class="btn btn-secondary" data-act="pcAct" ${P.cargando?'disabled':''}>${P.cargando?'Actualizando...':'Actualizar'}</button><span class="small muted">Calculado ${esc(fechaHora(P.generado))}</span></div>
+  <div class="aviso"><strong>Acumulado al ${esc(fUy(P.hoy))}.</strong> Es todo lo que se debe hasta hoy, de todos los meses juntos${eds.length>1?', sumando tus '+eds.length+' copropiedades':''}. Un pago se descuenta recién cuando se registra en Gastos comunes.</div>
   <section class="stats">
     <div class="stat"><div class="muted small">Total adeudado</div><div class="v">${money(T.uyu.total)}</div><div class="muted small">${T.usd.total?'+ '+money(T.usd.total,'USD')+' · ':''}${pl(T.deudores,'unidad','unidades')} con deuda</div></div>
     <div class="stat"><div class="muted small">Vencido</div><div class="v" style="color:var(--m700)">${money(T.uyu.vencido)}</div><div class="muted small">${T.usd.vencido?'+ '+money(T.usd.vencido,'USD'):'pesos'}</div></div>
     <div class="stat"><div class="muted small">Más de 60 días</div><div class="v" style="color:var(--m700)">${money(T.uyu.d90+T.uyu.mas90)}</div><div class="muted small">morosidad seria</div></div>
     <div class="stat"><div class="muted small">Sin vencer</div><div class="v">${money(T.uyu.noVencido)}</div><div class="muted small">cuotas emitidas que todavía no vencieron</div></div>
   </section>
+  ${(P.meses||[]).length?`<section class="stack" style="gap:10px"><h3>Cuánto se debe de cada mes</h3>${pcMesesV(P.meses)}${eds.filter(e=>(e.meses||[]).length).length>1?'<p class="small muted">Suma todas las copropiedades. Para ver los meses de una sola, tocá «Ver unidades» más abajo.</p>':''}</section>`:''}
   ${P.grupos&&P.grupos.length?`<section class="stack" style="gap:10px"><h3>Por administrador</h3><div class="scroll"><table class="table" style="min-width:760px"><thead><tr><th>Administrador</th><th class="r">Copropiedades</th><th class="r">Adeudado $</th><th class="r">Vencido $</th><th class="r">+60 días $</th><th class="r">Adeudado US$</th><th class="r">Unidades con deuda</th></tr></thead><tbody>
     ${P.grupos.map(g=>`<tr><td><strong>${esc(g.nombre)}</strong>${g.usuario?` <span class="small muted">${esc(g.usuario)}</span>`:''}</td><td class="r">${g.ids.length}</td><td class="r"><strong>${fmtNum(g.uyu.total)}</strong></td><td class="r">${fmtNum(g.uyu.vencido)}</td><td class="r"${g.uyu.d90+g.uyu.mas90?' style="color:var(--m700)"':''}>${fmtNum(g.uyu.d90+g.uyu.mas90)}</td><td class="r">${g.usd.total?fmtNum(g.usd.total):'—'}</td><td class="r">${g.deudores}</td></tr>`).join('')}
   </tbody></table></div></section>`:''}
@@ -1496,7 +1503,7 @@ function cobrarV(){const P=S.pc;
       :e.sinGc?`<tr><td>${esc(e.nombre)}</td><td colspan="9" class="small muted">Todavía no emitió gastos comunes en el sistema.</td></tr>`
       :`<tr><td><strong>${esc(e.nombre)}</strong>${e.barrio||e.depto?`<div class="small muted">${esc([e.barrio,e.depto].filter(Boolean).join(' · '))}</div>`:''}</td><td class="r"><strong>${fmtNum(e.uyu.total)}</strong></td>${pcCeldas(e.uyu)}<td class="r">${e.usd.total?fmtNum(e.usd.total):'—'}</td><td class="r">${e.deudores.length} de ${e.unidades}</td>
         <td>${e.deudores.length?`<button class="btn btn-ghost small" data-act="pcVer" data-id="${esc(e.id)}">${S.pcAbierto===e.id?'Ocultar':'Ver unidades'}</button>`:''}</td></tr>
-        ${S.pcAbierto===e.id?`<tr><td colspan="10" style="background:color-mix(in srgb,var(--text) 4%,transparent)"><table class="table"><thead><tr><th>Unidad</th><th class="r">Adeudado $</th>${th}<th class="r">US$</th><th>Debe desde</th></tr></thead><tbody>
+        ${S.pcAbierto===e.id?`<tr><td colspan="10" style="background:color-mix(in srgb,var(--text) 4%,transparent)">${pcMesesV(e.meses,true)}<table class="table"><thead><tr><th>Unidad</th><th class="r">Adeudado $</th>${th}<th class="r">US$</th><th>Debe desde</th></tr></thead><tbody>
           ${e.deudores.map(u=>`<tr><td><strong>${esc(u.unidad)}</strong>${u.nombre?` <span class="small muted">${esc(u.nombre)}</span>`:''}</td><td class="r"><strong>${u.uyu?fmtNum(u.uyu.total):'—'}</strong></td>${pcCeldas(u.uyu)}<td class="r">${u.usd&&u.usd.total?fmtNum(u.usd.total):'—'}</td><td>${esc(mesLabel(((u.uyu&&u.uyu.desde)||(u.usd&&u.usd.desde)||'')))}</td></tr>`).join('')}
         </tbody></table></td></tr>`:''}`).join('')}
   </tbody></table></div><p class="small muted">Las copropiedades sin gastos comunes emitidos en el sistema no tienen deuda para mostrar. Los saldos a favor (pagos de más) no se restan de la deuda de otras unidades.</p></section>
