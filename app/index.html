@@ -550,7 +550,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=102; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=104; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -632,8 +632,8 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 const VC_ACT_NO=new Set('apGestionOk fgForm fgConfOk fgMovOk fgCtlOk fgMovBorrar lqApoGuardar lqApoQuitar cmReabrir cmReabrirOk admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
-const VC_CHG_OK=new Set('fgMes perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
-const VC_LEER_CLI={};('datos fondoGeneral cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf gcConstanciaPdf gcBuscarNumero googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios informeComision informeComisionPdf encuestas encuestaFilas encuestaLote').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
+const VC_CHG_OK=new Set('fgMes perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo coProv pdQuien pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
+const VC_LEER_CLI={};('datos cotizDia fondoGeneral cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf gcConstanciaPdf gcBuscarNumero googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios informeComision informeComisionPdf encuestas encuestaFilas encuestaLote').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
 // Tema: el del usuario (guardado en la planilla); antes de ingresar, el último usado en este navegador.
 const TK='cuentas-edificio-tema',TEMAS=[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']];
 const mqDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
@@ -661,7 +661,7 @@ const PROG_TXT={datos:'Cargando el edificio',reingresar:'Entrando',ingresar:'Ent
 const PROG_YA={datos:1,reingresar:1,ingresar:1,googleFin:1,oidcFin:1,googleElegir:1,cambiarEdificio:1,cambiarApto:1};
 const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1,infoEdificio:1,contactoClave:1,idiomaInfo:1,diccionario:1,miOpinion:1};
 // Texto propio de lo que más tarda (sale solo si lo pidió la persona). El resto: "Cargando" si es una consulta, "Procesando" si guarda algo.
-const PROG_NOM={miPlata:'Cargando los gastos del mes',miPlataFuturo:'Calculando lo que viene',informeComision:'Armando el informe',panelGeneral:'Revisando todos los edificios',pendienteCobrar:'Calculando lo pendiente de cobrar',fondoGeneral:'Armando las subcuentas',fgGuardar:'Guardando el fondo general',
+const PROG_NOM={guardarConsumo:'Guardando el consumo',empresaSrvGuardar:'Guardando los servicios',miPlata:'Cargando los gastos del mes',miPlataFuturo:'Calculando lo que viene',informeComision:'Armando el informe',panelGeneral:'Revisando todos los edificios',pendienteCobrar:'Calculando lo pendiente de cobrar',fondoGeneral:'Armando las subcuentas',fgGuardar:'Guardando el fondo general',
   gcEstado:'Cargando los gastos comunes',gcEmitir:'Emitiendo la liquidación',cerrarMes:'Cerrando el mes',reabrirMes:'Reabriendo el mes',exportContador:'Armando el Excel',analizarFactura:'Leyendo la factura con IA',gcLeerComprobante:'Leyendo el comprobante con IA',
   certAnalizar:'Leyendo el certificado con IA',docAnalizar:'Leyendo el documento con IA',impPrevia:'Leyendo el archivo',impAplicar:'Importando los datos',importarMarcas:'Importando las marcas',bcImportar:'Leyendo el extracto',
   auditoria:'Cargando la auditoría',auditoriaSuper:'Cargando la auditoría',verArchivo:'Abriendo el archivo',gcReciboPdf:'Armando el recibo',gcConstanciaPdf:'Armando la constancia',generarActaPdf:'Armando el acta en PDF',
@@ -725,7 +725,7 @@ const esAdminRol=()=>!!(S.yo&&(S.yo.rol==='admin'||S.yo.rol==='superadmin'));
 // Permisos del equipo del administrador: por módulo 'n' sin acceso, 'r' lectura, 'w' lectura y escritura (por defecto 'w').
 const PERM_MODS=[['facturas','Facturas y pagos'],['saldos','Saldos, cotización y cierres'],['proveedores','Proveedores'],['apartamentos','Apartamentos y propietarios'],
   ['personal','Personal'],['asambleas','Asambleas'],['presupuestos','Presupuestos y trabajos'],['pendientes','Pendientes'],['auditoria','Auditoría'],['gastoscomunes','Gastos comunes'],['comunidad','Comunicados, reclamos y encuestas'],['reservas','Reservas: cargar a pedido de una unidad'],['reservasok','Reservas: aprobar (segunda firma)'],['paquetes','Paquetes (portería)'],['visitas','Visitas (portería)']];
-const TAB_MOD={cobrar:'gastoscomunes',fondo:'saldos',panel:'facturas',informe:'facturas',totales:'facturas',saldos:'saldos',cotizacion:'saldos',cierres:'saldos',proveedores:'proveedores',proveedor:'proveedores',
+const TAB_MOD={consumos:'facturas',cobrar:'gastoscomunes',fondo:'saldos',panel:'facturas',informe:'facturas',totales:'facturas',saldos:'saldos',cotizacion:'saldos',cierres:'saldos',proveedores:'proveedores',proveedor:'proveedores',
   apartamentos:'apartamentos',personal:'personal',asambleas:'asambleas',presupuestos:'presupuestos',pendientes:'pendientes',vencimientos:'pendientes',documentos:'apartamentos',auditoria:'auditoria',amenities:'apartamentos',reparto:'facturas',planos:'apartamentos',gastos:'gastoscomunes',comunicados:'comunidad',reclamos:'comunidad',encuestas:'comunidad',reservas:'reservas',paquetes:'paquetes',miplata:'facturas',visitas:'visitas',porteria:'visitas',general:'facturas',importar:'apartamentos'};
 // Permisos de sí o no que tiene solo el administrador contratado, salvo que se los dé a alguien de su equipo.
 const PERM_SI=[['cerrarmes','Cerrar un mes'],['abrirmes','Reabrir un mes cerrado']];
@@ -857,7 +857,7 @@ function tabsPermitidas(){const esAdmin=esAdminRol;
   const t=[['panel','Panel'],['informe','Informe del mes'],['totales','Totales'],['asambleas','Asambleas']];
   // Propietarios: Presupuestos aparece solo si hay alguno compartido de este año.
   if(esLector()||S.presProp)t.push(['presupuestos','Presupuestos']);
-  if(esLector())t.push(['saldos','Saldos BROU'],['cotizacion','Cotización dólar']);
+  if(esLector())t.push(['saldos','Saldos BROU'],['cotizacion','Cotizaciones'],['consumos','Consumos']);
   t.push(['proveedores','Proveedores']);
   t.push(['comunicados','Comunicados'+(S.cmSinLeer?' ('+S.cmSinLeer+')':'')],['encuestas','Encuestas'+(S.encPend?' ('+S.encPend+')':'')],['reclamos','Reclamos'],['paquetes','Paquetes'+((S.paqPend||[]).length?' ('+S.paqPend.length+')':'')]);
   if(S.yo&&!S.yo.global&&S.ed&&S.ed.visitas)t.push(['visitas','Visitas']);
@@ -1158,7 +1158,7 @@ function navV(c){
   ${S.vista==='panel'||S.vista==='informe'||S.vista==='reparto'?`<select class="input" style="width:auto;min-width:170px" data-chg="mes" aria-label="Mes">${c.meses.map(k=>`<option value="${k}" ${k===S.mes?'selected':''}>${mesLabel(k)}</option>`).join('')}</select>`:''}
   </div></nav>`}
 // Menú: Panel a la vista y el resto en grupos desplegables (un grupo con una sola sección se muestra como botón directo).
-const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','encuestas','reclamos','reservas','paquetes','visitas','porteria','contactos']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['miplata','cobrar','fondo','gastos','informe','totales','reparto','saldos','cotizacion','cierres']],
+const MENU_G=[['gestion','Pendientes',['pendientes','vencimientos']],['comunidad','Comunidad',['comunicados','encuestas','reclamos','reservas','paquetes','visitas','porteria','contactos']],['edificio','Copropiedad',['edificios','apartamentos','planos','documentos','amenities','personal','proveedores']],['finanzas','Finanzas',['miplata','cobrar','fondo','gastos','informe','totales','reparto','consumos','saldos','cotizacion','cierres']],
   ['decisiones','Decisiones',['asambleas','presupuestos']],['sistema','Sistema',['vivo','miempresa','facturacion','referidos','importar','auditoria','idioma','opiniones','procesos','ayuda']]];
 function menuV(tabs){const lab={};tabs.forEach(([k,l])=>lab[k]=l);const usados={};
   const btn=k=>{usados[k]=1;return`<button class="${S.vista===k?'on':''}" data-act="tab" data-id="${k}">${esc(lab[k])}</button>`};
@@ -1184,7 +1184,7 @@ function usuarioMenuV(){const y=S.yo,nom=y.nombre||(esUnidad(y.usuario)?'Apto '+
 
 // ---------- opiniones (me gusta / no me gusta) y comentarios al desarrollador ----------
 // Cada usuario marca si la página le sirve; solo el desarrollador (propiedad DESARROLLADOR del script) ve los resultados.
-const PAG_OP={panel:'Panel del mes',informe:'Informe del mes',totales:'Totales',asambleas:'Asambleas',presupuestos:'Presupuestos',saldos:'Saldos BROU',cotizacion:'Cotización del dólar',
+const PAG_OP={panel:'Panel del mes',informe:'Informe del mes',totales:'Totales',asambleas:'Asambleas',presupuestos:'Presupuestos',saldos:'Saldos BROU',cotizacion:'Cotizaciones',consumos:'Consumos',
   proveedores:'Proveedores',cierres:'Cierres',personal:'Personal',pendientes:'Pendientes',apartamentos:'Apartamentos',amenities:'Amenities',reparto:'Reparto por apartamento',planos:'Planos',gastos:'Gastos comunes',comunicados:'Comunicados',encuestas:'Encuestas',reclamos:'Reclamos',reservas:'Reservas',importar:'Importar datos',auditoria:'Auditoría',edificios:'Copropiedades',procesos:'Procesos',ayuda:'Ayuda'};
 function cargarOpinion(){if(S.op&&S.op.cargado)return;S.op=Object.assign({votos:{}},S.op||{},{cargado:true});
   api('miOpinion',S.token).then(r=>{S.op=Object.assign({cargado:true},r||{});if(!S.modal)render()}).catch(()=>{})}
@@ -2217,6 +2217,7 @@ function pdFiltrados(tablero){const P=S.pend,q=normTxt(P.q),pr=['alta','media','
     else if(P.filtro==='semana'&&!(pdAbierto(p)&&p.dias!=null&&p.dias<=7))return false;
     else if(P.filtro==='cerrados'&&pdAbierto(p))return false;
     if(P.prio&&p.prioridad!==P.prio)return false;
+    if(P.quien&&p.asignado!==P.quien)return false;
     if(P.ed&&p.edificio!==P.ed)return false;
     if(q&&normTxt([p.titulo,p.detalle,p.responsable,p.proveedor,p.apto,p.rubro,p.edNombre,'n'+p.numero].join(' ')).indexOf(q)<0)return false;
     return true})
@@ -2251,6 +2252,8 @@ function pendientesV(){const P=S.pend,adm=esAdmin(),varios=!!(S.yo&&S.yo.global&
       <div class="seg" role="group" aria-label="Vista"><button class="${vista==='tablero'?'on':''}" data-act="pdVista" data-id="tablero">Tablero</button><button class="${vista==='lista'?'on':''}" data-act="pdVista" data-id="lista">Lista</button></div>
       ${vista==='lista'?`<div class="seg" role="group" aria-label="Filtro">${filtros.map(([k,l])=>`<button class="${P.filtro===k?'on':''}" data-act="pdFiltro" data-id="${k}">${esc(l)}</button>`).join('')}</div>`:''}
       <select class="input" style="width:auto" data-chg="pdPrio" aria-label="Prioridad"><option value="">Toda prioridad</option>${PD_PRIO.map(([k,l])=>`<option value="${k}" ${P.prio===k?'selected':''}>${l}</option>`).join('')}</select>
+      ${(()=>{const yo=S.yo&&S.yo.global?S.yo.usuario:'',m=ab.filter(p=>p.asignado===yo).length,l=[];(P.edificios||[]).forEach(e=>(e.personas||[]).forEach(u=>{if(!l.some(z=>z.usuario===u.usuario))l.push(u)}));
+        return adm&&l.length?`<select class="input" style="width:auto" data-chg="pdQuien" aria-label="Derivado a"><option value="">De todos</option>${l.some(u=>u.usuario===yo)?`<option value="${esc(yo)}" ${P.quien===yo?'selected':''}>Derivados a mí (${m})</option>`:''}${l.filter(u=>u.usuario!==yo).map(u=>`<option value="${esc(u.usuario)}" ${P.quien===u.usuario?'selected':''}>${esc(u.nombre)} (${ab.filter(p=>p.asignado===u.usuario).length})</option>`).join('')}</select>`:''})()}
       ${P.todos&&P.edificios.length>1?`<select class="input" style="width:auto" data-chg="pdEd" aria-label="Edificio"><option value="">Todos los edificios</option>${P.edificios.map(e=>`<option value="${esc(e.id)}" ${P.ed===e.id?'selected':''}>${esc(e.nombre)}</option>`).join('')}</select>`:''}
       <input id="pd_q" class="input" style="flex:1;min-width:200px" placeholder="Buscar (título, responsable, proveedor, apto...)" value="${esc(P.q)}"></div>
     ${vista==='tablero'?(L.length?pdTableroV(lista,adm)+(adm?'<p class="sub noprint">Para cambiar el estado, mantené apretada una tarjeta y soltala en otra columna (en el celular, dejá el dedo un instante antes de moverla), o usá las flechas. Un toque corto abre la tarjeta con la bitácora.</p>':''):`<p class="muted">${adm?'Todavía no hay pendientes. Tocá “+ Agregar tarjeta” o “Nuevo pendiente”.':'La administración todavía no cargó pendientes.'}</p>${adm?pdTableroV([],adm):''}`):`<section class="scroll">${lista.length?`<table class="table pd-tab"><thead><tr><th>Prioridad</th><th>Pendiente</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${lista.map(fila).join('')}</tbody></table>`
@@ -2266,7 +2269,8 @@ function pdCertBtn(p){if(!esAdmin()||!p||!p.id||(p.edificio&&S.ed&&p.edificio!==
 function pdCertAbrir(){const P=S.per,t=pdNorm(P.abrirCert);P.abrirCert='';const ps=(P.lic&&P.lic.personas)||[];
   const x=ps.find(p=>{const w=pdNorm(p.nombre).split(/\s+/).filter(s=>s.length>2);return w.length&&w.every(s=>t.indexOf(s)>=0)})||ps.find(p=>p.activo)||ps[0];
   if(x)ACT.ceNuevo(x.id);else render()}
-function pendienteV(m){const p=m.p,adm=esAdmin()&&m.editable,nuevo=!p.id,P=S.pend,rubros=P.rubros&&P.rubros.length?P.rubros:PD_RUBROS_DEF;
+const pdAsigTxt=u=>!u?'La persona que elijas recibe un aviso.':S.yo&&u.usuario===S.yo.usuario?'Queda en tu lista.':u.mail?'Le llega un mail y un aviso al celular si lo tiene activado.':'No tiene mail cargado: solo le llega el aviso al celular, si lo tiene activado.';
+function pendienteV(m){const pers=((S.pend.edificios||[]).find(e=>e.id===m.edificio)||{}).personas||[];const p=m.p,adm=esAdmin()&&m.editable,nuevo=!p.id,P=S.pend,rubros=P.rubros&&P.rubros.length?P.rubros:PD_RUBROS_DEF;
   const eds=(S.misEdificios||[]).filter(e=>e.activo!==false);
   const aptos=(m.edificio===(S.ed&&S.ed.id)?S.usuarios:[]).map(u=>u.usuario);
   const provs=(m.edificio===(S.ed&&S.ed.id)?S.proveedores:[]).map(x=>x.proveedor).filter(Boolean);
@@ -2275,13 +2279,14 @@ function pendienteV(m){const p=m.p,adm=esAdmin()&&m.editable,nuevo=!p.id,P=S.pen
   return`<div class="backdrop"><div class="dialog" style="width:min(780px,100%)">
     <div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">${nuevo?'Nuevo pendiente':'Pendiente Nº '+p.numero}${P.todos&&!nuevo?' · '+esc(p.edNombre||''):''}</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>
     ${adm?`<div class="grid2">
-      ${nuevo&&P.todos&&eds.length>1?`<div class="field full"><label for="pd_ed">Edificio</label>${sel('pd_ed',eds.map(e=>[e.id,e.nombre]),m.edificio)}</div>`:''}
+      ${nuevo&&P.todos&&eds.length>1?`<div class="field full"><label for="pd_ed">Edificio</label>${sel('pd_ed',eds.map(e=>[e.id,e.nombre]),m.edificio).replace('<select ','<select data-chg="pdEdForm" ')}</div>`:''}
       <div class="field full"><label for="pd_tit">Qué hay que hacer</label><input id="pd_tit" class="input" maxlength="160" value="${esc(p.titulo||'')}" placeholder="ej. Cambiar la bomba de agua del tanque"></div>
       <div class="field full"><label for="pd_det">Detalle</label><textarea id="pd_det" class="input" rows="3" maxlength="3000" style="resize:vertical" placeholder="Lo que haga falta saber: qué pasó, qué se pidió, a quién se llamó...">${esc(p.detalle||'')}</textarea></div>
       <div class="field"><label for="pd_rub">Rubro</label>${sel('pd_rub',rubros.map(r=>[r,r]),p.rubro||'Mantenimiento')}</div>
       <div class="field"><label for="pd_pri">Prioridad</label>${sel('pd_pri',PD_PRIO,p.prioridad||'media')}</div>
       <div class="field"><label for="pd_ven">Vence</label><input id="pd_ven" class="input" type="date" value="${esc(p.vence||'')}"></div>
       <div class="field"><label for="pd_av">Avisar por mail desde</label><select id="pd_av" class="input">${[0,1,2,3,5,7,10,15].map(n=>`<option value="${n}" ${+(p.aviso==null?2:p.aviso)===n?'selected':''}>${n?pl(n,'día','días')+' antes':'el mismo día'}</option>`).join('')}</select></div>
+      ${pers.length||p.asignado?`<div class="field"><label for="pd_asig">Derivar a</label><select id="pd_asig" class="input" data-chg="pdAsig"><option value="">Nadie del equipo</option>${pers.map(u=>`<option value="${esc(u.usuario)}" ${p.asignado===u.usuario?'selected':''}>${esc(u.nombre)}${u.soloVe?' (solo puede ver)':''}</option>`).join('')}${p.asignado&&!pers.some(u=>u.usuario===p.asignado)?`<option value="${esc(p.asignado)}" selected>${esc(p.responsable||p.asignado)} (ya no tiene acceso)</option>`:''}</select><div class="sub" id="pd_asig_h">${pdAsigTxt(pers.find(u=>u.usuario===p.asignado))}</div></div>`:''}
       <div class="field"><label for="pd_res">Responsable</label><input id="pd_res" class="input" maxlength="80" value="${esc(p.responsable||'')}" placeholder="ej. Administración, el portero, la comisión"></div>
       <div class="field"><label for="pd_est">Estado</label>${sel('pd_est',PD_EST,p.estado||'abierto')}</div>
       <div class="field"><label for="pd_prov">Proveedor (opcional)</label><input id="pd_prov" class="input" maxlength="80" list="pd_provs" value="${esc(p.proveedor||'')}" placeholder="ej. TK Elevadores"><datalist id="pd_provs">${provs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
@@ -2298,7 +2303,8 @@ function pendienteV(m){const p=m.p,adm=esAdmin()&&m.editable,nuevo=!p.id,P=S.pen
     <p class="err">${esc(m.error||'')}</p>
     <div class="dialog-actions">${adm&&!nuevo?'<button class="btn btn-ghost" data-act="pdEliminar" style="margin-right:auto">Eliminar</button>':''}<button class="btn btn-secondary" data-act="cerrar">${adm?'Cancelar':'Cerrar'}</button>${adm?`<button class="btn btn-primary" data-act="pdGuardar" ${m.guardando?'disabled':''}>${m.guardando?'Guardando...':nuevo?'Crear':'Guardar'}</button>`:''}</div></div></div>`}
 function leerPd(m){const g=id=>{const e=document.getElementById(id);return e?e.value:''};
-  return Object.assign({},m.p,{titulo:g('pd_tit').trim(),detalle:g('pd_det'),rubro:g('pd_rub'),prioridad:g('pd_pri'),vence:g('pd_ven'),aviso:+g('pd_av')||0,
+  const as=document.getElementById('pd_asig');
+  return Object.assign({},m.p,{asignado:as?as.value:undefined,titulo:g('pd_tit').trim(),detalle:g('pd_det'),rubro:g('pd_rub'),prioridad:g('pd_pri'),vence:g('pd_ven'),aviso:+g('pd_av')||0,
     responsable:g('pd_res').trim(),estado:g('pd_est')||m.p.estado||'abierto',proveedor:g('pd_prov').trim(),apto:g('pd_apto').trim()})}
 function pdAbrir(key){const P=S.pend,[ed,id]=String(key).split('|'),p=(P.lista||[]).find(x=>x.edificio===ed&&x.id===id);if(!p)return;
   S.modal={tipo:'pendiente',p:JSON.parse(JSON.stringify(p)),edificio:ed,editable:esAdmin(),puedeNota:esAdmin()||!!(S.yo&&S.yo.comision)};render()}
@@ -2607,6 +2613,7 @@ function formFactura(m){
       <div class="field c2"><label for="n_rec">Recibida</label><input id="n_rec" class="input" type="date" max="${hoyIso()}" value="${esc(d.recibida)}"></div>
       <div class="field c2"><label for="n_vence">${sf?'Pagar antes de':'Vence'}</label><input id="n_vence" class="input${sug('vence')}" type="date" value="${esc(d.vence)}"></div>
       <div class="field c6"><label for="n_det">Detalle</label><input id="n_det" class="input${sug('detalle')}" value="${esc(d.detalle)}" placeholder="ej. Mantenimiento de ascensor setiembre"></div>
+      <div class="field c3"><label for="n_cant">Consumo (gas, combustible, agua o luz)</label><div class="row" style="flex-wrap:nowrap;gap:4px"><input id="n_cant" class="input num r${sug('cantidad')}" style="min-width:0" inputmode="decimal" placeholder="Opcional, ej. 412,5" value="${+d.cantidad>0?esc(String(d.cantidad).replace('.',',')):''}"><select id="n_med" class="input${sug('medida')}" style="width:92px;flex:none" aria-label="Medida del consumo">${Object.entries(CO_MED).map(([k,l])=>`<option value="${k}" ${d.medida===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
       ${sf?`<div class="field c6"><label for="n_motivo">Motivo: por qué no hay factura (obligatorio)</label><textarea id="n_motivo" class="input" rows="3" maxlength="500" style="resize:vertical" placeholder="ej. Arreglo urgente de la bomba de agua un domingo; el técnico no emite factura.">${esc(d.motivo)}</textarea></div>`:''}
     </div>
     <p id="n_err" class="err"></p>
@@ -2780,7 +2787,7 @@ function barChart(data,o){o=o||{};
   let g='';
   for(let i=0;i<=nt;i++){const v=paso*i,yy=y(v).toFixed(1);
     g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${i?'var(--div)':'color-mix(in srgb,var(--text) 45%,transparent)'}" stroke-width="1"${i?' stroke-dasharray="2 4"':''}/>`;
-    g+=`<text x="${L-10}" y="${(+yy+4).toFixed(1)}" text-anchor="end" class="ax">${i?(o.mon==='USD'?'USD ':'$ ')+fmtCorto(v):'0'}</text>`}
+    g+=`<text x="${L-10}" y="${(+yy+4).toFixed(1)}" text-anchor="end" class="ax">${i?(o.pre!=null?o.pre:o.mon==='USD'?'USD ':'$ ')+(paso<1?v.toLocaleString('es-UY',{maximumFractionDigits:2}):fmtCorto(v)):'0'}</text>`}
   const pasoLab=Math.ceil(n/(o.maxLab||16));
   data.forEach((d,i)=>{const x0=L+bw*i,x=x0+(bw-w)/2,h1=Math.max(0,(d.v||0)/top*ih),h2=Math.max(0,(d.v2||0)/top*ih);
     let bar='';
@@ -2979,6 +2986,52 @@ function vivoV(){const d=S.vivo;if(!d&&!S.vivoCargando&&!S.vivoErr)setTimeout(vi
 (function(){const st=document.createElement('style');st.textContent='.vivo-pt{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 color-mix(in srgb,var(--verde) 60%,transparent);animation:vivoPulso 1.6s infinite}.vivo-pt.sm{width:9px;height:9px;margin-right:4px;vertical-align:1px}@keyframes vivoPulso{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verde) 55%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}.vivo-ley{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}.vivo-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;align-items:start}.vivo-adm{border-top:1px solid var(--div);padding:10px 0}.vivo-adm summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;list-style:none}.vivo-adm summary::-webkit-details-marker{display:none}.vivo-adm summary:before{content:"▸";color:var(--muted)}.vivo-adm[open] summary:before{content:"▾"}.vivo-adm table{margin-top:8px}';document.head.appendChild(st)})();
 // Recordar qué administradores están abiertos (la pantalla se vuelve a dibujar cada 5 segundos).
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('vivo-adm')){S.vivoAbre=S.vivoAbre||{};S.vivoAbre[t.dataset.adm]=t.open}},true);
+// Dólar, UI y UR de cada día (CotizDia.gs, v104). Es la misma para todos los edificios.
+function cdCargar(){const X=S.cd||(S.cd={});X.carg=true;X.error='';api('cotizDia',S.token).then(r=>{X.d=r;X.carg=false;if(S.vista==='cotizacion'&&!S.modal)render()}).catch(e=>{X.carg=false;X.error=msgErr(e);if(S.vista==='cotizacion'&&!S.modal)render()})}
+const cdN=(n,d)=>n?'$ '+Number(n).toLocaleString('es-UY',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function cdStatsV(){const X=S.cd||{},l=(X.d&&X.d.dias)||[],u=l.find(x=>x.ui),r=l.find(x=>x.ur);
+  return`<div class="stat"><div class="muted small">Unidad Indexada (UI)</div><div class="v">${u?cdN(u.ui,4):'—'}</div><div class="muted small">${u?'del '+fechaUy(u.fecha)+' · cambia todos los días':'todavía sin dato'}</div></div>
+    <div class="stat"><div class="muted small">Unidad Reajustable (UR)</div><div class="v">${r?cdN(r.ur,2):'—'}</div><div class="muted small">${r?'de '+mesLabel(r.fecha.slice(0,7)).toLowerCase()+' · cambia una vez por mes':'todavía sin dato'}</div></div>`}
+function cdV(){const X=S.cd||{};if(!X.d&&!X.carg&&!X.error)setTimeout(cdCargar,0);
+  const l=(X.d&&X.d.dias)||[],ver=X.todos?l:l.slice(0,10);
+  return`<section class="stack-sm"><h2 style="margin:0">Día por día</h2><p class="small muted" style="margin:0">Se guarda sola todos los días. El dólar es la última lectura del BROU de ese día. Fuente de la UI y la UR: <a href="https://datosuruguay.com/ui" target="_blank" rel="noopener">datosUruguay.com</a>, con datos del BCU y del INE.</p>
+  ${X.error?`<p class="err">${esc(X.error)}</p><div><button class="btn btn-secondary" data-act="cdRef">Reintentar</button></div>`:!X.d?'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>':!l.length?'<p class="muted">Todavía no hay días guardados. El primero se guarda dentro de la próxima hora.</p>':`<div class="scroll"><table class="table" id="cd_t" style="min-width:560px"><thead><tr><th>Día</th><th class="r">Dólar compra</th><th class="r">Dólar venta</th><th class="r">UI</th><th class="r">UR</th></tr></thead><tbody>
+  ${ver.map(x=>`<tr><td class="nw" style="font-weight:600">${fechaUy(x.fecha)}</td><td class="r num">${cdN(x.compra,2)}</td><td class="r num">${cdN(x.venta,2)}</td><td class="r num">${cdN(x.ui,4)}</td><td class="r num">${cdN(x.ur,2)}</td></tr>`).join('')}</tbody></table></div>${l.length>10?`<div><button class="btn btn-ghost small" data-act="cdTodos">${X.todos?'Ver solo los últimos 10':'Ver los últimos '+l.length+' días'}</button></div>`:''}`}</section>`}
+// ---------- Consumos (v104): m³ de gas, litros de combustible... para separar la suba del precio de la suba del consumo ----------
+const CO_MED={m3:'m³',litros:'litros',kg:'kg',kwh:'kWh'},CO_CAT=['Calefacción','Agua','Luz áreas comunes'];
+const coNum=n=>Number(n).toLocaleString('es-UY',{maximumFractionDigits:2}),coUno=m=>m==='litros'?'litro':CO_MED[m];
+const coCant=(n,m)=>coNum(n)+' '+(m==='litros'&&+n===1?'litro':CO_MED[m]);
+function coLeerNum(v){v=String(v||'').trim().replace(/\s/g,'');if(!v)return'';if(!/^\d{1,3}(\.\d{3})*(,\d+)?$|^\d+([.,]\d+)?$/.test(v))return null;const n=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v)?+v.replace(/\./g,'').replace(',','.'):+v.replace(',','.');return n>0?n:null}
+function coProvs(){const m={};S.facturas.forEach(f=>{const k=sinTilde(String(f.proveedor||'').trim()).toLowerCase();if(!k)return;const x=m[k]||(m[k]={k,nom:f.proveedor,n:0,cat:false,l:[]});x.l.push(f);if(+f.cantidad>0)x.n++;if(CO_CAT.includes(f.categoria))x.cat=true});
+  return Object.values(m).filter(x=>x.n||x.cat).sort((a,b)=>b.n-a.n||a.nom.localeCompare(b.nom))}
+// Meses con consumo cargado, del más viejo al más nuevo: [{ mes, q, t, p }] (p: precio promedio por unidad, con todo lo que trae la factura).
+function coMeses(l,med){const m={};l.filter(f=>+f.cantidad>0&&f.medida===med&&+f.monto>0).forEach(f=>{const k=mesDe(f),x=m[k]||(m[k]={mes:k,q:0,t:0});x.q+=+f.cantidad;x.t+=enPesos([f])});
+  return Object.values(m).map(x=>Object.assign(x,{p:x.t/x.q})).sort((a,b)=>a.mes.localeCompare(b.mes))}
+// Reparte la diferencia: lo que cambió por consumir distinto (al precio de antes) y lo que cambió por el precio (sobre lo consumido ahora). Suma exacto.
+function coDif(a,b){const cons=Math.round((b.q-a.q)*a.p),tot=Math.round(b.t)-Math.round(a.t);return{tot,cons,prec:tot-cons,pq:(b.q/a.q-1)*100,pp:(b.p/a.p-1)*100}}
+function coFrase(a,b,med){const d=coDif(a,b),pc=n=>coNum(Math.abs(Math.round(n*10)/10))+' %',mov=(n,t)=>Math.abs(n)<.05?t+' quedó igual':t+(n>0?' subió ':' bajó ')+pc(n),fir=n=>(n<0?'−':n>0?'+':'')+money(Math.abs(n));
+  return`<div class="pr-card stack-sm"><div class="small muted">${mesLabel(b.mes)} comparado con ${mesLabel(a.mes).toLowerCase()}</div>
+    <div style="font-size:19px;font-weight:700">${d.tot===0?'Se pagó lo mismo':'Se pagó '+money(Math.abs(d.tot))+(d.tot>0?' más':' menos')}</div>
+    <div>${mov(d.pq,'El consumo')} y ${mov(d.pp,'el precio por '+coUno(med))}.</div>
+    <div class="row small" style="gap:16px"><span>Por el precio: <b class="num">${fir(d.prec)}</b></span><span>Por el consumo: <b class="num">${fir(d.cons)}</b></span></div></div>`}
+function consumosV(){const X=S.co||(S.co={}),P=coProvs(),adm=esAdmin()&&permMod('facturas')==='w',x=P.find(z=>z.k===X.k)||P[0];
+  const cab=`<header class="stack-sm"><div class="kicker">${kicker()}</div><h1>Consumos</h1><p class="muted lead">Cuánto se consumió y a qué precio, para saber si una factura subió porque se gastó más o porque aumentó la tarifa.</p></header>`;
+  if(!x)return`<main class="wrap">${cab}<p class="muted">Todavía no hay facturas de gas, combustible, agua o luz. Al cargar una, completá “Consumo” y aparece acá.</p></main>`;
+  const ms=[...new Set(x.l.filter(f=>+f.cantidad>0).map(f=>f.medida))],med=ms.includes(X.med)?X.med:ms[0]||'m3',M=coMeses(x.l,med),V=M.slice(-13),b=M[M.length-1],a=M[M.length-2],an=b&&M.find(z=>z.mes===(+b.mes.slice(0,4)-1)+b.mes.slice(4));
+  const gr=(k,tit,pre,suf)=>barChart(V.map(z=>{const p=z.mes.split('-');return{v:z[k],lab:MCORTO[+p[1]-1]+(V[0].mes.slice(0,4)!==b.mes.slice(0,4)?' '+p[0].slice(2):''),hi:z===b,tip:`<strong>${mesLabel(z.mes)}</strong><br>${coCant(z.q,med)}<br>$ ${fmt2(z.p)} por ${coUno(med)}<br>Total ${money(Math.round(z.t))}`}}),{titulo:tit,pre,h:230});
+  const F=x.l.slice().sort((p,q)=>mesDe(q).localeCompare(mesDe(p))||String(q.emision).localeCompare(String(p.emision))).slice(0,X.mas?200:13);
+  return`<main class="wrap">${cab}
+  <div class="row noprint" style="gap:12px;align-items:flex-end"><div class="field" style="min-width:220px"><label for="co_p">Proveedor</label><select id="co_p" class="input" data-chg="coProv">${P.map(z=>`<option value="${esc(z.k)}" ${z===x?'selected':''}>${esc(z.nom)}${z.n?'':' (sin consumo cargado)'}</option>`).join('')}</select></div>
+    ${ms.length>1?`<div class="seg" role="group" aria-label="Medida">${ms.map(z=>`<button class="${z===med?'on':''}" data-act="coMed" data-id="${z}">${CO_MED[z]}</button>`).join('')}</div>`:''}</div>
+  ${X.msg?`<div class="aviso" role="status">${esc(X.msg)}</div>`:''}
+  ${b&&a?`<section class="row" style="gap:14px;align-items:stretch" id="co_cmp">${coFrase(a,b,med)}${an&&an!==a?coFrase(an,b,med):''}</section>`:`<div class="aviso">${b?'Con un mes más cargado vas a ver la comparación.':'Cargá lo consumido en cada factura, en la tabla de abajo, para ver las gráficas.'}</div>`}
+  ${b?`<section class="stack-sm"><h3>Consumo por mes, en ${CO_MED[med]}</h3>${gr('q','Consumo por mes en '+CO_MED[med],'')}</section>
+  <section class="stack-sm"><h3>Precio promedio por ${coUno(med)}</h3><p class="small muted" style="margin:0">El total de la factura dividido lo consumido: incluye cargo fijo e impuestos.</p>${gr('p','Precio promedio por '+coUno(med),'$ ')}</section>`:''}
+  <section class="stack-sm"><h3>Facturas de ${esc(x.nom)}</h3><div class="scroll"><table class="table" id="co_t" style="min-width:680px"><thead><tr><th>Mes</th><th>Factura</th><th class="r">Total</th><th>Consumo</th><th class="r">Precio por unidad</th></tr></thead><tbody>
+  ${F.map(f=>{const q=+f.cantidad>0;return`<tr><td class="nw" style="font-weight:600">${mesLabel(mesDe(f))}</td><td class="small">${f.numero?'Nº '+esc(f.numero):'—'}</td><td class="r num nw">${money(f.monto,f.moneda)}</td>
+    <td class="nw">${adm?`<input id="co_q_${esc(f.id)}" class="input num r" style="width:110px;display:inline-block" inputmode="decimal" placeholder="Sin dato" value="${q?esc(String(f.cantidad).replace('.',',')):''}" aria-label="Consumo de ${mesLabel(mesDe(f))}"> <select id="co_m_${esc(f.id)}" class="input" style="width:auto;display:inline-block" aria-label="Medida">${Object.entries(CO_MED).map(([k,l])=>`<option value="${k}" ${(f.medida||med)===k?'selected':''}>${l}</option>`).join('')}</select> <button class="btn btn-ghost small" data-act="coOk" data-id="${esc(f.id)}" ${X.g?'disabled':''}>${X.g===f.id?'Guardando...':'Guardar'}</button>`:q?coCant(f.cantidad,f.medida):'<span class="muted">Sin dato</span>'}</td>
+    <td class="r num nw">${q&&+f.monto>0?money0Dec(f.monto/f.cantidad,f.moneda):'<span class="muted">—</span>'}</td></tr>`}).join('')}</tbody></table></div>${x.l.length>13&&!X.mas?`<div><button class="btn btn-ghost small" data-act="coMas">Ver todas las facturas</button></div>`:''}${X.err?`<p class="err">${esc(X.err)}</p>`:''}</section></main>`}
+const money0Dec=(n,m)=>(m==='USD'?'USD ':'$ ')+fmt2(n);
 function cargarMovCot(){api('movimientosCotizacion',S.token).then(r=>{S.movCot=r||{};if(S.vista==='cotizacion'&&!S.modal)render()}).catch(()=>{})}
 
 function cuentaV(mon,meses){
@@ -3034,14 +3087,17 @@ function cotizacionV(){
     :x.row.fuente==='manual'?'<span class="tag tag-outline">Manual</span>':'<span class="tag tag-accent">BROU automática</span>';
   const sinDatoConUsd=filas.filter(x=>!x.row&&x.usd.length);
   return`<main class="wrap">
-  <header class="stack-sm"><div class="kicker">Cuentas del edificio en el BROU</div><h1>Cotización del dólar</h1>
-    <p class="muted lead">El día 1 de cada mes se guarda automáticamente la cotización del dólar billete del BROU de ese día (compra y venta) como la cotización del mes; si ese día no se pudo leer, se reintenta el día 2. Con la venta de cada mes se pasan a pesos las facturas en dólares de ese mes en los totales. La cotización es la misma para todos los edificios: los meses sin dato los carga a mano ${adm?'el superadministrador acá abajo':'el superadministrador'}; una cotización cargada a mano no la pisa la automática. La automática no se puede modificar, y la manual tampoco una vez que el mes tiene facturas o pagos (en cualquier edificio): así no cambian los totales de lo ya cargado.</p></header>
+  <header class="stack-sm"><div class="kicker">Cuentas del edificio en el BROU</div><h1>Cotizaciones</h1>
+    <p class="muted lead">Dólar, UI y UR de cada día. Para los totales en pesos se usa la cotización del dólar guardada para cada mes: el día 1 de cada mes se guarda automáticamente la cotización del dólar billete del BROU de ese día (compra y venta) como la cotización del mes; si ese día no se pudo leer, se reintenta el día 2. Con la venta de cada mes se pasan a pesos las facturas en dólares de ese mes en los totales. La cotización es la misma para todos los edificios: los meses sin dato los carga a mano ${adm?'el superadministrador acá abajo':'el superadministrador'}; una cotización cargada a mano no la pisa la automática. La automática no se puede modificar, y la manual tampoco una vez que el mes tiene facturas o pagos (en cualquier edificio): así no cambian los totales de lo ya cargado.</p></header>
   ${periodoV()}
   <section class="stats">
     <div class="stat"><div class="muted small">BROU hoy · dólar billete</div><div class="v">${S.tc?'$ '+fmt2(S.tc.venta):'—'}</div><div class="muted small">${S.tc?'Venta · compra $ '+fmt2(S.tc.compra)+(S.tc.fuente==='BROU'?'':' (última leída, del '+fd(S.tc.fecha)+')'):'No pude leer la cotización'}</div></div>
+    ${cdStatsV()}
     <div class="stat"><div class="muted small">Meses con cotización</div><div class="v">${conDato.length} de ${meses.length}</div><div class="muted small">en ${esc(r.titulo.toLowerCase())}</div></div>
     <div class="stat"><div class="muted small">Promedio de venta</div><div class="v">${prom?'$ '+fmt2(prom):'—'}</div><div class="muted small">de los meses con dato</div></div>
   </section>
+  ${cdV()}
+  <h2 style="margin:0">Dólar del mes</h2>
   ${sinDatoConUsd.length?`<div class="aviso warn">Hay facturas en dólares en meses sin cotización guardada (${sinDatoConUsd.map(x=>mesLabel(x.k).toLowerCase()).join(', ')}). Se están calculando con la del mes guardado más cercano.</div>`:''}
   ${conDato.length?`<section class="stack" style="gap:15px"><h3>Venta por mes</h3>${barChart(data,{prom,maxLab:cinco?5:12,titulo:'Cotización de venta por mes'})}</section>`:sinDatosV('cotizaciones guardadas',S.cotiz.filter(x=>+x.venta>0).map(x=>x.mes))}
   <section class="scroll"><table class="table" style="min-width:880px">
@@ -3270,7 +3326,7 @@ function render(){if(window.__EDA_BLOQ)return edaBloqueo();
   else if(VCW&&!S.yo)h=vcFinV();
   else if(!S.yo)h=loginV()+(S.modal&&(S.modal.tipo==='instalar'||S.modal.tipo==='recuperar'||S.modal.tipo==='sso'||S.modal.tipo==='gelegir'||S.modal.tipo==='mfa')?modalV():'');
   else{const c=calc();if(S.vista!=='proveedor'&&!tabsPermitidas().some(t=>t[0]===S.vista))S.vista=vistaInicio();
-    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='fondo'?fondoV():S.vista==='informe'?informeV(c):S.vista==='encuestas'?encuestasV():S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='procesos'?procesosV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?'<main class="wrap">'+contactosV()+'</main>':S.vista==='miplata'?'<main class="wrap">'+miPlataV()+'</main>':S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?'<main class="wrap stack">'+miEmpresaV()+'</main>':S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
+    const cuerpo=S.vista==='general'?generalV():S.vista==='cobrar'?cobrarV():S.vista==='fondo'?fondoV():S.vista==='informe'?informeV(c):S.vista==='encuestas'?encuestasV():S.vista==='apartamentos'?apartamentosV():S.vista==='auditoria'?auditoriaV():S.vista==='totales'?totalesV():S.vista==='saldos'?saldosV():S.vista==='cotizacion'?cotizacionV():S.vista==='consumos'?consumosV():S.vista==='opiniones'?opinionesV():S.vista==='proveedores'?proveedoresV():S.vista==='cierres'?cierresV():S.vista==='edificios'?edificiosV():S.vista==='ayuda'?ayudaV():S.vista==='procesos'?procesosV():S.vista==='idioma'?idiomaV():S.vista==='asambleas'?asambleasV():S.vista==='presupuestos'?presupuestosV():S.vista==='personal'?personalV():S.vista==='contactos'?'<main class="wrap">'+contactosV()+'</main>':S.vista==='miplata'?'<main class="wrap">'+miPlataV()+'</main>':S.vista==='documentos'?documentosV():S.vista==='vencimientos'?vencimientosV():S.vista==='pendientes'?pendientesV():S.vista==='amenities'?amenitiesV():S.vista==='planos'?planosV():S.vista==='gastos'?gastosV():S.vista==='comunicados'?comunicadosV():S.vista==='reclamos'?reclamosV():S.vista==='paquetes'?paquetesV():S.vista==='visitas'?visitasV():S.vista==='porteria'?porteriaV():S.vista==='facturacion'?facturacionV():S.vista==='reservas'?reservasV():S.vista==='importar'?importarV():S.vista==='referidos'?referidosV():S.vista==='reparto'?repartoV():S.vista==='vivo'?vivoV():S.vista==='miempresa'?'<main class="wrap stack">'+miEmpresaV()+'</main>':S.vista==='proveedor'&&S.prov?proveedorV():panelV(c);
     h=navV(c)+facAvisoV()+avisoEmpV()+avisoCmV()+avisoEncV()+(permMod(TAB_MOD[S.vista])==='r'?'<div class="wrap noprint"><div class="aviso">&#128065; Solo lectura: tu administrador te dio permiso para ver esta sección, no para cambiarla.</div></div>':'')+cuerpo+opinionV(S.vista)+modalV()}
   if(VCW&&S.yo&&!S.cargando)h=vcBarraV()+h;
   const foco=focoActual();
@@ -3692,7 +3748,7 @@ function ayudaV(){
 const val=id=>{const e=document.getElementById(id);return e?e.value:''};
 const vacia=()=>({id:'',proveedor:'',categoria:'',numero:'',rut:'',moneda:'UYU',monto:0,mes:hoyIso().slice(0,7),emision:'',recibida:hoyIso(),vence:'',detalle:'',mensual:true,autorizadaPor:'',autorizadaFecha:'',pagadaPor:'',pagadaFecha:'',comprobante:false,archivo:'',sinFactura:false,motivo:''});
 // Lee el formulario de factura / gasto sin factura
-function leerForm(m){return Object.assign({},m.f,{mensual:val('n_mensual')!=='0',proveedor:val('n_prov').trim(),categoria:val('n_cat'),mes:val('n_mes'),numero:val('n_num').trim(),rut:val('n_rut').replace(/\D/g,''),moneda:val('n_mon'),monto:parseMonto(val('n_monto'))||0,emision:val('n_emi'),recibida:val('n_rec'),vence:val('n_vence'),detalle:val('n_det').trim(),motivo:esSF(m.f)?val('n_motivo').trim():(m.f.motivo||'')})}
+function leerForm(m){const cn=coLeerNum(val('n_cant'));return Object.assign({},m.f,{cantidad:cn||'',medida:cn?val('n_med'):'',cantMal:cn===null?1:undefined,mensual:val('n_mensual')!=='0',proveedor:val('n_prov').trim(),categoria:val('n_cat'),mes:val('n_mes'),numero:val('n_num').trim(),rut:val('n_rut').replace(/\D/g,''),moneda:val('n_mon'),monto:parseMonto(val('n_monto'))||0,emision:val('n_emi'),recibida:val('n_rec'),vence:val('n_vence'),detalle:val('n_det').trim(),motivo:esSF(m.f)?val('n_motivo').trim():(m.f.motivo||'')})}
 
 function leerArchivo(file){return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=()=>rej(new Error('No pude leer el archivo.'));rd.readAsDataURL(file)})}
 function analizar(file){
@@ -5362,7 +5418,7 @@ const PROCESOS=[
 {id:'factura',n:'Factura de un proveedor',res:'Desde que llega la factura hasta que queda pagada y con comprobante.',v:'panel',mod:'facturas',para:'lector',
  pasos:[
   {id:'sube',q:'a',n:'Sube la factura',d:'Panel → Nueva factura: el PDF o la foto.',fn:['analizarFactura']},
-  {id:'lee',q:'s',n:'Lee los datos',d:'Proveedor, RUT, número, importe, vencimiento, mes y rubro. Avisa si la factura ya estaba cargada. Si el edificio llegó a su tope de IA del mes, usa la lectura simple de texto o se completa a mano.',fn:['analizarFactura','analizarConClaude_']},
+  {id:'lee',q:'s',n:'Lee los datos',d:'Proveedor, RUT, número, importe, vencimiento, mes y rubro, y lo consumido si es de gas, combustible, agua o luz. Avisa si la factura ya estaba cargada. Si el edificio llegó a su tope de IA del mes, usa la lectura simple de texto o se completa a mano.',fn:['analizarFactura','analizarConClaude_']},
   {id:'una',t:'dec',q:'s',n:'¿Hay una sola factura?',d:'Tiene que ser una sola factura por PDF. También se controla al adjuntar el archivo a un gasto ya cargado.',fn:['comprobantesDetectados_','subirArchivo']},
   {id:'var',q:'s',x:2,k:'3',n:'Pide subirlas de a una',d:'Muestra cuáles encontró y no carga ninguna.',fn:['analizarFactura']},
   {id:'rev',q:'a',k:'3',n:'Revisa y guarda',s:'Queda por autorizar',d:'Corrige lo que haga falta. El archivo se guarda en la carpeta del mes y el proveedor nuevo se da de alta solo. Si el mes está cerrado no se puede: hay que cargarla en un mes abierto o reabrirlo.',fn:['guardarFactura','registrarProveedor_']},
@@ -5371,7 +5427,7 @@ const PROCESOS=[
   {id:'comp',q:'a',k:'6',n:'Marca el comprobante',d:'Indica que el comprobante del pago ya está en la carpeta del mes.',fn:['acc:comprobante']},
   {id:'ok',t:'ok',n:'Factura completa'}],
  fl:['ini>sube','sube>lee','lee>una','una>rev|sí|si','una>var|no|no','var>sube|sube de nuevo|vuelve','rev>aut','aut>pag','pag>comp','comp>ok'],
- hist:[['v98','27/12/2026','En un mes cerrado no se cargan facturas ni pagos.'],['v97','27/12/2026','El control de una sola factura por PDF también corre al adjuntar el archivo a un gasto ya cargado.'],['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama.']]},
+ hist:[['v104','30/12/2026','También lee lo consumido (m³, litros, kWh) de las facturas de gas, combustible, agua y luz.'],['v98','27/12/2026','En un mes cerrado no se cargan facturas ni pagos.'],['v97','27/12/2026','El control de una sola factura por PDF también corre al adjuntar el archivo a un gasto ya cargado.'],['v90','23/12/2026','Qué pasa cuando el edificio llega a su tope de IA del mes.'],['v88','23/12/2026','Primera versión del diagrama.']]},
 {id:'cierre',n:'Cierre de mes',res:'Desde que termina el mes hasta que queda bloqueado, y cómo se reabre para corregir algo.',v:'cierres',mod:'saldos',para:'lector',
  pasos:[
   {id:'rev',q:'a',n:'Revisa el mes',d:'Finanzas → Cierres. Tienen que estar todos los gastos cargados, la liquidación emitida y el saldo del banco del día 1 del mes siguiente. El sistema muestra lo que falta.'},
@@ -5947,6 +6003,16 @@ function empRespV(r){if(!r)return'';const X=S.emp,B=X.rb||(X.rb={ed:'',q:'',falt
     ${B.error?`<p class="err">${esc(B.error)}</p>`:''}${B.ok?`<div class="aviso">${B.ok}</div>`:''}
     ${B.d?(B.d.lista.length?`<div class="scroll"><table class="table" style="min-width:600px"><thead><tr><th>Archivo</th><th class="r">Tamaño</th><th>Original</th><th></th></tr></thead><tbody>${B.d.lista.map(f=>`<tr><td>${esc(f.nombre)}</td><td class="r nw">${empTam(f.bytes)}</td><td class="nw">${f.falta?'No está desde el '+empF(f.falta):'<span class="muted">En su lugar</span>'}</td><td class="r nw">${/^https:/.test(f.url)?`<a class="btn btn-ghost small" href="${esc(f.url)}" target="_blank" rel="noopener">Ver la copia</a>`:''}${f.falta?`<button class="btn btn-ghost small" data-act="empRespRec" data-id="${esc(f.id)}" ${B.rec?'disabled':''}>${B.rec===f.id?'Recuperando...':'Recuperar'}</button>`:''}</td></tr>`).join('')}</tbody></table></div>${B.d.total>B.d.lista.length?`<p class="small muted">Se muestran ${B.d.lista.length} de ${B.d.total}. Escribí parte del nombre para achicar la lista.</p>`:''}`:`<p class="muted">${B.falta?'No hay archivos borrados ni reemplazados':'No hay copias'}${B.q?' con ese nombre':''} en ese edificio.</p>`):''}</section>`}
 function empRespBuscar(ok){const B=S.emp.rb;B.carg=true;B.error='';B.ok=ok||'';render();return api('respaldoBuscar',S.token,B.ed,B.q,B.falta).then(d=>{B.d=d}).catch(e=>{B.d=null;B.error=msgErr(e)}).then(()=>{B.carg=false;B.rec='';render()})}
+// AssemblyAI y Amazon SES (Servicios.gs, v104)
+const SV_COL=['#229a48','#f2c200','#f5923e','#c62828'];
+function empSrvV(v,tarj){if(!v)return'';const a=v.assemblyai,s=v.ses,cant=z=>Number(z.mesCant||0).toLocaleString('es-UY',{maximumFractionDigits:1})+' '+(z.mesCant===1?z.uno:z.varios);
+  const as=!a.activo?`<div style="font-size:20px;font-weight:700">Sin fondos cargados</div><p class="small muted" style="margin:0">Cuando cargues crédito en AssemblyAI, anotalo acá y la app te dice cuánto queda.</p>`
+    :`<div style="font-size:28px;font-weight:800">${empN(a.saldo)}</div><div class="muted small">fondos calculados de ${empN(a.cargado)} cargados</div>${a.nivel?`<div><span style="background:${SV_COL[a.nivel]};color:${a.nivel===3?'#fff':'#1c1c1c'};padding:2px 8px;border-radius:3px;font-weight:700">${a.saldo<=0?'Sin fondos':a.dias!=null?'Alcanza para unos '+pl(a.dias,'día','días'):'Quedan pocos fondos'}</span></div>`:a.dias!=null?`<div class="small">Alcanza para unos ${pl(a.dias,'día','días')} al ritmo actual</div>`:''}`;
+  const se=`<div style="font-size:28px;font-weight:800">${s.mesUsd>0&&s.mesUsd<.01?'menos de US$ 0,01':empN(s.mesUsd)}</div><div class="muted small">este mes${s.pct!=null?` · ${s.pct} % del presupuesto de ${empN(s.tope)}`:''}</div>${s.pct!=null?`<div style="height:8px;background:var(--div);border-radius:2px;overflow:hidden"><div style="height:100%;width:${Math.min(100,s.pct)}%;background:${SV_COL[s.nivel]}"></div></div>`:''}`;
+  return tarj('AssemblyAI · audio',as+`<p style="margin:6px 0 0">Este mes: <b>${empN(a.mesUsd)}</b> · ${cant(a)}</p><div><button class="btn btn-ghost small" style="padding-left:0" data-act="empSrvPago">Anotar una carga</button></div>`,SV_COL[a.nivel])+tarj('Amazon SES · mails',se+`<p style="margin:6px 0 0">${cant(s)} enviados este mes</p>`,SV_COL[s.nivel])}
+function empSrvCfgV(v){if(!v)return'';const c=v.cfg,i=(id,l,x)=>`<div class="field" style="flex:1;min-width:190px;max-width:260px"><label for="${id}">${l}</label><input id="${id}" class="input num" inputmode="decimal" value="${esc(String(x).replace('.',','))}"></div>`;
+  return`<section class="stack-sm"><h2 style="margin:0">Avisos de AssemblyAI y Amazon SES</h2><p class="small muted" style="margin:0">AssemblyAI se paga por adelantado: te avisa por mail y al celular cuando alcanza para 30, 15 y 7 días. Amazon SES cobra a fin de mes lo que se usó: te avisa al llegar al 80 % y al 100 % del presupuesto. Los importes los calcula la app con los precios de lista.</p>
+  <div class="row" style="gap:12px;align-items:flex-end">${i('sv_r','AssemblyAI: crédito de regalo (US$)',c.regalo)}${i('sv_m','AssemblyAI: avisar también si quedan (US$)',c.minimo)}${i('sv_t','Amazon SES: presupuesto del mes (US$)',c.tope)}<button class="btn btn-secondary" data-act="empSrvOk">Guardar</button></div></section>`}
 function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(()=>miEmpCargar(false),0);
   const cab=`<header class="stack-sm"><div class="kicker">Sistema · solo superusuario</div><h1>Mi empresa</h1>
     <p class="muted small" style="margin:0">${d?'Actualizado '+esc(d.actualizado)+(d.semanal?' · resumen por mail y al celular los lunes a las 8':''):'Cargando...'}
@@ -5977,7 +6043,7 @@ function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.err
       <td class="r" style="white-space:nowrap">${v.estado!=='hecho'?`<button class="btn btn-ghost small" data-act="empVencHecho" data-id="${esc(v.id)}">${v.repite?'Hecho → próximo':'Hecho'}</button>`:''}<button class="btn btn-ghost small" data-act="empVencEd" data-id="${esc(v.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>`;
   const pForm=pf?`<div class="stack-sm" style="padding:12px;border:1px solid var(--div);border-radius:6px"><div class="grid2">
       <div class="field"><label for="ep_f">Fecha</label><input id="ep_f" class="input" type="date" value="${esc(pf.fecha||hoyIso())}"></div>
-      <div class="field"><label for="ep_p">Proveedor</label><input id="ep_p" class="input" maxlength="80" list="ep_pl" value="${esc(pf.proveedor||'')}"><datalist id="ep_pl">${['Anthropic (Claude)','Twilio','Cloudflare','Google Workspace','Antel','DNPI','DGI','BPS','Mercado Pago'].map(x=>`<option value="${x}">`).join('')}</datalist></div>
+      <div class="field"><label for="ep_p">Proveedor</label><input id="ep_p" class="input" maxlength="80" list="ep_pl" value="${esc(pf.proveedor||'')}"><datalist id="ep_pl">${['Anthropic (Claude)','Twilio','AssemblyAI','Amazon SES (AWS)','Cloudflare','Google Workspace','Antel','DNPI','DGI','BPS','Mercado Pago'].map(x=>`<option value="${x}">`).join('')}</datalist></div>
       <div class="field" style="grid-column:1/-1"><label for="ep_c">Concepto</label><input id="ep_c" class="input" maxlength="160" value="${esc(pf.concepto||'')}"></div>
       <div class="field"><label for="ep_m">Monto</label><input id="ep_m" class="input" inputmode="decimal" value="${esc(pf.monto!=null?String(pf.monto):'')}"></div>
       <div class="field"><label for="ep_mo">Moneda</label><select id="ep_mo" class="input">${['USD','UYU','EUR'].map(m=>`<option ${pf.moneda===m?'selected':''}>${m}</option>`).join('')}</select></div>
@@ -5989,7 +6055,7 @@ function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.err
     <div class="scroll"><table class="table" style="min-width:640px"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Concepto</th><th class="r">Monto</th><th></th></tr></thead><tbody>
     ${(d.pagos||[]).length?d.pagos.map(p=>`<tr><td>${empF(p.fecha)}</td><td>${esc(p.proveedor)}</td><td>${esc(p.concepto)}${p.comprobante?` · <a href="${esc(p.comprobante)}" target="_blank" rel="noopener">comprobante</a>`:''}${p.nota?`<div class="sub">${esc(p.nota)}</div>`:''}</td><td class="r">${empN(p.monto,p.moneda)}</td>
       <td class="r"><button class="btn btn-ghost small" data-act="empPagoEd" data-id="${esc(p.id)}">Editar</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">Todavía no hay pagos cargados.</td></tr>'}</tbody></table></div></section>`;
-  return cab+`<div class="row" style="gap:14px;flex-wrap:wrap;align-items:stretch">${tarj('Twilio · WhatsApp',tw,'#25d366')}${tarj('Claude · IA',cl,'#d97757')}</div>`+venc+empRespV(d.resp)+empIaV(d.ia)+pagos}
+  return cab+`<div class="row" style="gap:14px;flex-wrap:wrap;align-items:stretch">${tarj('Twilio · WhatsApp',tw,'#25d366')}${tarj('Claude · IA',cl,'#d97757')}${empSrvV(d.serv,tarj)}</div>`+empSrvCfgV(d.serv)+venc+empRespV(d.resp)+empIaV(d.ia)+pagos}
 // ---------- Ver como (v82): soporte del superusuario, solo lectura ----------
 // El superusuario elige una copropiedad y a quién mirar; se abre una ventana aparte con una sesión de solo lectura (30 min).
 // El servidor rechaza todo lo que cambia datos (VerComo.gs); acá además se cortan esas llamadas antes de salir.
@@ -7462,7 +7528,16 @@ const ACT={
   edPrevMapa:()=>{const m=S.modal;if(!m)return;m.dirPrev=val('ee_dir').trim();m.ubic={pais:val('ee_pais')||'UY',depto:val('ee_depto'),barrio:val('ee_barrio'),municipio:val('ee_municipio'),ccz:val('ee_ccz')};render()},
   edMapa:()=>{const ed=S.ed||{};if(ed.direccion){S.modal={tipo:'contacto',titulo:ed.nombre,c:{direccion:ed.direccion},editable:false};render()}},
   pdRecargar:()=>cargarPendientes(),
-  pdAlcance:k=>{S.pend.ed='';S.pend.msg='';cargarPendientes(k==='todos')},
+  cdRef:()=>{S.cd=null;render()},
+  cdTodos:()=>{S.cd.todos=!S.cd.todos;render()},
+  coMed:k=>{S.co.med=k;render()},
+  coMas:()=>{S.co.mas=true;render()},
+  coOk:id=>{const X=S.co,q=coLeerNum(val('co_q_'+id)),m=val('co_m_'+id);X.msg='';X.err='';if(q===null){X.err='El consumo tiene que ser un número mayor que 0, por ejemplo 412,5.';return render()}X.g=id;render();
+    api('guardarConsumo',S.token,id,q,m).then(f=>{const i=S.facturas.findIndex(z=>z.id===f.id);if(i>=0)S.facturas[i]=f;X.g='';X.med=f.medida||X.med;X.msg=f.cantidad?'Guardado: '+coCant(f.cantidad,f.medida)+' en '+mesLabel(mesDe(f)).toLowerCase()+'.':'Se borró el consumo de '+mesLabel(mesDe(f)).toLowerCase()+'.';render()})
+    .catch(e=>{X.g='';if(/SESION/.test(msgErr(e)))return errorServidor(e);X.err=msgErr(e);render()})},
+  empSrvOk:()=>{const X=S.emp;X.error='';X.aviso='';api('empresaSrvGuardar',S.token,{regalo:val('sv_r'),minimo:val('sv_m'),tope:val('sv_t')}).then(r=>{X.d=r;X.aviso='Servicios guardados.';render()}).catch(e=>{X.error=msgErr(e);render()})},
+  empSrvPago:()=>{S.emp.pf={moneda:'USD',proveedor:'AssemblyAI',concepto:'Fondos para pasar audios a texto'};render();setTimeout(()=>{const e=document.getElementById('ep_m');if(e){e.scrollIntoView({block:'center'});e.focus()}},0)},
+  pdAlcance:k=>{S.pend.ed='';S.pend.quien='';S.pend.msg='';cargarPendientes(k==='todos')},
   pdFiltro:k=>{S.pend.filtro=k;render()},
   pdNuevo:()=>{const P=S.pend;S.pend.msg='';S.modal={tipo:'pendiente',p:{estado:'abierto',prioridad:'media',rubro:'Mantenimiento',aviso:2,bitacora:[]},edificio:P.ed||(S.ed&&S.ed.id)||'',editable:true,puedeNota:true};render();setTimeout(()=>{const e=document.getElementById('pd_tit');e&&e.focus()},0)},
   pdVer:k=>{if(S.pend._drag&&Date.now()-S.pend._drag<300)return;pdAbrir(k)},
@@ -7473,7 +7548,7 @@ const ACT={
   pdGuardar:()=>{const m=S.modal;if(!m||m.tipo!=='pendiente'||m.guardando)return;const p=leerPd(m);m.p=p;const es=document.getElementById('pd_ed');if(es)m.edificio=es.value;
     if(p.titulo.length<3){m.error='Escribí qué hay que hacer (al menos 3 letras).';render();return}
     m.guardando=true;m.error='';render();
-    api('guardarPendiente',S.token,m.edificio,p).then(r=>{S.modal=null;pdPoner(r);S.pend.msg=(p.id?'Guardado: ':'Creado: ')+'Nº '+r.numero+' · '+r.titulo+'.';render()})
+    api('guardarPendiente',S.token,m.edificio,p).then(r=>{S.modal=null;pdPoner(r);S.pend.msg=(p.id?'Guardado: ':'Creado: ')+'Nº '+r.numero+' · '+r.titulo+'.'+(r.avisado===true?' Le avisamos a '+r.responsable+'.':r.avisado===false&&r.asignado!==S.yo.usuario?' Quedó derivado a '+r.responsable+', pero no le llegó ningún aviso: no tiene mail cargado ni avisos en el celular.':'');render()})
     .catch(e=>{m.guardando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);m.error=msgErr(e);render()})},
   pdHecho:k=>{const [ed,id]=String(k).split('|'),p=(S.pend.lista||[]).find(x=>x.edificio===ed&&x.id===id);if(!p)return;
     S.sync='Guardando...';pintarSync();api('estadoPendiente',S.token,ed,id,'hecho','').then(r=>{pdPoner(r);S.pend.msg='Hecho: Nº '+r.numero+' · '+r.titulo+'.';S.sync='Guardado';render()})
@@ -7907,6 +7982,7 @@ const ACT={
     m.f=Object.assign(leerForm(m),{sinFactura:false});m.nota='Ahora es una factura: completá el Nº y el RUT y guardá. El motivo anterior queda en la auditoría.';render()},
   guardarFactura:()=>{const m=S.modal,err=document.getElementById('n_err');
     const d=leerForm(m);
+    if(d.cantMal){err.textContent='El consumo tiene que ser un número mayor que 0, por ejemplo 412,5. Si no lo sabés, dejalo vacío.';return}delete d.cantMal;
     if(!d.proveedor||!(d.monto>0)||!d.mes||!d.categoria){m.f=d;err.textContent=esSF(d)?'Completá a quién se pagó, rubro, mes y monto.':'Completá proveedor, rubro, mes al que corresponde y monto.';return}
     if(esSF(d)&&d.motivo.length<10){m.f=d;err.textContent='Explicá el motivo por el que no hay factura (mínimo 10 caracteres).';return}
     const hoy=hoyIso();
@@ -8238,6 +8314,10 @@ document.addEventListener('change',e=>{const t=e.target;
   if(k==='oidcDe'){ACT.oidcDe();return}
   if(k==='trRefrescar'){trLeer();render();return}
   if(k==='cmAs'){const C=S.com,F=leerCom(),a=C.asambleas.find(x=>x.id===t.value);if(!F||!a)return;if(F.paraBaja||(F.id&&F.desde&&!F.hasta))F.hasta=a.fecha;else F.desde=a.fecha;F.asamblea='Acta Nº '+a.numero;render();return}
+  if(k==='pdQuien'){S.pend.quien=t.value;render();return}
+  if(k==='pdEdForm'){const m=S.modal;m.p=leerPd(m);m.p.asignado='';m.edificio=t.value;render();return}
+  if(k==='pdAsig'){const m=S.modal;m.p=leerPd(m);const u=(((S.pend.edificios||[]).find(e=>e.id===m.edificio)||{}).personas||[]).find(z=>z.usuario===t.value);if(u)m.p.responsable=u.nombre;render();return}
+  if(k==='coProv'){S.co={k:t.value};render();return}
   if(k==='pdPrio'){S.pend.prio=t.value;render();return}
   if(k==='pdEd'){S.pend.ed=t.value;render();return}
   if(k==='audU'){S.aud.usuario=t.value;pintarAud();return}
