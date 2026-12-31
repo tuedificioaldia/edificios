@@ -550,7 +550,7 @@ tr.imp-err td{background:color-mix(in srgb,var(--rojo) 8%,transparent)}
 <script>
 // App servida desde tuedificioaldia.com (v56): sin Apps Script alrededor no existe google.script; se arma uno igual que le pide al
 // servidor por fetch (doPost, solo las funciones de la lista cerrada de Rpc.gs). Adentro de Apps Script no hace nada.
-window.__EDA_VER=105; // subir junto con APP_VER de Rpc.gs en cada versión publicada
+window.__EDA_VER=106; // subir junto con APP_VER de Rpc.gs en cada versión publicada
 (function(){if(window.google&&google.script&&google.script.run)return;
 var EXEC='https://script.google.com/macros/s/AKfycbxuPDILXPXIcWdPRUjd82-7dZgHy-IzVT9peXLwtpKZgoTvx_JWlYPcbs8-rVwLGsjn/exec';
 function corredor(){var ok=null,ko=null,uo;var p=new Proxy({},{get:function(_,k){
@@ -629,10 +629,10 @@ const VCW=ss.get('eda-vc')==='1',VC_MSG='Modo solo lectura: desde «Ver como» n
 // v83: en la ventana "Ver como" se apagan los botones que hacen algo (lista sacada del código: acciones que terminan llamando a
 // una función del servidor que escribe; la prueba sim/vc2 la vuelve a calcular y avisa si cambió) y los campos de los formularios.
 // Quedan activos la navegación, los filtros, los buscadores y los selectores de mes, para poder mirar todo.
-const VC_ACT_NO=new Set('rsCiOk rsCiBien eqCopiaOk coOk empSrvOk apGestionOk fgForm fgConfOk fgMovOk fgCtlOk fgMovBorrar lqApoGuardar lqApoQuitar cmReabrir cmReabrirOk admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
+const VC_ACT_NO=new Set('prAsigOk empClaveOk rsCiOk rsCiBien eqCopiaOk coOk empSrvOk apGestionOk fgForm fgConfOk fgMovOk fgCtlOk fgMovBorrar lqApoGuardar lqApoQuitar cmReabrir cmReabrirOk admAgregar admEliminar admGenerar agregarU amGuardar apActivo aptoEntrar asAsis asGuardar asMail asMailTodos asMeet asNueva asPaso asPdf asReabrir asRedactar asVoto asVotoTodos asWa asWaNum asWaTodos autorizar bcConfirmar bcLeer bolGuardar ceGuardar ceOk ceQuitar cerrarMes cmGuardar cobroGuardar comDevEnviar comGuardar comprobante ctGuardar demoRestablecer docEliminar docGuardar docSubir edCrear edEntrar edGuardar edIni edIniAl edLink edPickIr eliminar empEliminar empGuardar facEmpGuardar rmGuardar empIaOk empRespRec empPagoDel empPagoOk empVencDel empVencHecho empVencOk encBorrador encCerrar encEnviar encPublicar encRecordar eqClave eqElim eqGuardar facActualizar facCliGuardar facIpcAplicar facLink facTarGuardar gElegir gcAvEnviar gcAvNo gcAvOk gcCfgGuardar gcEmitir gcPagoGuardar geGuardar generarU googleIr grGuardar guardarFactura guardarPago icEnviar idiomaGuardar idiomaSisGuardar impAplicar impConfirmar impRevisar inqGuardar licGuardar licQuitar llvActivarOk llvRevocar lqBorrar lqCargoAgregar lqMovAgregar marcaGuardar marcaQuitar mfaActivar mfaReset mfaResetApto oidcGuardar oidcProbar opEnviar opVoto opdEstado paConfirmar pdGuardar pdHecho pdMover pdNota persAgregar persClave persQuitar plSubir porCfgGuardar porCodigoOk porEscanear porIngreso porLlaveRevocar porManualOk porPegarOk porSalida pqEsperoGuardar pqGuardar pqModalOk pqQuitar pqReavisar pqRetire prAbrir prCancelar prCerrar prComparar prElimOk prGuardar prGuardarOf prGuardarVarias prMailActualizar prMailEnviar prQuitarOf prRecordarMail prResumir prVotar pushProbar rcEnviar rcPend rcResponder rchConfirmar recDesc recHab recHabTodas recPrep recuperarOtro refMarcar refPremio reintentarGh resAnioIr resGuardar resIA resQuitar rsAprobar rsCancelar rsGuardar rsRechazar tema toCrear toGuardar trAnularPago trEstado trFila trGuardar trNota trPagar trQuitarVisto trRecibir trVisto vcEliminar vcGuardar vcHecho vcIr verificar visCrear visRevocar waAbrir waCompartir waGrupoIr'.split(' '));
 const VC_ACT_MAS=new Set('icWa pagoAvisar gcAvNuevo visCompartir eqWa waGrupoAbrir'.split(' ')); // pasos que llevan a pagar o a mandar mensajes como esa persona
 const VC_NOOP={descartarArchivo:1,certDescartar:1,docDescartar:1,guardarGuia:1,olvidarDispositivo:1}; // limpiezas al cerrar: no hacen nada
-const VC_CHG_OK=new Set('fgMes perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo coProv pdQuien pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
+const VC_CHG_OK=new Set('prMios fgMes perMes icMes mpMes mpUni mpSimPres mpSimOf mpSimCuo waModo coProv pdQuien pdPrio pdEd audU audA audSel audP audM docQ docFiltroCat gcMes gcCuentaU rcBusca apBusca mes anio edPais edFil'.split(' '));
 const VC_LEER_CLI={};('datos cotizDia fondoGeneral cerrarSesion archivosDelMes archivoCierre asambleas auditoria boletaDatos cierres clima comisionEd comunicadoLeer comunicados contactosApto diccionario documentos empresaVer facIpcVer facturacion gcCuenta gcEstado gcMiCuenta gcReciboPdf gcConstanciaPdf gcBuscarNumero googleDisponible gruposEdificios idiomaInfo impTipos infoEdificio inquilinosApto miEquipo miIdioma miOpinion movimientosCotizacion oidcConfig panelGeneral paquetes pendienteCobrar pendientes personal personasApto planos presupuestos pushConfig refLista refMio repartoMes reservas residentesApto ssoDisponible vencimientos verArchivo vistaComparacion visitas visitasPorteria persLicencias mfaEstado llaveMias miPlata miPlataFuturo reclamos exportContador verificarDominios informeComision informeComisionPdf encuestas encuestaFilas encuestaLote').split(' ').forEach(f=>VC_LEER_CLI[f]=1);
 // Tema: el del usuario (guardado en la planilla); antes de ingresar, el último usado en este navegador.
 const TK='cuentas-edificio-tema',TEMAS=[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']];
@@ -661,7 +661,7 @@ const PROG_TXT={datos:'Cargando el edificio',reingresar:'Entrando',ingresar:'Ent
 const PROG_YA={datos:1,reingresar:1,ingresar:1,googleFin:1,oidcFin:1,googleElegir:1,cambiarEdificio:1,cambiarApto:1};
 const PROG_NO={vivoDatos:1,googleDisponible:1,ssoDisponible:1,pushRegistrar:1,asistente:1,cerrarSesion:1,infoEdificio:1,contactoClave:1,idiomaInfo:1,diccionario:1,miOpinion:1};
 // Texto propio de lo que más tarda (sale solo si lo pidió la persona). El resto: "Cargando" si es una consulta, "Procesando" si guarda algo.
-const PROG_NOM={reservaCierre:'Guardando cómo quedó',guardarMailsCopia:'Guardando los mails',guardarConsumo:'Guardando el consumo',empresaSrvGuardar:'Guardando los servicios',miPlata:'Cargando los gastos del mes',miPlataFuturo:'Calculando lo que viene',informeComision:'Armando el informe',panelGeneral:'Revisando todos los edificios',pendienteCobrar:'Calculando lo pendiente de cobrar',fondoGeneral:'Armando las subcuentas',fgGuardar:'Guardando el fondo general',
+const PROG_NOM={asignarPresupuesto:'Asignando el presupuesto',empresaClaveGuardar:'Probando la clave con AssemblyAI',reservaCierre:'Guardando cómo quedó',guardarMailsCopia:'Guardando los mails',guardarConsumo:'Guardando el consumo',empresaSrvGuardar:'Guardando los servicios',miPlata:'Cargando los gastos del mes',miPlataFuturo:'Calculando lo que viene',informeComision:'Armando el informe',panelGeneral:'Revisando todos los edificios',pendienteCobrar:'Calculando lo pendiente de cobrar',fondoGeneral:'Armando las subcuentas',fgGuardar:'Guardando el fondo general',
   gcEstado:'Cargando los gastos comunes',gcEmitir:'Emitiendo la liquidación',cerrarMes:'Cerrando el mes',reabrirMes:'Reabriendo el mes',exportContador:'Armando el Excel',analizarFactura:'Leyendo la factura con IA',gcLeerComprobante:'Leyendo el comprobante con IA',
   certAnalizar:'Leyendo el certificado con IA',docAnalizar:'Leyendo el documento con IA',impPrevia:'Leyendo el archivo',impAplicar:'Importando los datos',importarMarcas:'Importando las marcas',bcImportar:'Leyendo el extracto',
   auditoria:'Cargando la auditoría',auditoriaSuper:'Cargando la auditoría',verArchivo:'Abriendo el archivo',gcReciboPdf:'Armando el recibo',gcConstanciaPdf:'Armando la constancia',generarActaPdf:'Armando el acta en PDF',
@@ -701,7 +701,7 @@ const audVacio=()=>({lista:null,cargando:false,error:'',q:'',usuario:'',accion:'
 const cierresVacio=()=>({lista:null,github:null,cargando:false,error:'',verif:{},mes:'',nota:'',cerrando:false});
 const pendVacio=()=>({vista:(()=>{try{return ls.get('cuentas-edificio-pdvista')||'tablero'}catch(e){return'tablero'}})(),lista:null,edificios:[],cargando:false,error:'',todos:false,filtro:'abiertos',q:'',prio:'',ed:'',rubros:[],hoy:'',msg:''});
 const perVacio=()=>({mes:new Date().toISOString().slice(0,7),d:null,cargando:false,error:'',sub:'personal',q:'',msg:'',msgErr:false});
-const presVacio=()=>({lista:null,cargando:false,error:'',sel:null,yoK:'',posibles:[],mailCuota:null,guardando:'',archivo:null,editOf:null,msg:'',voto:'',enviando:false,claude:false,analizando:'',carga:null,sug:null});
+const presVacio=()=>({personas:[],asambleas:[],yoU:'',soloMios:false,lista:null,cargando:false,error:'',sel:null,yoK:'',posibles:[],mailCuota:null,guardando:'',archivo:null,editOf:null,msg:'',voto:'',enviando:false,claude:false,analizando:'',carga:null,sug:null});
 const repVacio=()=>({d:null,cargando:false,error:''});
 const plVacio=()=>({lista:null,cargando:false,error:'',form:null,puedeEditar:false});
 const gcVacio=()=>({d:null,cargando:false,error:'',mes:'',sub:'liq',extras:[],pago:null,cuenta:null,cuentaU:'',cargandoCuenta:false,cfg:null,mia:null,imprimir:false});
@@ -2636,6 +2636,7 @@ function modalV(){
   if(m.tipo==='vc')return vcV(m);
   if(m.tipo==='prResumen')return prResumenV(m);
   if(m.tipo==='prElim')return eliminarPrV(m);
+  if(m.tipo==='ficha')return fichaV(m);
   if(m.tipo==='confElim')return confElimV(m);
   if(m.tipo==='inq')return inqV(m);
   if(m.tipo==='res')return resV(m);
@@ -3483,7 +3484,7 @@ function msgAsamblea(a,tipo,u){const hola=u==='todos'?'Hola a todos,':'Hola'+(u&
     .concat(a.orden.map((t,k)=>(k+1)+'. '+t)).concat(['',a.docs?'Documentación: '+a.docs:'','Si no podés participar, podés designar un apoderado con poder simple.','','Administración de '+nomEd()])
     .filter((x,i,arr)=>!(x===''&&arr[i-1]==='')).join('\n')}
 function cargarAsambleas(){const A=S.asam;A.cargando=true;A.error='';render();
-  api('asambleas',S.token).then(r=>{Object.assign(A,{lista:r.lista||[],calendar:!!r.calendar,mailCuota:r.mailCuota,claude:!!r.claude,cargando:false});render()})
+  api('asambleas',S.token).then(r=>{Object.assign(A,{lista:r.lista||[],pres:r.pres||[],calendar:!!r.calendar,mailCuota:r.mailCuota,claude:!!r.claude,cargando:false});render()})
   .catch(e=>{A.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);A.error='No se pudieron cargar las asambleas: '+msgErr(e);render()})}
 function reemplazarA(a){const l=S.asam.lista||(S.asam.lista=[]),i=l.findIndex(x=>x.id===a.id);if(i>=0)l[i]=a;else l.push(a)}
 function guardarA(campos,silencioso){const a=asSel();S.asam.guardando='Guardando...';pintarAsGuardado();
@@ -3562,6 +3563,7 @@ function prepararV(a){const A=S.asam,D=A.draft||(A.draft={orden:a.orden.slice()}
     ${D.orden.map((t,k)=>`<div class="row" style="flex-wrap:nowrap;gap:6px"><span class="num muted" style="width:22px">${k+1}.</span><input class="input" id="as_o_${k}" value="${esc(t)}" placeholder="Punto del orden del día" ${cerr?'disabled':''}>
       ${cerr?'':`<button class="btn btn-ghost small" data-act="asOrd" data-id="up|${k}" ${k?'':'disabled'} aria-label="Subir">&#8593;</button><button class="btn btn-ghost small" data-act="asOrd" data-id="down|${k}" ${k<D.orden.length-1?'':'disabled'} aria-label="Bajar">&#8595;</button><button class="btn btn-ghost small" data-act="asOrd" data-id="del|${k}" aria-label="Quitar">&#10005;</button>`}</div>`).join('')}
     ${cerr?'':'<div><button class="btn btn-ghost small" data-act="asOrd" data-id="add|0">+ Agregar punto</button></div>'}</div>
+  ${asPresV(a)}
   <p id="as_err" class="err"></p>
   ${cerr?'':`<div class="row"><button class="btn btn-primary" data-act="asGuardar">Guardar</button>${a.id&&a.estado!=='cerrada'?'<button class="btn btn-ghost" data-act="asEliminar" style="margin-left:auto">Eliminar asamblea</button>':''}</div>`}
   </section>`}
@@ -3605,6 +3607,7 @@ function enCursoV(a){const q=quorum(a),coef=S.ed&&S.ed.voto==='coeficiente',cerr
   <div class="row" style="gap:16px">${a.meet?`<a class="btn btn-primary" href="${esc(a.meet)}" target="_blank" rel="noopener" data-keep="1">Abrir la reunión &#8599;</a>`:''}
     <div class="stat" style="margin-left:4px"><div class="muted small">Quórum</div><div class="v" style="font-size:30px">${fmtPesoC(q.p)} <span class="muted" style="font-size:16px">de ${fmtPesoC(q.tot)}${coef?'':' unidades'} · ${q.pct} %</span></div></div></div>
   <p class="muted small">Marcá quién está a medida que entra. El quórum necesario y las mayorías dependen del reglamento del edificio. Todo se guarda solo.</p>
+  ${asPresV(a)}
   <div class="scroll"><table class="table tfact" style="min-width:680px"><thead><tr><th>Unidad</th><th>Copropietario</th>${coef?'<th class="r">%</th>':''}<th>Asistencia</th><th>Apoderado</th></tr></thead><tbody>
   ${q.us.map(u=>{const x=a.asistencia[u.usuario]||{e:'ausente'};return`<tr><td style="font-weight:600">${esc(u.usuario)}</td><td>${esc(u.nombre||'—')}</td>${coef?`<td class="r num">${fmtPesoC(pesoU(u))}</td>`:''}
     <td><div class="seg">${[['presente','Presente'],['apoderado','Apoderado'],['ausente','Ausente']].map(([k,l])=>`<button class="${x.e===k?'on':''}" data-act="asAsis" data-id="${esc(u.usuario+'|'+k)}" ${cerr?'disabled':''}>${l}</button>`).join('')}</div></td>
@@ -3852,8 +3855,9 @@ const selP=()=>S.pres.lista&&S.pres.lista.find(x=>x.id===S.pres.sel);
 // Presupuesto sobre el que se actúa: el de la línea tocada en la lista (filaId) o el abierto.
 const prActual=()=>S.pres.filaId?(S.pres.lista||[]).find(x=>x.id===S.pres.filaId):selP();
 const nuevoPr=()=>({id:'',numero:0,titulo:(S.pres&&S.pres.pref&&S.pres.pref.titulo)||'',detalle:(S.pres&&S.pres.pref&&S.pres.pref.detalle)||'',rubro:'',estado:'preparacion',limite:'',avisoDias:2,regla:'porcentaje',porcentaje:60,propietarios:false,ofertas:[],votantes:[],votos:{},ev:{N:0,need:0,conteo:{},ninguna:0,votaron:0,pendientes:[],ganador:''}});
+const prCargado=r=>Object.assign(S.pres,{lista:r.lista||[],personas:r.personas||[],asambleas:r.asambleas||[],yoU:r.yoU||'',yoK:r.yoK||'',posibles:r.votantesPosibles||[],mailCuota:r.mailCuota,claude:!!r.claude,ocr:!!r.ocr,cargando:false,error:''});
 function cargarPresupuestos(){const P=S.pres;P.cargando=true;P.error='';render();
-  api('presupuestos',S.token).then(r=>{Object.assign(P,{lista:r.lista||[],yoK:r.yoK||'',posibles:r.votantesPosibles||[],mailCuota:r.mailCuota,claude:!!r.claude,ocr:!!r.ocr,cargando:false});
+  api('presupuestos',S.token).then(r=>{prCargado(r);
     if(P.sel&&P.sel!=='nuevo'&&!P.lista.some(x=>x.id===P.sel)){P.sel=null;P.msg='Ese presupuesto ya no existe (puede haberse eliminado).';P.msgErr=true}render()})
   .catch(e=>{P.cargando=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);P.error='No se pudieron cargar los presupuestos: '+msgErr(e);render()})}
 function reemplazarP(p){const l=S.pres.lista||(S.pres.lista=[]),i=l.findIndex(x=>x.id===p.id);if(i>=0)l[i]=p;else l.push(p)}
@@ -4154,22 +4158,58 @@ function trabajosPanelV(l){const ts=l.filter(p=>p.estado==='aprobado'&&!(p.traba
       <div style="margin-top:4px">${estadoLineaPr(p)}</div>${pagosLineaV(p)}</div>
     <div class="row" style="gap:6px;justify-content:flex-end">${accionesLineaPr(p)}<button class="btn btn-secondary btn-sm" data-act="prAbrirDet" data-id="${esc(p.id)}">Seguimiento</button></div></div>`).join('')}
   </section>`}
+// Presupuesto asignado a una persona para presentarlo en una asamblea (FichaAsamblea.gs)
+const asCorta=a=>'Acta Nº '+a.numero+', '+a.tipo+' · '+fechaUy(a.fecha)+' '+a.hora;
+const prAsDe=p=>(S.pres.asambleas||[]).find(a=>a.id===p.asamblea)||((S.asam&&S.asam.lista)||[]).find(a=>a.id===p.asamblea);
+function prLineaAsig(p){if(!p.asignadoNom&&!p.asamblea)return'';const a=prAsDe(p);
+  return(p.asignadoNom?(p.asignado===S.pres.yoU&&S.pres.yoU?'Lo presentás vos':'Lo presenta '+esc(p.asignadoNom)):'Sin asignar')+(a?' en la asamblea del '+fechaUy(a.fecha):'')}
+function prAsigV(p){const P=S.pres,adm=esAdmin()&&permMod('presupuestos')==='w',a=prAsDe(p);if(!p.id||p.estado==='cancelado'||!(esAdmin()||esLector()))return'';
+  const ficha=`<button class="btn btn-secondary" data-act="prFicha" data-id="${esc(p.id)}">Ver la ficha</button>`;
+  if(!adm)return p.asignadoNom?`<div class="aviso row noprint" style="max-width:880px;gap:12px"><span style="margin-right:auto">${prLineaAsig(p)}.</span>${ficha}</div>`:'';
+  const pers=P.personas.slice(),ass=P.asambleas.filter(x=>x.prox);if(p.asignado&&!pers.some(u=>u.usuario===p.asignado))pers.push({usuario:p.asignado,nombre:p.asignadoNom+' (ya no tiene acceso)',mail:true});
+  if(p.asamblea&&!ass.some(x=>x.id===p.asamblea))ass.push(a||{id:p.asamblea,vieja:1});
+  return`<section class="pr-card noprint" style="max-width:880px"><h3>Para la asamblea</h3>
+  <p class="small muted">Elegí quién lo presenta: recibe por mail todos los datos (ofertas, plazos, contactos y qué votó la comisión) y se los volvemos a mandar al día el día antes de la asamblea.</p>
+  <div class="grid2"><div class="field"><label for="pr_as_u">Quién lo presenta</label><select id="pr_as_u" class="input"><option value="">Sin asignar</option>${pers.map(u=>`<option value="${esc(u.usuario)}" ${u.usuario===p.asignado?'selected':''}>${esc(u.nombre)}${u.usuario===P.yoU?' (vos)':''}${u.mail?'':' · sin mail'}</option>`).join('')}</select></div>
+  <div class="field"><label for="pr_as_a">En qué asamblea</label><select id="pr_as_a" class="input"><option value="">${ass.length?'Todavía no sé':'No hay asambleas próximas'}</option>${ass.map(x=>`<option value="${esc(x.id)}" ${x.id===p.asamblea?'selected':''}>${x.vieja?'Asamblea eliminada':esc(asCorta(x))}${x.estado==='borrador'?' (sin convocar)':''}</option>`).join('')}</select></div></div>
+  <p class="small muted">Si la asamblea está sin convocar, el tema se suma solo al orden del día. Si ya se convocó, el orden del día no se cambia.</p>
+  <div class="row"><button class="btn btn-primary" data-act="prAsigOk" ${P.enviando?'disabled':''}>Guardar</button>${ficha}</div></section>`}
+// La ficha para imprimir y llevar
+function fichaPrV(p){const a=prAsDe(p),ev=p.ev||{conteo:{}},r=p.resultado||{},ofs=p.ofertas.slice().sort((x,y)=>x.moneda===y.moneda?x.monto-y.monto:(x.moneda==='UYU'?-1:1)),b='border-bottom:1px solid #ccc;padding:6px 4px;vertical-align:top;text-align:left';
+  const com=p.votantes.filter(v=>p.votos[v.k]&&p.votos[v.k].comentario);
+  return`<div style="font-size:14px;line-height:1.45"><div style="font-size:12px">${esc(nomEd())} · Presupuesto Nº ${p.numero}</div><div style="font-size:24px;font-weight:700;margin:2px 0 6px">${esc(p.titulo)}</div>
+  <p style="margin:0 0 10px">${a?'<b>Asamblea:</b> '+esc(asCorta(a))+(a.modalidad!=='virtual'&&a.lugar?' · '+esc(a.lugar):'')+'<br>':''}${p.asignadoNom?'<b>Lo presenta:</b> '+esc(p.asignadoNom):''}</p>
+  ${p.detalle?`<p style="white-space:pre-wrap;margin:0 0 10px"><b>Qué se pidió:</b> ${esc(p.detalle)}</p>`:''}
+  ${ofs.length?`<table style="width:100%;border-collapse:collapse;margin:0 0 12px"><thead><tr><th style="${b}">Oferta</th><th style="${b};text-align:right">Monto</th><th style="${b}">Plazo</th><th style="${b}">Válida hasta</th><th style="${b};text-align:right">Votos</th></tr></thead><tbody>
+  ${ofs.map(o=>`<tr style="break-inside:avoid"><td style="${b}"><b>${esc(nomOf(o))}</b>${r.ganador===o.id?' · <b>APROBADA</b>':o.decision==='rechazada'?' · rechazada':r.recomendada===o.id?' · recomendada por la comisión':''}${o.detalle?`<div style="font-size:12px">${esc(o.detalle)}</div>`:''}${[o.telefono,o.fijo,o.email].some(Boolean)?`<div style="font-size:12px">${esc([o.telefono,o.fijo,o.email].filter(Boolean).join(' · '))}</div>`:''}</td><td style="${b};text-align:right;white-space:nowrap">${money(o.monto,o.moneda)}</td><td style="${b}">${esc(o.plazo||'—')}</td><td style="${b};white-space:nowrap">${o.validez?fechaUy(o.validez)+(o.validez<hoyIso()?'<br><b>vencida</b>':''):'—'}</td><td style="${b};text-align:right">${p.estado==='preparacion'?'—':ev.conteo[o.id]||0}</td></tr>`).join('')}</tbody></table>`:'<p>Todavía no hay ofertas cargadas.</p>'}
+  <p style="margin:0 0 10px"><b>La comisión:</b> ${p.estado==='preparacion'?'todavía no se abrió la votación.':'votaron '+ev.votaron+' de '+ev.N+(p.estado==='votacion'?' (la votación sigue abierta hasta el '+fechaUy(p.limite)+')':'')+(ev.ninguna?'; '+pl(ev.ninguna,'voto','votos')+' por rechazar todas':'')+'.'}</p>
+  ${com.length?`<ul style="margin:0 0 10px;padding-left:20px">${com.map(v=>`<li><b>${esc(v.nombre)}:</b> ${esc(p.votos[v.k].comentario)}</li>`).join('')}</ul>`:''}
+  <p style="margin:14px 0 0;font-size:12px">Datos al ${fechaUy(hoyIso())}.</p></div>`}
+function fichaV(m){const p=(S.pres.lista||[]).find(x=>x.id===m.id);if(!p)return'';const arch=p.ofertas.filter(o=>o.archivoId);
+  return`<div class="backdrop"><div class="dialog" style="width:min(820px,100%)"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="dialog-title" style="margin-right:auto">Ficha para la asamblea</div><button class="btn-x" data-act="cerrar" aria-label="Cerrar" title="Cerrar (Esc)">&#10005;</button></div>
+  <div class="scroll" id="ficha_box">${fichaPrV(p)}</div>
+  ${arch.length?`<div class="row" style="gap:8px"><span class="small muted">Presupuestos originales:</span>${arch.map(o=>`<button class="btn btn-ghost small" data-act="abrirArch" data-id="${esc(o.archivoId)}" data-nombre="${esc(o.proveedor)}">${esc(o.proveedor)}</button>`).join('')}</div>`:''}
+  <div class="dialog-actions"><button class="btn btn-secondary" data-act="cerrar">Cerrar</button><button class="btn btn-primary" data-act="prFichaImp">Imprimir o guardar PDF</button></div></div></div>`}
+// En la asamblea: qué presupuestos se presentan y quién
+function asPresV(a){const l=(S.asam.pres||[]).filter(x=>x.asamblea===a.id);if(!l.length)return'';
+  return`<div class="stack-sm noprint" style="max-width:880px"><h3>Presupuestos para esta asamblea</h3>${l.map(x=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--div);gap:12px"><div style="margin-right:auto"><b>${esc(x.titulo)}</b><div class="sub">Presupuesto Nº ${x.numero} · ${x.mio?'lo presentás vos':x.quien?'lo presenta '+esc(x.quien):'sin asignar'}</div></div><button class="btn btn-secondary btn-sm" data-act="asVerPr" data-id="${esc(x.id)}">Ver la ficha</button></div>`).join('')}</div>`}
 function presupuestosV(){const P=S.pres,adm=esAdmin();
   const cab=`<header class="stack-sm"><div class="kicker">${kicker()}</div><h1>Presupuestos</h1>
     <p class="muted lead">${adm?'Pedís presupuestos a proveedores del edificio o de terceros, los cargás acá con su PDF y la comisión vota cuál recomienda. Aprobar o rechazar lo deciden el superusuario o el administrador contratado; al aprobar una oferta, las demás quedan rechazadas automáticamente. Queda registrada la fecha y hora de cada voto y el resumen de la votación.':esLector()?'Los presupuestos que pidió el administrador. Cuando una votación está abierta, elegís la oferta que aprobás (o rechazás todas) antes de la fecha límite.':'Los presupuestos que la comisión compartió con los propietarios y el resultado de cada votación.'}</p></header>`;
   if(!P.lista)return`<main class="wrap" id="pr_main">${cab}${P.error?`<p class="err">${esc(P.error)}</p><div><button class="btn btn-secondary" data-act="prRecargar">Reintentar</button></div>`:'<p class="muted"><span class="spin"></span>&nbsp; Cargando...</p>'}</main>`;
   if(P.sel==='nuevo'&&adm)return detallePrV(nuevoPr());
   const sp=selP();if(sp)return detallePrV(sp);
-  const l=P.lista.slice().sort((a,b)=>b.numero-a.numero);
+  const todos=P.lista.slice().sort((a,b)=>b.numero-a.numero),aMi=todos.filter(p=>P.yoU&&p.asignado===P.yoU&&p.estado!=='cancelado'),l=P.soloMios&&aMi.length?aMi:todos;
   const mios=l.filter(p=>p.estado==='votacion'&&p.votantes.some(v=>v.k===P.yoK)&&!p.votos[P.yoK]);
   return`<main class="wrap" id="pr_main">${cab}
   ${adm?'<div><button class="btn btn-primary" data-act="prNuevo">Nuevo pedido de presupuestos</button></div>':''}
+  ${aMi.length?`<label class="row small" style="cursor:pointer"><input type="checkbox" data-chg="prMios" ${P.soloMios?'checked':''}> Solo los que presento yo (${aMi.length})</label>`:''}
   ${P.msg?`<div class="aviso ${P.msgErr?'warn':''} noprint" style="max-width:880px">${esc(P.msg)}</div>`:''}
   ${puedeDecidir()&&l.some(p=>p.estado==='decision')?`<div class="aviso warn" style="max-width:880px">${pl(l.filter(p=>p.estado==='decision').length,'presupuesto espera','presupuestos esperan')} tu aprobación: ${l.filter(p=>p.estado==='decision').map(p=>`<a href="#" data-act="prAbrirDet" data-id="${esc(p.id)}">${esc(p.titulo)}</a>`).join(' · ')}</div>`:''}
   ${mios.length?`<div class="aviso warn" style="max-width:880px">Tenés ${pl(mios.length,'votación pendiente','votaciones pendientes')}: ${mios.map(p=>`<a href="#" data-act="prAbrirDet" data-id="${esc(p.id)}">${esc(p.titulo)}</a> (${faltaTxt(p.limite)})`).join(' · ')}</div>`:''}
   ${trabajosPanelV(l)}
   <section class="scroll">${l.length?`<table class="table" style="min-width:1040px"><thead><tr><th>Nº</th><th>Qué se cotiza</th><th>Estado</th><th class="r">Ofertas</th><th>Fecha límite</th><th>Votos</th><th>Resultado y pagos</th><th></th></tr></thead><tbody>
-  ${l.map(p=>{const ev=p.ev||{};return`<tr><td class="num">${p.numero}</td><td><div style="font-weight:600">${esc(p.titulo)}</div><div class="sub">${esc(p.rubro||'')}${p.propietarios?' · compartido con propietarios':''}${p.analisis&&p.analisis.comparacion&&p.ofertas.length>1?' · <a href="#" data-act="prIrComp" data-id="'+esc(p.id)+'">ver comparación</a>':''}</div></td><td>${estadoLineaPr(p)}</td>
+  ${l.map(p=>{const ev=p.ev||{};return`<tr><td class="num">${p.numero}</td><td><div style="font-weight:600">${esc(p.titulo)}</div><div class="sub">${esc(p.rubro||'')}${p.propietarios?' · compartido con propietarios':''}${prLineaAsig(p)?' · '+prLineaAsig(p):''}${p.analisis&&p.analisis.comparacion&&p.ofertas.length>1?' · <a href="#" data-act="prIrComp" data-id="'+esc(p.id)+'">ver comparación</a>':''}</div></td><td>${estadoLineaPr(p)}</td>
     <td class="r num">${p.ofertas.length}</td><td class="nw">${fechaUy(p.limite)}${p.estado==='votacion'?`<div class="sub">${faltaTxt(p.limite)}</div>`:''}</td>
     <td class="nw">${p.estado==='preparacion'||p.estado==='cancelado'?'<span class="muted">—</span>':ev.votaron+' de '+ev.N}</td>
     <td>${p.resultado&&p.resultado.ganadorTxt?`<div style="font-weight:600">${esc(p.resultado.ganadorTxt)}</div>`:p.estado==='sin_aprobar'?'<span class="muted">Todas las ofertas rechazadas</span>'+(p.resultado&&p.resultado.motivo?`<div class="sub">Motivo: ${esc(p.resultado.motivo)}</div>`:''):p.estado==='decision'?`<div class="sub">Recomendación de la comisión: ${esc(p.resultado&&p.resultado.recomendadaTxt||'ninguna oferta alcanzó la regla')}</div>`:''}${p.estado==='aprobado'?pagosLineaV(p):''}${prDecidible(p)&&p.ofertas.some(o=>o.decision==='rechazada')?`<div class="sub">${p.ofertas.filter(o=>o.decision==='rechazada').length} de ${p.ofertas.length} ofertas rechazadas</div>`:''}</td>
@@ -4319,6 +4359,7 @@ function detallePrV(p){const P=S.pres,adm=esAdmin(),lect=esLector(),ev=p.ev,prep
     <div class="row"><button class="btn btn-primary" data-act="prAprobarAbrir" data-id="${esc(p.id)}">Aprobar una oferta</button><button class="btn btn-ghost" data-act="prRechazarTodo" data-id="${esc(p.id)}" style="color:var(--m700)">Rechazar ofertas</button></div></section>`
     :!sup&&p.estado==='decision'&&lect?'<div class="aviso" style="max-width:880px">Terminó la votación de la comisión. Falta la aprobación del superusuario o del administrador.</div>':''}
   ${votarV}
+  ${prAsigV(p)}
   ${adm&&(prep||vot)?formPrV(p):''}
   ${p.id&&(!apr||histAb)?ofertasV:''}
   ${p.id&&p.ofertas.length>1&&(lect||p.propietarios)&&(!apr||histAb)?comparacionV(p):''}
@@ -6024,8 +6065,14 @@ function empSrvV(v,tarj){if(!v)return'';const a=v.assemblyai,s=v.ses,cant=z=>Num
     :`<div style="font-size:28px;font-weight:800">${empN(a.saldo)}</div><div class="muted small">fondos calculados de ${empN(a.cargado)} cargados</div>${a.nivel?`<div><span style="background:${SV_COL[a.nivel]};color:${a.nivel===3?'#fff':'#1c1c1c'};padding:2px 8px;border-radius:3px;font-weight:700">${a.saldo<=0?'Sin fondos':a.dias!=null?'Alcanza para unos '+pl(a.dias,'día','días'):'Quedan pocos fondos'}</span></div>`:a.dias!=null?`<div class="small">Alcanza para unos ${pl(a.dias,'día','días')} al ritmo actual</div>`:''}`;
   const se=`<div style="font-size:28px;font-weight:800">${s.mesUsd>0&&s.mesUsd<.01?'menos de US$ 0,01':empN(s.mesUsd)}</div><div class="muted small">este mes${s.pct!=null?` · ${s.pct} % del presupuesto de ${empN(s.tope)}`:''}</div>${s.pct!=null?`<div style="height:8px;background:var(--div);border-radius:2px;overflow:hidden"><div style="height:100%;width:${Math.min(100,s.pct)}%;background:${SV_COL[s.nivel]}"></div></div>`:''}`;
   return tarj('AssemblyAI · audio',as+`<p style="margin:6px 0 0">Este mes: <b>${empN(a.mesUsd)}</b> · ${cant(a)}</p><div><button class="btn btn-ghost small" style="padding-left:0" data-act="empSrvPago">Anotar una carga</button></div>`,SV_COL[a.nivel])+tarj('Amazon SES · mails',se+`<p style="margin:6px 0 0">${cant(s)} enviados este mes</p>`,SV_COL[s.nivel])}
+// Clave de AssemblyAI: se escribe acá, viaja una vez, el servidor la prueba y no vuelve nunca a la página.
+function empClaveV(a){const ab=S.emp.claveAb||!a.clave;
+  return`<section class="stack-sm"><h2 style="margin:0">Clave de AssemblyAI</h2>
+  ${a.clave?`<p style="margin:0"><span class="tag tag-verde">&#10003; Conectada</span>${a.clave!=='sí'?` <span class="muted small">desde el ${empF(a.clave)}</span>`:''}${ab?'':' <button class="btn btn-ghost small" data-act="empClaveAb">Cambiar la clave</button>'}</p>`:'<p class="small muted" style="margin:0">Hace falta para pasar a texto el audio de las asambleas. En AssemblyAI entrá a “API Keys”, copiala con el botón de copiar y pegala acá.</p>'}
+  ${ab?`<div class="row" style="gap:12px;align-items:flex-end"><div class="field" style="flex:1;min-width:220px;max-width:420px"><label for="sv_k">Clave (API key)</label><input id="sv_k" class="input" type="password" autocomplete="new-password" spellcheck="false" maxlength="200"></div><button class="btn btn-primary" data-act="empClaveOk" ${S.emp.claveEnv?'disabled':''}>${S.emp.claveEnv?'Probando...':'Probar y guardar'}</button>${a.clave?'<button class="btn btn-ghost" data-act="empClaveX">Cancelar</button>':''}</div>
+  ${S.emp.claveErr?`<p class="err" style="margin:0">${esc(S.emp.claveErr)}</p>`:''}<p class="small muted" style="margin:0">Se guarda en el servidor y no se vuelve a mostrar.</p>`:''}</section>`}
 function empSrvCfgV(v){if(!v)return'';const c=v.cfg,i=(id,l,x)=>`<div class="field" style="flex:1;min-width:190px;max-width:260px"><label for="${id}">${l}</label><input id="${id}" class="input num" inputmode="decimal" value="${esc(String(x).replace('.',','))}"></div>`;
-  return`<section class="stack-sm"><h2 style="margin:0">Avisos de AssemblyAI y Amazon SES</h2><p class="small muted" style="margin:0">AssemblyAI se paga por adelantado: te avisa por mail y al celular cuando alcanza para 30, 15 y 7 días. Amazon SES cobra a fin de mes lo que se usó: te avisa al llegar al 80 % y al 100 % del presupuesto. Los importes los calcula la app con los precios de lista.</p>
+  return empClaveV(v.assemblyai)+`<section class="stack-sm"><h2 style="margin:0">Avisos de AssemblyAI y Amazon SES</h2><p class="small muted" style="margin:0">AssemblyAI se paga por adelantado: te avisa por mail y al celular cuando alcanza para 30, 15 y 7 días. Amazon SES cobra a fin de mes lo que se usó: te avisa al llegar al 80 % y al 100 % del presupuesto. Los importes los calcula la app con los precios de lista.</p>
   <div class="row" style="gap:12px;align-items:flex-end">${i('sv_r','AssemblyAI: crédito de regalo (US$)',c.regalo)}${i('sv_m','AssemblyAI: avisar también si quedan (US$)',c.minimo)}${i('sv_t','Amazon SES: presupuesto del mes (US$)',c.tope)}<button class="btn btn-secondary" data-act="empSrvOk">Guardar</button></div></section>`}
 function miEmpresaV(){const X=S.emp||(S.emp={}),d=X.d;if(!d&&!X.cargando&&!X.error)setTimeout(()=>miEmpCargar(false),0);
   const cab=`<header class="stack-sm"><div class="kicker">Sistema · solo superusuario</div><h1>Mi empresa</h1>
@@ -7594,6 +7641,12 @@ const ACT={
   coOk:id=>{const X=S.co,q=coLeerNum(val('co_q_'+id)),m=val('co_m_'+id);X.msg='';X.err='';if(q===null){X.err='El consumo tiene que ser un número mayor que 0, por ejemplo 412,5.';return render()}X.g=id;render();
     api('guardarConsumo',S.token,id,q,m).then(f=>{const i=S.facturas.findIndex(z=>z.id===f.id);if(i>=0)S.facturas[i]=f;X.g='';X.med=f.medida||X.med;X.msg=f.cantidad?'Guardado: '+coCant(f.cantidad,f.medida)+' en '+mesLabel(mesDe(f)).toLowerCase()+'.':'Se borró el consumo de '+mesLabel(mesDe(f)).toLowerCase()+'.';render()})
     .catch(e=>{X.g='';if(/SESION/.test(msgErr(e)))return errorServidor(e);X.err=msgErr(e);render()})},
+  empClaveAb:()=>{S.emp.claveAb=true;render();const e=document.getElementById('sv_k');if(e)e.focus()},
+  empClaveX:()=>{S.emp.claveAb=false;S.emp.claveErr='';render()},
+  empClaveOk:()=>{const X=S.emp,k=val('sv_k').trim();if(X.claveEnv)return;if(!k){X.claveErr='Pegá la clave.';render();return}
+    X.claveEnv=true;X.claveErr='';X.aviso='';render();
+    api('empresaClaveGuardar',S.token,k).then(r=>{X.d=r;X.claveEnv=false;X.claveAb=false;X.aviso='AssemblyAI quedó conectado.'+(r.regalo?' Anoté los US$ 50 de crédito de regalo de la cuenta nueva: si no te los dieron, corregilo abajo.':'');render();window.scrollTo(0,0)})
+      .catch(e=>{X.claveEnv=false;if(/SESION/.test(msgErr(e)))return errorServidor(e);X.claveErr=msgErr(e);render()})},
   empSrvOk:()=>{const X=S.emp;X.error='';X.aviso='';api('empresaSrvGuardar',S.token,{regalo:val('sv_r'),minimo:val('sv_m'),tope:val('sv_t')}).then(r=>{X.d=r;X.aviso='Servicios guardados.';render()}).catch(e=>{X.error=msgErr(e);render()})},
   empSrvPago:()=>{S.emp.pf={moneda:'USD',proveedor:'AssemblyAI',concepto:'Fondos para pasar audios a texto'};render();setTimeout(()=>{const e=document.getElementById('ep_m');if(e){e.scrollIntoView({block:'center'});e.focus()}},0)},
   pdAlcance:k=>{S.pend.ed='';S.pend.quien='';S.pend.msg='';cargarPendientes(k==='todos')},
@@ -7709,6 +7762,15 @@ const ACT={
   visorVolver:()=>{const m=S.modal;S.modal=m&&m.volver||null;render()},
   visorCerrar:()=>{const m=S.modal;if(m&&m.volver&&m.volver.tipo==='factura'){S.modal=m.volver;render();return}S.modal=null;render()},
   prRecargar:()=>cargarPresupuestos(),
+  prFicha:id=>{S.modal={tipo:'ficha',id};render()},
+  prFichaImp:()=>{const b=document.getElementById('ficha_box');if(!b)return;let p=document.getElementById('print_area');if(!p){p=document.createElement('div');p.id='print_area';document.body.appendChild(p)}
+    p.innerHTML=b.innerHTML;document.body.classList.add('solo-boletas');setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('solo-boletas');p.innerHTML=''},500)},50)},
+  prAsigOk:()=>{const p=selP();if(!p)return;const nom=(document.getElementById('pr_as_u').selectedOptions[0]||{}).textContent||'';
+    llamarP('asignarPresupuesto',[p.id,{usuario:val('pr_as_u'),asamblea:val('pr_as_a')}],r=>{S.asam.lista=null;
+      return(r.asignado?'Guardado: '+(r.asignado===S.pres.yoU?'lo presentás vos':'lo presenta '+r.asignadoNom)+'.':'Guardado, sin asignar a nadie.')+(r.avisado===true?' Ya le mandamos los datos.':r.avisado===false?' No pudimos avisarle: revisá que tenga un mail cargado.':'')
+        +(r.enOrden==='agregado'?' El tema se sumó al orden del día.':r.enOrden==='convocada'?' La asamblea ya está convocada: el orden del día quedó como estaba.':r.enOrden==='permiso'?' No tenés permiso en Asambleas: pedí que sumen el tema al orden del día.':r.enOrden==='lleno'?' No se sumó al orden del día porque ya tiene 40 puntos.':'')})},
+  asVerPr:id=>{const f=()=>{S.pres.sel=id;S.modal={tipo:'ficha',id};S.vista='presupuestos';render();window.scrollTo(0,0)};if(S.pres.lista&&S.pres.lista.some(x=>x.id===id))return f();
+    api('presupuestos',S.token).then(r=>{prCargado(r);f()}).catch(errorServidor)},
   prNuevo:()=>{const P=S.pres;P.pref=P.prefNext||null;P.prefNext=null;P.sel='nuevo';P.editOf=null;P.archivo=null;P.msg='';render();window.scrollTo(0,0)},
   prAbrirDet:id=>{const P=S.pres;P.sel=id;P.editOf=null;P.archivo=null;P.msg='';render();window.scrollTo(0,0)},
   trEditar:()=>{const p=selP();if(!p)return;S.pres.trEdit=Object.assign(trBorrador(p),{pid:p.id});S.pres.msg='';render()},
@@ -8373,6 +8435,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(k==='oidcDe'){ACT.oidcDe();return}
   if(k==='trRefrescar'){trLeer();render();return}
   if(k==='cmAs'){const C=S.com,F=leerCom(),a=C.asambleas.find(x=>x.id===t.value);if(!F||!a)return;if(F.paraBaja||(F.id&&F.desde&&!F.hasta))F.hasta=a.fecha;else F.desde=a.fecha;F.asamblea='Acta Nº '+a.numero;render();return}
+  if(k==='prMios'){S.pres.soloMios=t.checked;render();return}
   if(k==='pdQuien'){S.pend.quien=t.value;render();return}
   if(k==='pdEdForm'){const m=S.modal;m.p=leerPd(m);m.p.asignado='';m.edificio=t.value;render();return}
   if(k==='pdAsig'){const m=S.modal;m.p=leerPd(m);const u=(((S.pend.edificios||[]).find(e=>e.id===m.edificio)||{}).personas||[]).find(z=>z.usuario===t.value);if(u)m.p.responsable=u.nombre;render();return}
